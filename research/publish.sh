@@ -24,5 +24,12 @@ check_base
 git push origin "HEAD:refs/heads/$branch"
 pr=$(gh pr create --base "$BASE" --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/description.md")
 echo "$pr"
+# Native auto-merge can wait for checks. Without it, request a normal merge
+# now and leave the PR open if a repository rule blocks it.
+auto_merge=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.allow_auto_merge')
+merge_args=(--squash --match-head-commit "$head")
+if [[ "$auto_merge" == true ]]; then
+    merge_args+=(--auto)
+fi
 check_base
-gh pr merge "$pr" --squash --match-head-commit "$head" --auto
+gh pr merge "$pr" "${merge_args[@]}"

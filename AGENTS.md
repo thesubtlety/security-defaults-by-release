@@ -1,6 +1,6 @@
 # Editing the security defaults timeline
 
-Start with the requested platform in `data/platforms/`. Read `README.md` for the format. Run `python3 build.py --sources <key>` to see the evidence behind that platform. Treat `dist/` and `reference/` as generated output. For content updates, edit JSON, rebuild and include the refreshed Markdown in the same change.
+Start with the requested platform in `data/platforms/`. Read `README.md` and `docs/editing.md` for the format. Run `python3 build.py --sources <key>` to see the evidence behind that platform. Treat `dist/` and `reference/` as generated output. For content updates, edit JSON, rebuild and include the refreshed Markdown in the same change.
 
 ## Editorial decisions
 

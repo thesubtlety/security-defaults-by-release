@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security defaults by release</title><style>{{css}}</style><link rel="icon" id="favicon" type="image/svg+xml" href="{{favicon}}"></head>
+<body><main>
+<header><div><div class="eyebrow"><strong>Full history</strong> {{updated}}</div>
+<h1>Security defaults by release</h1>
+<p>Select a milestone to see what changed, or <strong>Current</strong> to check today’s default.</p></div>
+<div id="searchbox" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+<input id="q" type="search" aria-label="Search platforms, controls, releases and card IDs" placeholder="Search platforms and controls" autocomplete="off" aria-controls="matches"><div id="matches" hidden></div></div></header>
+<div id="timelines">
+{{radios}}
+<nav class="platforms" aria-label="Platforms">
+ <div id="platform-list">{{tabs}}</div>
+ <button type="button" id="all-platforms" aria-label="All platforms" aria-controls="platform-list" aria-expanded="false">All</button>
+</nav>
+{{panels}}</div></main><script>{{script}}</script></body></html>

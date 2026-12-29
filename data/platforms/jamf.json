@@ -1,0 +1,523 @@
+{
+  "name": "Jamf Pro",
+  "reviewed": "2026-12-23",
+  "scope": "Most dates refer to Jamf Pro releases. The September 2023 column records Apple’s macOS 14 enrollment behavior. Check whether the Mac enrolled successfully and which account or service holds recovery credentials.",
+  "current_label": "Applies to",
+  "initial": "jamf-5-1",
+  "periods": {
+    "2022-01": {
+      "release": "10.35",
+      "context": "Classic API"
+    },
+    "2022-10-19": {
+      "release": "10.42",
+      "context": "Classic API"
+    },
+    "2023-04": {
+      "release": "10.46",
+      "context": "Local accounts"
+    },
+    "2023-08": {
+      "release": "10.49",
+      "context": "Enrollment & API"
+    },
+    "2023-09": {
+      "release": "macOS 14",
+      "context": "Apple enrollment"
+    },
+    "2023-11": {
+      "release": "11.1",
+      "context": "Remote support"
+    },
+    "2024-05": {
+      "release": "11.5",
+      "context": "API and LAPS"
+    },
+    "2025-01": {
+      "release": "11.13",
+      "context": "Admin SSO"
+    },
+    "2025-02-24": {
+      "release": "11.14",
+      "context": "APNs trust"
+    },
+    "2025-05": {
+      "release": "11.17",
+      "context": "API and LAPS"
+    }
+  },
+  "controls": [
+    {
+      "name": "Command privileges",
+      "subtitle": "People and automation",
+      "history": [
+        {
+          "id": "jamf-5-0",
+          "when": "2023-08",
+          "kind": "Available",
+          "note": "API roles",
+          "effect": "info",
+          "what": "Jamf Pro 10.49 added a dedicated way to assign privileges to integrations using the Jamf Pro and Classic APIs.",
+          "verify": "Compare each integration’s assigned role with the device operations it actually performs.",
+          "sources": [
+            "jamf-release-announcement",
+            "jamf-management-guidance"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-5-1",
+        "kind": "Check setup",
+        "note": "Combined roles",
+        "effect": "check",
+        "scope": "Administrator groups and API integrations · additive grants",
+        "what": "Jamf Pro combines privileges from all groups a user belongs to. A separate API role can also grant an integration authority over sensitive device operations.",
+        "change": "After narrowing one role, test the same operator’s access through other groups and any separate automation identities.",
+        "revoke": "Review outstanding device commands and independently disable API credentials controlled by the departing operator.",
+        "verify": "Check who can erase devices or distribute policies across the fleet, including inherited privileges and automation.",
+        "sources": [
+          "jamf-management-guidance",
+          "jamf-group-membership"
+        ]
+      }
+    },
+    {
+      "name": "Recovery keys",
+      "subtitle": "FileVault escrow",
+      "history": [
+        {
+          "id": "jamf-6-0",
+          "when": "2023-09",
+          "kind": "Available",
+          "note": "Setup encryption",
+          "effect": "info",
+          "what": "Apple added a managed enrollment option to require FileVault during Mac setup. Sending the personal recovery key to the management service is a separate choice.",
+          "verify": "Check the encryption and recovery requirements assigned to newly enrolled Macs.",
+          "sources": [
+            {
+              "id": "jamf-apple-enrollment-behavior",
+              "title": "Apple deployment guide"
+            },
+            "mac-sonoma-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-6-1",
+        "kind": "Check setup",
+        "note": "Key escrow reporting",
+        "effect": "check",
+        "scope": "FileVault-enabled Macs · escrow requires successful reporting",
+        "what": "A Mac can be encrypted without a usable recovery key in Jamf Pro. Escrow depends on policy and successful reporting. Anyone authorized to retrieve the key may be able to unlock the disk.",
+        "change": "After moving Macs between Jamf instances, match previously encrypted devices to recovery keys in the destination.",
+        "revoke": "Revoking an administrator’s access cannot recall downloaded keys. Rotate exposed keys and confirm fresh escrow.",
+        "verify": "Reconcile encrypted Macs with current recovery keys, test recovery on a sample and restrict who can view or download keys.",
+        "sources": [
+          "jamf-escrow-reporting",
+          "jamf-key-access-privileges"
+        ]
+      }
+    },
+    {
+      "name": "MDM LAPS",
+      "subtitle": "PreStage local admin",
+      "history": [
+        {
+          "id": "jamf-3-0",
+          "when": "2023-04",
+          "kind": "Available",
+          "note": "Via API",
+          "effect": "info",
+          "what": "Jamf made its Local Administrator Password Solution available through the API for an administrator account created at Automated Device Enrollment.",
+          "verify": "Confirm the account was created through a supported computer PreStage.",
+          "sources": [
+            "jamf-requirements",
+            "jamf-how-to-securely-manage-local-admin-passwords-with-jamf-p"
+          ]
+        },
+        {
+          "id": "jamf-3-1",
+          "when": "2024-05",
+          "kind": "Expanded",
+          "note": "Admin interface",
+          "effect": "info",
+          "what": "Jamf added interface support for managing MDM LAPS in version 11.5. The feature still requires configuration.",
+          "verify": "Check MDM LAPS specifically. Framework LAPS has a separate lifecycle.",
+          "sources": [
+            "jamf-requirements",
+            "jamf-settings-guide",
+            "jamf-pro-11-5-now-available-53830"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-3-2",
+        "kind": "Default off",
+        "note": "PreStage admin only",
+        "effect": "risk",
+        "scope": "PreStage local administrator · separate from framework accounts",
+        "what": "MDM LAPS for the PreStage administrator account defaults to off. Automatic rotation for a different framework account does not cover this account.",
+        "change": "When changing PreStage settings, test whether previously enrolled Macs have the same managed administrator as new devices.",
+        "revoke": "If a technician knew the password, replace it safely and retest startup unlock and software updates.",
+        "verify": "Review account purpose before changing rotation. Jamf cautions against MDM rotation if this account must unlock FileVault or authorize updates on Apple silicon.",
+        "sources": [
+          "jamf-laps-account-types",
+          "jamf-settings-guide"
+        ]
+      }
+    },
+    {
+      "name": "Framework LAPS",
+      "subtitle": "Management account",
+      "history": [
+        {
+          "id": "jamf-2-0",
+          "when": "2023-04",
+          "until": "2023-08",
+          "kind": "Deprecated",
+          "note": "Known password",
+          "effect": "legacy",
+          "what": "Jamf announced plans to end manual configuration of known management account passwords. These could previously be reused across computers.",
+          "verify": "Identify the managed account created by the Jamf management framework.",
+          "sources": [
+            "jamf-enrollment-history",
+            "jamf-how-to-securely-manage-local-admin-passwords-with-jamf-p"
+          ]
+        },
+        {
+          "id": "jamf-2-1",
+          "when": "2023-08",
+          "kind": "Removed",
+          "note": "Fixed password",
+          "effect": "gain",
+          "what": "Jamf removed the known management password option from the enrollment interface. It replaced existing known passwords with random credentials unique to each computer.",
+          "verify": "Check the managed account on enrolled computers and confirm successful rotation.",
+          "sources": [
+            {
+              "id": "jamf-enrollment-history",
+              "title": "Jamf enrollment changes"
+            },
+            {
+              "id": "jamf-release-announcement",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-2-2",
+        "kind": "Enforced",
+        "note": "Framework accounts only",
+        "effect": "gain",
+        "scope": "Accounts created by the management framework only",
+        "what": "For the account that the Jamf management framework creates, Jamf keeps LAPS password rotation and randomization enabled.",
+        "change": "On upgraded deployments, identify any older local support accounts created outside the Jamf management framework.",
+        "revoke": "After a provider leaves, verify a subsequent password rotation and remove its separate local administrator accounts.",
+        "verify": "Confirm account identity and rotation status. The separate MDM-managed PreStage account has a different default.",
+        "sources": [
+          "jamf-laps-account-types"
+        ]
+      }
+    },
+    {
+      "name": "Enrollment coverage",
+      "subtitle": "Managed Mac inventory",
+      "history": [
+        {
+          "id": "jamf-7-0",
+          "when": "2023-09",
+          "kind": "Expanded",
+          "note": "Enrollment retry",
+          "effect": "gain",
+          "what": "On eligible organization-registered Macs, macOS 14 added a full-screen enrollment prompt if device management enrollment was missed during initial setup.",
+          "verify": "Check that devices assigned through Apple Business or Apple School Manager also appear in the intended Jamf enrollment group.",
+          "sources": [
+            "jamf-apple-enrollment-behavior",
+            "mac-sonoma-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-7-1",
+        "kind": "Check setup",
+        "note": "Assigned vs. enrolled",
+        "effect": "check",
+        "scope": "Assigned devices · check existing and newly enrolled Macs",
+        "what": "Assigning a Mac to Jamf enrollment does not establish that the Mac enrolled successfully or continues to report. Jamf recommends checking the last contact date.",
+        "change": "After changing PreStage scope, reconcile already deployed Macs separately from those still awaiting initial setup.",
+        "revoke": "Check the returned Mac for both the enrollment profile and management framework after ending management.",
+        "verify": "Compare device purchases and Apple assignments with Jamf PreStage coverage, completed enrollments and recent check-ins.",
+        "sources": [
+          "jamf-prestage-scope",
+          {
+            "id": "jamf-inventory-guidance",
+            "title": "Jamf inventory checks"
+          },
+          "jamf-removing-computer-management"
+        ]
+      }
+    },
+    {
+      "name": "APNs continuity",
+      "subtitle": "Push certificate renewal",
+      "history": [
+        {
+          "id": "jamf-9-0",
+          "when": "2025-02-24",
+          "kind": "Changed",
+          "note": "Server trust",
+          "effect": "info",
+          "scope": "On-premises servers · Jamf Cloud already trusted the new root",
+          "what": "Apple changed the certificate authority for its push service. Jamf warned that some on-premises servers needed an updated trust store to keep delivering device commands.",
+          "verify": "Check APNs connectivity after rebuilding or restoring an on-premises server.",
+          "sources": [
+            "jamf-apns-trust-change"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-9-1",
+        "kind": "Check setup",
+        "note": "Renew with same account",
+        "effect": "check",
+        "scope": "All deployments · each active push certificate",
+        "what": "An expired push certificate interrupts MDM commands. Renew the existing certificate annually with the Apple Account used to create it so enrolled devices keep communicating.",
+        "change": "Test delivery to an already enrolled Mac after renewal. A new enrollment alone cannot validate continuity.",
+        "revoke": "When the certificate owner leaves, transfer recovery access to the issuing Apple Account before removing their sign-in.",
+        "verify": "Confirm the certificate identity, expiry and access to the issuing Apple Account before the owner leaves.",
+        "sources": [
+          "jamf-push-certificates",
+          "jamf-renewal-procedure"
+        ]
+      }
+    },
+    {
+      "name": "Remote support",
+      "subtitle": "Staff and vendor access",
+      "history": [
+        {
+          "id": "jamf-8-0",
+          "when": "2023-11",
+          "kind": "Introduced",
+          "note": "Remote Assist",
+          "effect": "info",
+          "what": "Jamf Pro 11.1 introduced Jamf Remote Assist for remote troubleshooting of managed Macs.",
+          "verify": "Identify which support teams and managed devices are in scope.",
+          "sources": [
+            "jamf-pro-11-1-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-8-1",
+        "kind": "Check setup",
+        "note": "Session rights",
+        "effect": "check",
+        "scope": "Eligible Macs · unattended access depends on session state",
+        "what": "On suitably configured Macs, Jamf Remote Assist supports unattended sessions when no user is signed in. An optional TeamViewer integration provides a separate screen-sharing route.",
+        "change": "After changing consent requirements, test a signed-out Mac alongside one with an active user.",
+        "revoke": "End ongoing sessions and withdraw the technician’s access in Jamf and any separate support service.",
+        "verify": "Check support privileges, device scope and session approval requirements across both internal and third-party support tools.",
+        "sources": [
+          "jamf-session-requirements",
+          "jamf-teamviewer-integration"
+        ]
+      }
+    },
+    {
+      "name": "Admin sign-in",
+      "subtitle": "SSO and emergency access",
+      "history": [
+        {
+          "id": "jamf-4-0",
+          "when": "2025-01",
+          "kind": "Available",
+          "note": "Jamf Cloud",
+          "effect": "info",
+          "what": "Jamf Pro 11.13 added centralized administrator sign-in through Jamf Account for cloud-hosted environments. This introduced a shared OIDC option alongside existing sign-in methods.",
+          "verify": "Confirm the sign-in route used by administrators separately from the one used during device enrollment.",
+          "sources": [
+            "jamf-release-notes",
+            "jamf-release-announcement-2"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-4-1",
+        "kind": "Check setup",
+        "note": "Emergency access",
+        "effect": "check",
+        "scope": "Configured administrator login · local emergency accounts",
+        "what": "Administrators and end users can have different sign-in methods. Jamf recommends keeping a tightly controlled local account for emergencies if the identity provider fails.",
+        "change": "During identity provider migration, test an existing administrator and the emergency login independently of new user provisioning.",
+        "revoke": "Remove any local Jamf login held by the former administrator and rotate shared emergency credentials they knew.",
+        "verify": "Confirm routine administrators use strong authentication and independently protect and monitor emergency access.",
+        "sources": [
+          "jamf-management-guidance",
+          "jamf-sign-in-options"
+        ]
+      }
+    },
+    {
+      "name": "Classic API",
+      "subtitle": "Direct Basic authentication",
+      "history": [
+        {
+          "id": "jamf-0-0",
+          "when": "2022-01",
+          "until": "2024-05",
+          "kind": "Deprecated",
+          "note": "Bearer tokens added",
+          "effect": "legacy",
+          "scope": "Classic API · bearer tokens available alongside direct Basic",
+          "what": "Jamf Pro added bearer token support and announced deprecation of direct Basic authentication for Classic API calls.",
+          "verify": "Review the authentication methods of existing API integrations.",
+          "sources": [
+            "jamf-classic-api-overview",
+            {
+              "id": "jamf-classic-api-changes",
+              "title": "Authentication changes"
+            },
+            "jamf-what-s-new-in-the-jamf-pro-10-35-release-26357"
+          ]
+        },
+        {
+          "id": "jamf-0-3",
+          "when": "2022-10-19",
+          "kind": "Default off",
+          "note": "Direct Basic auth",
+          "effect": "gain",
+          "scope": "New instances · upgrades could retain earlier settings",
+          "what": "New Jamf Pro instances started with direct Basic authentication disabled for the Classic API. The change applied at creation.",
+          "verify": "Check the authentication method on instances created before 10.42.",
+          "sources": [
+            "jamf-10-42-authentication",
+            "jamf-10-42-release"
+          ]
+        },
+        {
+          "id": "jamf-0-1",
+          "when": "2024-05",
+          "kind": "Support ended",
+          "note": "Direct Basic auth",
+          "effect": "gain",
+          "scope": "New and upgraded 11.5 instances · support milestone",
+          "what": "Jamf ended support for direct Basic authentication on Classic API requests in 11.5. Its transition guidance called for turning it off across instances, while the configuration option remained until 11.17.",
+          "verify": "Check integrations on intermediate versions for any remaining direct Basic requests.",
+          "sources": [
+            "jamf-classic-api-changes",
+            {
+              "id": "jamf-pro-release-history",
+              "title": "Jamf removals"
+            },
+            {
+              "id": "jamf-10-42-authentication",
+              "title": "Jamf · transition guidance"
+            },
+            "jamf-pro-11-5-now-available-53830"
+          ]
+        },
+        {
+          "id": "jamf-0-2",
+          "when": "2025-05",
+          "kind": "Removed",
+          "note": "Direct Basic auth",
+          "effect": "gain",
+          "scope": "All 11.17 and later instances · token issuance excepted",
+          "what": "Jamf made direct Basic authentication unavailable for resource requests and removed the configuration option. A username and password can still be exchanged for an access token.",
+          "verify": "Confirm that integrations use a bearer token for all resource requests.",
+          "sources": [
+            "jamf-classic-api-changes",
+            {
+              "id": "jamf-pro-release-history",
+              "title": "Jamf removals"
+            },
+            "jamf-pro-11-17-now-available-53882"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-0-4",
+        "kind": "Removed",
+        "note": "11.17+ · direct Basic auth",
+        "effect": "gain",
+        "scope": "11.17 and later · new and upgraded instances",
+        "what": "Classic API requests require bearer tokens. Basic credentials can still obtain a token, so older integrations may still store account passwords.",
+        "change": "During upgrades, distinguish clients that send passwords on every request from clients that exchange them for tokens.",
+        "revoke": "Retire stored passwords and verify the expiry or invalidation of bearer tokens issued to the old integration.",
+        "verify": "Identify token requests that depend on a stored user password.",
+        "sources": [
+          {
+            "id": "jamf-classic-api-changes",
+            "title": "Jamf · Classic API authentication"
+          }
+        ]
+      }
+    },
+    {
+      "name": "API clients",
+      "subtitle": "Machine integrations",
+      "history": [
+        {
+          "id": "jamf-1-0",
+          "when": "2023-08",
+          "kind": "Introduced",
+          "note": "Client credentials",
+          "effect": "info",
+          "scope": "Jamf Pro and Classic APIs · optional integration migration",
+          "what": "Jamf Pro and the Classic API gained client credentials authentication for integrations.",
+          "verify": "Review the permissions assigned to each API client and retire unused clients.",
+          "sources": [
+            {
+              "id": "jamf-classic-api-overview",
+              "title": "Jamf developer guide"
+            },
+            {
+              "id": "jamf-release-announcement",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "jamf-1-1",
+        "kind": "Check setup",
+        "note": "Client and role changes",
+        "effect": "check",
+        "scope": "API clients · existing secrets after role changes",
+        "what": "When an integration gains or loses an API role, the client secret must rotate for that change to take effect. Edits within a role apply to newly issued tokens.",
+        "change": "Before editing a shared role, identify every existing API client that will inherit the revised privileges.",
+        "revoke": "A departing developer’s sign-in is separate from the client secret. Replace any secret they retained.",
+        "verify": "Check who owns each integration and which roles it still needs. After a role change, test a fresh token and account for tokens that were issued earlier.",
+        "sources": [
+          "jamf-client-credentials",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "Jamf recommends separating the ability to manage routine policies from the power to erase devices, including for automation.",
+      "sources": [
+        "jamf-management-guidance"
+      ]
+    },
+    {
+      "text": "Jamf recommends identifying computers that have stopped checking in. An enrollment record alone gives no assurance that management remains effective.",
+      "sources": [
+        "jamf-inventory-guidance"
+      ]
+    }
+  ],
+  "further_reading": [
+    {
+      "id": "jamf-laps-account-types",
+      "title": "Which LAPS account is managed?"
+    },
+    "jamf-pro-release-history",
+    "mac-cis-benchmarks",
+    "azure-api-token-controls-vendor-comparison",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

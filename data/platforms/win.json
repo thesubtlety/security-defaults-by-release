@@ -1,0 +1,945 @@
+{
+  "name": "Windows",
+  "reviewed": "2026-12-23",
+  "scope": "Windows client and server defaults vary by edition, hardware, join type and update history. Check the running protection on an upgraded PC alongside a clean install. Legacy bands mark availability of NTLMv1 and PowerShell 2.0 without assuming they ran.",
+  "current_label": "Applies to",
+  "initial": "win-0-2",
+  "periods": {
+    "before": {
+      "release": "7 / 8",
+      "context": "Server 2008 R2 / 2012",
+      "label": "Legacy"
+    },
+    "2012-10": {
+      "release": "8",
+      "context": "Client"
+    },
+    "2013-10": {
+      "release": "8.1",
+      "context": "Server 2012 R2"
+    },
+    "2015-07": {
+      "release": "10",
+      "context": "Version 1507"
+    },
+    "2017-10": {
+      "release": "10 · 1709",
+      "context": "Fall Creators"
+    },
+    "2019-10": {
+      "release": "10",
+      "context": "Client"
+    },
+    "2021-10": {
+      "release": "11 · 21H2",
+      "context": "Clean installs"
+    },
+    "2022-09": {
+      "release": "11 · 22H2",
+      "context": "Client"
+    },
+    "2023-02": {
+      "release": "10 / 11",
+      "context": "Quality update"
+    },
+    "2023-04-11": {
+      "release": "10 / 11",
+      "context": "LAPS update"
+    },
+    "2023-10": {
+      "release": "11",
+      "context": "23H2"
+    },
+    "2024-06": {
+      "release": "NTLM",
+      "context": "Deprecation"
+    },
+    "2024-10": {
+      "release": "11 · 24H2",
+      "context": "Client"
+    },
+    "2024-11": {
+      "release": "Server 2025",
+      "context": "Server"
+    },
+    "2025-08": {
+      "release": "Updates",
+      "context": "24H2 / Server 2025",
+      "label": "Aug–Sep 2025"
+    },
+    "2026-10-13": {
+      "release": "Windows",
+      "context": "Network sign-in"
+    },
+    "2026-10-28": {
+      "release": "25H2 / 26H2",
+      "context": "Preview update"
+    },
+    "2026-11-17": {
+      "release": "Windows 11",
+      "context": "LSA guidance"
+    }
+  },
+  "controls": [
+    {
+      "name": "WDigest",
+      "subtitle": "Credential caching",
+      "history": [
+        {
+          "id": "win-0-0",
+          "when": "before",
+          "until": "2013-10",
+          "kind": "Default on",
+          "note": "Legacy caching",
+          "effect": "legacy",
+          "what": "Windows 7 and 8 and Server 2008 R2 and 2012 cached credentials for WDigest by default. The May 2014 update provided a control and left this older default in place.",
+          "verify": "Check whether effective policy allows the device to cache credentials for WDigest, especially on upgraded systems.",
+          "sources": [
+            {
+              "id": "win-microsoft-credential-protection",
+              "title": "Microsoft"
+            },
+            "win-cis-18-6-2"
+          ]
+        },
+        {
+          "id": "win-0-1",
+          "when": "2013-10",
+          "kind": "Default off",
+          "note": "Caching disabled",
+          "effect": "gain",
+          "what": "Windows stopped caching credentials for WDigest by default. The WDigest component itself was still present in these releases.",
+          "verify": "Check whether explicit policy overrides the default, especially after an upgrade.",
+          "sources": [
+            {
+              "id": "win-microsoft-credential-protection",
+              "title": "Microsoft"
+            },
+            "win-cis-18-6-2",
+            "win-windows-8-1-now-available"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-0-2",
+        "kind": "Default off",
+        "note": "Policy can enable caching",
+        "effect": "gain",
+        "scope": "Windows 8.1 / Server 2012 R2 and later",
+        "what": "Windows leaves WDigest credential caching off by default. A policy inherited from an older image can enable caching. The WDigest protocol itself remains available.",
+        "change": "After retiring an older domain policy, verify that its replacement reaches PCs built from legacy images.",
+        "revoke": "If passwords were exposed while caching was enabled, disabling it leaves those passwords valid until changed.",
+        "verify": "Check effective credential caching policy on both new builds and upgraded systems.",
+        "sources": [
+          "win-microsoft-credential-protection"
+        ]
+      }
+    },
+    {
+      "name": "Credential Guard",
+      "subtitle": "Credential isolation",
+      "history": [
+        {
+          "id": "win-1-0",
+          "when": "2015-07",
+          "kind": "Introduced",
+          "note": "Optional at launch",
+          "effect": "info",
+          "what": "Microsoft introduced Credential Guard to isolate credential material using virtualization-based security.",
+          "verify": "Verify that Credential Guard is running on the device. Windows 10 support alone does not establish enablement.",
+          "sources": [
+            "win-windows-10-overview",
+            "win-credential-guard-requirements",
+            {
+              "id": "win-microsoft-windows-10-versions",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "win-1-1",
+          "when": "2022-09",
+          "kind": "Default on",
+          "note": "Eligible clients",
+          "effect": "gain",
+          "scope": "Windows 11 22H2+ · eligible Enterprise and Education devices",
+          "what": "Eligible Enterprise and Education devices gained automatic Credential Guard protection. An explicit decision to disable it survives upgrades.",
+          "verify": "Check licensing, virtualization support and the running security services.",
+          "sources": [
+            "win-credential-guard-requirements",
+            "win-microsoft-credential-guard",
+            {
+              "id": "win-microsoft-windows-11-release-dates",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "win-1-2",
+          "when": "2024-11",
+          "kind": "Default on",
+          "note": "Member servers",
+          "effect": "gain",
+          "scope": "Server 2025+ · eligible domain members excluding domain controllers",
+          "what": "Eligible domain-joined member servers receive automatic protection. Domain controllers are excluded from this default.",
+          "verify": "Confirm the machine’s domain role, eligibility and any earlier policy before relying on the default.",
+          "sources": [
+            "win-credential-guard-requirements",
+            "win-microsoft-credential-guard",
+            "win-windows-server-release-info"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-1-3",
+        "kind": "Conditional",
+        "note": "Edition and prior policy",
+        "effect": "check",
+        "scope": "Windows 11 22H2+ or Server 2025+ · edition, device role, hardware and prior policy",
+        "what": "Eligible Windows 11 Enterprise and Education PCs and Server 2025 domain members automatically isolate domain secrets such as Kerberos ticket-granting tickets. Domain controllers are excluded.",
+        "change": "Explicit disablement survives upgrades. A PC downgraded to Pro can retain protection from its earlier edition.",
+        "revoke": "If enabled with UEFI lock, withdrawing the policy alone cannot disable protection on a reassigned device.",
+        "verify": "Confirm Credential Guard is running in System Information. It does not protect the local SAM database. Check machine account password protection separately.",
+        "sources": [
+          "win-microsoft-credential-guard",
+          "win-microsoft-credential-guard-and-uefi-lock"
+        ]
+      }
+    },
+    {
+      "name": "LSA protection",
+      "subtitle": "Auditing and enforcement",
+      "history": [
+        {
+          "id": "win-3-0",
+          "when": "2022-09",
+          "kind": "Default on",
+          "note": "Eligible installs",
+          "effect": "gain",
+          "scope": "Windows 11 version 22H2 · Initial automatic protection criteria",
+          "what": "Windows began protecting the Local Security Authority (LSA) by default on clean, enterprise-joined installations capable of memory integrity. Compatibility auditing also covered upgrades.",
+          "verify": "Check installation type, join state and hardware support. Audit events alone cannot establish whether LSASS runs as a protected process.",
+          "sources": [
+            {
+              "id": "win-microsoft-lsa-protection-and-uefi-lock",
+              "title": "Microsoft"
+            },
+            {
+              "id": "win-microsoft-windows-11-release-dates",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "win-3-2",
+          "when": "2026-11-17",
+          "kind": "Documented",
+          "note": "Upgrade path",
+          "effect": "info",
+          "scope": "Microsoft guidance date · Actual activation varies by policy and restart",
+          "what": "Microsoft documented automatic protection for upgrades after a five-day evaluation and restart. The earlier deployment guide still describes the narrower 22H2 criteria.",
+          "verify": "Review the effective protection on upgraded PCs. The date refers to publication of Microsoft’s guidance.",
+          "sources": [
+            "win-microsoft-lsa-protection-on-windows-11",
+            "win-microsoft-device-security-and-lsa-activation",
+            "win-microsoft-22h2-eligibility-auditing-and-verification"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-3-1",
+        "kind": "Default on",
+        "note": "Upgrades after a restart",
+        "effect": "gain",
+        "scope": "Windows 11 · Enterprise policy can override the upgrade default",
+        "what": "Windows 11 enables LSA protection immediately on a clean install. Upgrades require five days of evaluation and a restart under current Microsoft guidance. Enterprise policy takes precedence.",
+        "change": "Earlier guidance limited automatic enforcement to eligible clean installs. Check inherited policies and older authentication plug-ins after an upgrade.",
+        "revoke": "A UEFI lock can keep LSA protection active after administrators remove the setting from policy.",
+        "verify": "Confirm Windows records LSASS starting as a protected process. Compatibility auditing alone does not establish enforcement.",
+        "sources": [
+          {
+            "id": "win-microsoft-22h2-eligibility-auditing-and-verification",
+            "title": "Microsoft · LSA protection"
+          },
+          "win-microsoft-lsa-protection-and-uefi-lock",
+          "win-microsoft-lsa-protection-on-windows-11",
+          "win-microsoft-device-security-and-lsa-activation"
+        ]
+      }
+    },
+    {
+      "name": "Memory integrity",
+      "subtitle": "Kernel and driver checks",
+      "history": [
+        {
+          "id": "win-17-0",
+          "when": "2021-10",
+          "kind": "Default on",
+          "note": "Compatible PCs",
+          "effect": "gain",
+          "scope": "Windows 11 · Supported hardware and compatible drivers",
+          "what": "Windows 11 extended automatic memory integrity protection to compatible clean installs. Earlier Windows 10 defaults covered compatible clean installs in S mode.",
+          "verify": "Compare fresh installations with PCs upgraded from Windows 10. Check hardware and driver eligibility.",
+          "sources": [
+            "win-microsoft-memory-integrity-on-clean-installs",
+            "win-microsoft-windows-11-release-dates"
+          ]
+        },
+        {
+          "id": "win-17-1",
+          "when": "2026-10-28",
+          "kind": "Rollout",
+          "note": "Existing PCs",
+          "effect": "gain",
+          "scope": "Windows 11 versions 25H2 and 26H2 · Eligible devices in a staged rollout",
+          "what": "Microsoft began extending memory integrity to eligible existing PCs with the October preview update. Compatibility checks and earlier user or administrator decisions affect activation.",
+          "verify": "Compare running protection after restart with existing policy. Receiving the update alone cannot establish coverage.",
+          "sources": [
+            "win-microsoft-october-28-rollout-confirmation",
+            "win-microsoft-hvci-rollout-and-earlier-settings",
+            "win-microsoft-existing-devices-and-effective-hvci-status"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-17-2",
+        "kind": "Conditional",
+        "note": "Clean installs and rollout",
+        "effect": "check",
+        "scope": "Windows 11 · Hardware, drivers, policy and rollout status",
+        "what": "Memory integrity (HVCI) isolates kernel code checks. Compatible Windows 11 clean installs start with it on. A separate rollout includes eligible existing 25H2 and 26H2 PCs.",
+        "change": "An upgrade alone does not ensure activation. The rollout honors earlier user and administrator decisions to disable protection.",
+        "revoke": "With a UEFI lock, removing management policy can leave protection in force on the reassigned PC.",
+        "verify": "Check that memory integrity itself is running. Virtualization-based security or Credential Guard can be active independently. Review incompatible drivers.",
+        "sources": [
+          "win-microsoft-memory-integrity-on-clean-installs",
+          "win-microsoft-existing-devices-and-effective-hvci-status",
+          "win-microsoft-hvci-rollout-and-earlier-settings",
+          {
+            "id": "win-microsoft-october-28-rollout-confirmation",
+            "title": "Microsoft · Staged rollout to existing PCs"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Offline sign-in",
+      "subtitle": "Domain and Entra accounts",
+      "history": [],
+      "current": {
+        "id": "win-16-0",
+        "kind": "Cached",
+        "note": "Offline desktop access",
+        "effect": "risk",
+        "scope": "Windows PCs joined to Active Directory or Microsoft Entra · Users who signed in previously",
+        "what": "Active Directory PCs normally cache ten previous domain sign-ins. Entra-joined PCs also allow previous users to sign in offline. A new user has no cached sign-in.",
+        "change": "A password reset in the cloud can leave the earlier password usable offline until the local sign-in cache updates.",
+        "revoke": "Disabling an Entra device can leave desktop access intact. Disabling the user blocks desktop access once the PC learns of it, typically within four hours online.",
+        "verify": "Compare a previous user with a new user offline, then reconnect. Test desktop access separately from services protected by device-based Conditional Access.",
+        "sources": [
+          "win-microsoft-entra-device-and-user-disablement",
+          "win-microsoft-cached-domain-sign-in"
+        ]
+      }
+    },
+    {
+      "name": "Windows LAPS",
+      "subtitle": "Local admin passwords",
+      "history": [
+        {
+          "id": "win-8-0",
+          "when": "2023-04-11",
+          "kind": "Built in",
+          "note": "April update",
+          "effect": "info",
+          "what": "The April 2023 updates added Windows Local Administrator Password Solution to supported Windows 10 and 11 versions. The older Microsoft LAPS required separate installation.",
+          "verify": "Identify the system responsible for rotating each local administrator password.",
+          "sources": [
+            {
+              "id": "win-microsoft-laps-support",
+              "title": "Windows LAPS history"
+            }
+          ]
+        },
+        {
+          "id": "win-8-2",
+          "when": "2023-10",
+          "kind": "Deprecated",
+          "note": "Legacy LAPS",
+          "effect": "legacy",
+          "scope": "Windows 11 23H2+ · legacy product only",
+          "what": "Microsoft deprecated legacy Microsoft LAPS starting with Windows 11 23H2. Newer releases block installation of the old MSI package.",
+          "verify": "Inventory legacy clients and policies before migrating to built-in Windows LAPS.",
+          "sources": [
+            "win-microsoft-laps-support",
+            "win-microsoft-laps-migration",
+            {
+              "id": "win-microsoft-windows-11-release-dates",
+              "title": "Microsoft · Windows 11 releases"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-8-1",
+        "kind": "Default off",
+        "note": "Check legacy policy",
+        "effect": "risk",
+        "scope": "No policy on new devices · check legacy policy on upgrades",
+        "what": "Without policy, Windows LAPS leaves local password management off. During migration, legacy emulation mode can apply an existing LAPS Group Policy on eligible devices.",
+        "change": "During migration, confirm newly rotated passwords reach the intended directory before retiring the old recovery process.",
+        "revoke": "Revoking directory access leaves a previously retrieved local password usable until it rotates.",
+        "verify": "Verify the active policy, a recent password rotation and who can retrieve the stored password.",
+        "sources": [
+          "win-microsoft-policy-defaults",
+          {
+            "id": "win-microsoft-laps-support",
+            "title": "Windows LAPS overview"
+          },
+          "win-microsoft-laps-migration",
+          "win-microsoft-legacy-emulation",
+          "win-microsoft-managing-windows-laps-with-intune"
+        ]
+      }
+    },
+    {
+      "name": "Defender Antivirus",
+      "subtitle": "Primary antivirus mode",
+      "history": [
+        {
+          "id": "win-13-0",
+          "when": "2012-10",
+          "kind": "Built in",
+          "note": "Antivirus",
+          "effect": "info",
+          "scope": "Windows 8 clients",
+          "what": "Windows 8 included antivirus protection in Windows Defender. Earlier versions of Defender focused on spyware.",
+          "verify": "Identify which product actually provides real-time protection.",
+          "sources": [
+            "win-microsoft-defender-history",
+            "win-microsoft-windows-8-lifecycle"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-13-1",
+        "kind": "Conditional",
+        "note": "Active, passive or off",
+        "effect": "check",
+        "scope": "Windows clients and servers · provider and onboarding matter",
+        "what": "Defender runs actively as primary antivirus. With a third-party product it can become passive or disabled on clients, while servers have separate coexistence rules.",
+        "change": "Test a client and a server through the vendor transition, including any interval between active providers.",
+        "revoke": "After a support contract ends, check for remaining vendor agents and access through their management console.",
+        "verify": "Compare the active antivirus provider and Defender mode after changing vendors or onboarding endpoints.",
+        "sources": [
+          "win-microsoft-antivirus-modes"
+        ]
+      }
+    },
+    {
+      "name": "Tamper protection",
+      "subtitle": "Microsoft Defender",
+      "history": [
+        {
+          "id": "win-14-0",
+          "when": "2019-10",
+          "kind": "Available",
+          "note": "Home default on",
+          "effect": "gain",
+          "scope": "Home default · managed deployments differed",
+          "what": "Microsoft enabled tamper protection by default for home users and made it generally available to Defender ATP customers.",
+          "verify": "Check the management history of devices deployed during the rollout.",
+          "sources": [
+            "win-microsoft-tamper-protection-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-14-1",
+        "kind": "Default on",
+        "note": "New deployments",
+        "effect": "gain",
+        "scope": "New Defender deployments · existing policy can differ",
+        "what": "Defender for Endpoint includes tamper protection by default in new deployments. An Intune policy takes precedence over the portal setting.",
+        "change": "When moving device groups between policies, check whether an older Intune assignment still overrides the tenant setting.",
+        "revoke": "After endpoint offboarding, confirm locally which antivirus settings remain protected from changes by administrators.",
+        "verify": "Check effective tamper protection on older device groups and review policy conflicts.",
+        "sources": [
+          "win-microsoft-tamper-protection"
+        ]
+      }
+    },
+    {
+      "name": "ASR rules",
+      "subtitle": "Attack surface reduction",
+      "history": [
+        {
+          "id": "win-15-0",
+          "when": "2017-10",
+          "kind": "Available",
+          "note": "Rule policy",
+          "effect": "info",
+          "scope": "Windows 10 1709+ · rule support varies",
+          "what": "Windows 10 version 1709 supported policy for attack surface reduction (ASR) rules that restrict risky application behavior.",
+          "verify": "Check which rules the deployed version supports.",
+          "sources": [
+            "win-microsoft-defender-policy",
+            {
+              "id": "win-microsoft-windows-10-versions",
+              "title": "Microsoft · Windows 10 releases"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-15-1",
+        "kind": "Policy",
+        "note": "Audit or block by rule",
+        "effect": "check",
+        "scope": "Defender Antivirus · new and inherited rule policies",
+        "what": "ASR enforcement depends on each rule’s mode and applicable exclusions. Audit mode records activity without blocking it.",
+        "change": "When moving from audit to blocking, retest software that earlier policies excluded from enforcement.",
+        "revoke": "Blocking future launches leaves files and tasks created by earlier runs to investigate separately.",
+        "verify": "Review effective rule modes and exclusions on a representative set of endpoints.",
+        "sources": [
+          "win-microsoft-asr-deployment",
+          "win-microsoft-asr-reference"
+        ]
+      }
+    },
+    {
+      "name": "Folder protection",
+      "subtitle": "Controlled folder access",
+      "history": [
+        {
+          "id": "win-7-0",
+          "when": "2017-10",
+          "kind": "Available",
+          "note": "Defender policy",
+          "effect": "info",
+          "what": "Windows 10 version 1709 introduced the Controlled Folder Access policy, which can restrict untrusted applications from modifying protected folders.",
+          "verify": "Check Microsoft Defender Antivirus eligibility and coverage of the folders that matter.",
+          "sources": [
+            "win-microsoft-policy-reference",
+            {
+              "id": "win-microsoft-windows-10-versions",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-7-1",
+        "kind": "Default off",
+        "note": "Ransomware control",
+        "effect": "risk",
+        "scope": "Defender Antivirus · unmanaged default",
+        "what": "Microsoft Defender’s controlled folder access is disabled by default. A device can run Defender Antivirus without this additional layer of protection.",
+        "change": "When adding protected folders, review which previously allowed applications can still write to them.",
+        "revoke": "Removing an app’s write permission cannot restore files damaged before enforcement. Test an earlier backup.",
+        "verify": "Check the effective mode and covered folders. Audit mode can help identify legitimate applications that need access before enforcement.",
+        "sources": [
+          "win-microsoft-defender",
+          {
+            "id": "win-microsoft-policy-reference",
+            "title": "Policy reference"
+          }
+        ]
+      }
+    },
+    {
+      "name": "App control",
+      "subtitle": "Software deployment",
+      "history": [
+        {
+          "id": "win-12-0",
+          "when": "2015-07",
+          "kind": "Introduced",
+          "note": "App Control",
+          "effect": "info",
+          "what": "Windows 10 introduced the technology now called App Control for Business, which lets organizations decide which applications and drivers can run.",
+          "verify": "Check whether policy actively enforces application restrictions or only records events.",
+          "sources": [
+            "win-microsoft-app-control",
+            "win-microsoft-enforcement-modes",
+            {
+              "id": "win-microsoft-windows-10-versions",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-12-1",
+        "kind": "Check setup",
+        "note": "Installer trust",
+        "effect": "check",
+        "scope": "Managed devices · enforcing policy and trusted installers",
+        "what": "Trusting a managed installer requires an App Control policy. When enabled, software can be allowed solely because of which installer delivered it, subject to deny rules.",
+        "change": "Test apps installed before managed installer tracking began alongside copies deployed after the change.",
+        "revoke": "Withdrawing deployment rights leaves earlier installations in place. Check which binaries can still run.",
+        "verify": "Review who can publish software through trusted installers and verify that updated applications remain subject to the intended policy.",
+        "sources": [
+          "win-microsoft-managed-installer-tracking",
+          "win-microsoft-app-control",
+          "win-microsoft-managed-installer-trust"
+        ]
+      }
+    },
+    {
+      "name": "Remote support",
+      "subtitle": "Help desk and remote login",
+      "history": [
+        {
+          "id": "win-11-0",
+          "when": "2023-02",
+          "kind": "Expanded",
+          "note": "Quick Assist",
+          "effect": "info",
+          "what": "The February 2023 Windows update allowed users to install Quick Assist from the Microsoft Store without administrator rights where Store access permits.",
+          "verify": "Check whether support tools are available outside the organization’s approved help desk process.",
+          "sources": [
+            "win-quick-assist-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-11-1",
+        "kind": "Check setup",
+        "note": "Helper trust",
+        "effect": "check",
+        "scope": "Quick Assist · user-approved sessions",
+        "what": "Quick Assist permits a user to authorize someone outside the organization to view or control a session. Remote Desktop has separate standing permissions for remote sign-in.",
+        "change": "When restricting Quick Assist, include older devices with separately installed remote support tools in the review.",
+        "revoke": "End active support sessions and remove any standing Remote Desktop access held by the departing provider.",
+        "verify": "Verify how users confirm a helper’s identity, which vendors retain remote access and who can sign in through Remote Desktop.",
+        "sources": [
+          "win-quick-assist-access",
+          "win-remote-desktop-permissions"
+        ]
+      }
+    },
+    {
+      "name": "Device encryption",
+      "subtitle": "BitLocker protection",
+      "history": [
+        {
+          "id": "win-9-0",
+          "when": "2024-10",
+          "kind": "Expanded",
+          "note": "More devices",
+          "effect": "gain",
+          "what": "Windows 11 version 24H2 relaxed hardware requirements for automatic BitLocker device encryption. More devices became eligible during setup.",
+          "verify": "Distinguish hardware eligibility from active protection, especially on upgraded computers.",
+          "sources": [
+            "win-microsoft-device-encryption",
+            {
+              "id": "win-microsoft-windows-11-release-dates",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-9-1",
+        "kind": "Check setup",
+        "note": "Account and hardware",
+        "effect": "check",
+        "scope": "Automatic setup · account type and hardware matter",
+        "what": "During automatic setup Windows can encrypt a drive before activating protection. A standalone PC using only local accounts can remain unprotected unless someone completes BitLocker setup.",
+        "change": "After converting a local setup to an organizational one, check each existing drive for suspended or incomplete protection.",
+        "revoke": "Before transferring a PC, review who can unlock each encrypted volume, including any secondary data drives.",
+        "verify": "Verify that protection is active and that the organization can retrieve the correct recovery key for a lost or locked device.",
+        "sources": [
+          "win-microsoft-device-encryption"
+        ]
+      }
+    },
+    {
+      "name": "BitLocker recovery",
+      "subtitle": "Key custody and release",
+      "history": [
+        {
+          "id": "win-10-0",
+          "when": "2024-10",
+          "kind": "Expanded",
+          "note": "Account hint",
+          "effect": "gain",
+          "what": "Windows 11 version 24H2 added a hint on the BitLocker recovery screen to identify the Microsoft account associated with a recovery key.",
+          "verify": "Check which account or organization holds the key, particularly after a device changes hands.",
+          "sources": [
+            "win-microsoft-recovery-key-guide",
+            {
+              "id": "win-microsoft-windows-11-release-dates",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-10-1",
+        "kind": "Check setup",
+        "note": "Owner access by default",
+        "effect": "check",
+        "scope": "BitLocker · Personal accounts or directory escrow, depending on setup",
+        "what": "When keys are backed up to Microsoft Entra, even non-admin users can retrieve their own devices’ keys by default. Tenant restrictions and Conditional Access can limit retrieval.",
+        "change": "A PC’s original owner can hold the only copy. After a transfer, match the active key ID to the new directory.",
+        "revoke": "Restricting future retrieval cannot recall a saved recovery key. Replace any key a former custodian retained.",
+        "verify": "Test retrieval as the owner and as support. Confirm the requester’s identity and key ID. Microsoft cannot recreate a lost key.",
+        "sources": [
+          "win-microsoft-recovery-key-guide",
+          "win-microsoft-help-desk-process",
+          "win-microsoft-recovery-planning",
+          "win-microsoft-bitlocker-self-service-and-tenant-restrictions"
+        ]
+      }
+    },
+    {
+      "name": "SMB signing",
+      "subtitle": "Required directions",
+      "history": [
+        {
+          "id": "win-4-0",
+          "when": "2024-10",
+          "kind": "Default on",
+          "note": "Both directions",
+          "effect": "gain",
+          "what": "Pro, Enterprise and Education require inbound and outbound signing by default. Home does not require either direction by default.",
+          "verify": "Check both client and server signing requirements. Record the edition alongside the release.",
+          "sources": [
+            {
+              "id": "win-microsoft-smb-signing",
+              "title": "Microsoft"
+            },
+            {
+              "id": "win-microsoft-windows-11-release-dates",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "win-4-1",
+          "when": "2024-11",
+          "kind": "Default on",
+          "note": "Outbound",
+          "effect": "gain",
+          "what": "The general server default requires outbound signing. Inbound requirements can depend on role and policy.",
+          "verify": "Review both directions and any domain controller policy. Do not carry the Windows 11 client rule over to servers.",
+          "sources": [
+            {
+              "id": "win-microsoft-smb-signing",
+              "title": "Microsoft"
+            },
+            "win-windows-server-release-info"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-4-2",
+        "kind": "Conditional",
+        "note": "Home and Server differ",
+        "effect": "check",
+        "scope": "Windows 11 24H2 / Server 2025 · policy can override",
+        "what": "Windows 11 24H2 Pro, Enterprise and Education require signing in both directions by default. Home requires neither, while Server 2025 generally requires outbound signing only.",
+        "change": "When upgrading file servers and clients separately, test both directions against older network storage appliances.",
+        "revoke": "Signed connections still carry authorized file requests. Close former users’ sessions and remove their share permissions.",
+        "verify": "Compare effective inbound and outbound requirements with each machine’s role.",
+        "sources": [
+          "win-microsoft-smb-signing"
+        ]
+      }
+    },
+    {
+      "name": "NTLMv1",
+      "subtitle": "Protocol and network SSO",
+      "history": [
+        {
+          "id": "win-5-0",
+          "when": "before",
+          "until": "2024-10",
+          "kind": "Available",
+          "note": "Protocol support",
+          "effect": "legacy",
+          "what": "Earlier versions supported NTLMv1 for compatibility. Windows 7 clients already sent NTLMv2 by default. NTLMv1 support and active use are different facts.",
+          "verify": "Review authentication policy and actual protocol use before assuming a dependency on version 1.",
+          "sources": [
+            "win-microsoft-lan-manager-policy",
+            {
+              "id": "win-microsoft-ntlm-guidance",
+              "title": "NTLM audit guidance"
+            }
+          ]
+        },
+        {
+          "id": "win-5-1",
+          "when": "2024-06",
+          "kind": "Deprecated",
+          "note": "NTLMv1",
+          "effect": "legacy",
+          "what": "Microsoft deprecated NTLMv1 in June 2024. Windows 11 24H2 and Windows Server 2025 subsequently removed that protocol.",
+          "verify": "Track client and server upgrade dates separately. NTLMv2 has a separate lifecycle.",
+          "sources": [
+            "win-microsoft-ntlm-guidance"
+          ]
+        },
+        {
+          "id": "win-5-2",
+          "when": "2024-10",
+          "kind": "Removed",
+          "note": "Windows 11",
+          "effect": "gain",
+          "what": "Microsoft removed NTLMv1 from Windows 11 version 24H2.",
+          "verify": "Identify legacy authentication dependencies. NTLMv2 is a separate protocol version.",
+          "sources": [
+            {
+              "id": "win-microsoft-removed-features",
+              "title": "Microsoft"
+            },
+            {
+              "id": "win-microsoft-windows-11-release-dates",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "win-5-3",
+          "when": "2024-11",
+          "kind": "Removed",
+          "note": "Server 2025",
+          "effect": "gain",
+          "what": "Microsoft removed NTLMv1 from Windows Server 2025.",
+          "verify": "Identify legacy authentication dependencies. NTLMv2 is a separate protocol version.",
+          "sources": [
+            {
+              "id": "win-microsoft-removed-features",
+              "title": "Microsoft"
+            },
+            "win-windows-server-release-info"
+          ]
+        },
+        {
+          "id": "win-5-5",
+          "when": "2026-10-13",
+          "kind": "Enforced",
+          "note": "SSO credentials",
+          "effect": "gain",
+          "scope": "Windows 11 24H2–26H2 and Server 2025 · Credential Guard off, no explicit override",
+          "what": "The October updates switched single sign-on using NTLMv1-derived credentials from audit to block by default. These credentials remained in some MS-CHAPv2 connections after protocol removal.",
+          "verify": "Test affected Wi-Fi, wired and VPN connections on updated devices. Check explicit exceptions and previously audited dependencies.",
+          "sources": [
+            "win-microsoft-ntlmv1-derived-credentials-and-october-enforcem"
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-5-4",
+        "kind": "Removed",
+        "note": "11 24H2+ and Server 2025+",
+        "effect": "gain",
+        "scope": "Windows 11 24H2+ and Server 2025 · Network sign-in also depends on servicing and policy",
+        "what": "Windows removed the NTLMv1 protocol. The October 2026 updates separately block use of NTLMv1-derived credentials for network single sign-on by default.",
+        "change": "The update changes the default only where Credential Guard is off and no explicit override applies. Older audit settings can persist.",
+        "revoke": "After retiring NTLMv1, disable obsolete accounts that could still authenticate to other services.",
+        "verify": "Check enterprise Wi-Fi, wired and VPN sign-in that relies on MS-CHAPv2. Review NTLMv2 and older hosts separately.",
+        "sources": [
+          "win-microsoft-removed-features",
+          "win-microsoft-ntlmv1-derived-credentials-and-october-enforcem"
+        ]
+      }
+    },
+    {
+      "name": "PowerShell 2.0",
+      "subtitle": "Legacy Windows engine",
+      "history": [
+        {
+          "id": "win-6-0",
+          "when": "before",
+          "until": "2025-08",
+          "kind": "Introduced",
+          "note": "Windows 7",
+          "effect": "legacy",
+          "what": "Windows 7 included the Windows PowerShell 2.0 engine. Later Windows releases retained it for compatibility while newer engines shipped.",
+          "verify": "Check which versions are installed and which legacy applications still require 2.0.",
+          "sources": [
+            {
+              "id": "win-microsoft-removed-features",
+              "title": "Microsoft removals"
+            }
+          ]
+        },
+        {
+          "id": "win-6-1",
+          "when": "2017-10",
+          "kind": "Deprecated",
+          "note": "Legacy engine",
+          "effect": "legacy",
+          "what": "Microsoft deprecated Windows PowerShell 2.0 with the Fall Creators Update. Deprecation preceded its removal from serviced Windows releases by several years.",
+          "verify": "Check installed components and script dependencies. Deprecation alone did not remove the engine.",
+          "sources": [
+            "win-powershell-team",
+            {
+              "id": "win-microsoft-windows-10-versions",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "win-6-2",
+          "when": "2025-08",
+          "kind": "Removed",
+          "note": "Via updates",
+          "effect": "gain",
+          "what": "Microsoft removed Windows PowerShell 2.0 from Windows 11 24H2 in August 2025 and from Server 2025 in September 2025 through servicing updates.",
+          "verify": "Record the installed update level. PowerShell 5.1 and 7 have separate lifecycles.",
+          "sources": [
+            {
+              "id": "win-microsoft-removed-features",
+              "title": "Microsoft"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "win-6-3",
+        "kind": "Removed",
+        "note": "After servicing updates",
+        "effect": "gain",
+        "scope": "Windows 11 24H2 / Server 2025 · 2025 servicing updates",
+        "what": "Serviced Windows 11 24H2 and Server 2025 builds no longer include the Windows PowerShell 2.0 engine. Modern PowerShell versions remain available.",
+        "change": "Check updated task definitions for explicit engine versions, especially on hosts rebuilt from older installation media.",
+        "revoke": "Removing the engine leaves scheduled tasks and their run-as accounts available to invoke other installed versions.",
+        "verify": "Check the installed update level and older scripts that require version 2.",
+        "sources": [
+          "win-microsoft-removed-features"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "Microsoft warns that reusing a local administrator password across a fleet can turn one compromised PC into access to many others.",
+      "sources": [
+        "win-microsoft-on-lateral-movement"
+      ]
+    },
+    {
+      "text": "In 2024, Microsoft observed people posing as support staff and using Quick Assist sessions in incidents that led to ransomware.",
+      "sources": [
+        {
+          "id": "win-microsoft-support-impersonation",
+          "title": "Microsoft threat research"
+        }
+      ]
+    }
+  ],
+  "further_reading": [
+    "win-windows-and-active-directory",
+    "win-windows-11-version-comparison",
+    {
+      "id": "win-microsoft-removed-features",
+      "title": "Windows component removals"
+    },
+    "mac-cis-benchmarks",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "name": "Chrome",
+  "reviewed": "2026-12-23",
+  "scope": "Desktop Chrome on Windows, macOS and Linux. Dates mark announcements or Stable rollouts. Check the running version and operating system. Work profiles, browser enrollment and website session controls cover different things.",
+  "current_label": "Applies to",
+  "initial": "chrome-0-3",
+  "periods": {
+    "2015-05-13": {
+      "release": "Windows",
+      "context": "Store enforcement"
+    },
+    "2018-07-11": {
+      "release": "Chrome 67",
+      "context": "Rollout report"
+    },
+    "2018-10-16": {
+      "release": "Chrome 70",
+      "context": "User controls"
+    },
+    "2019-04-11": {
+      "release": "Chrome",
+      "context": "Cloud management"
+    },
+    "2020-12-08": {
+      "release": "Chrome",
+      "context": "Password storage"
+    },
+    "2023-08": {
+      "release": "Chrome 116",
+      "context": "Security updates"
+    },
+    "2024-03-14": {
+      "release": "Safe Browsing",
+      "context": "Standard mode"
+    },
+    "2024-07-24": {
+      "release": "Downloads",
+      "context": "File warnings"
+    },
+    "2024-07-30": {
+      "release": "Chrome 127",
+      "context": "Windows cookies"
+    },
+    "2024-09-19": {
+      "release": "Chrome",
+      "context": "Passkeys"
+    },
+    "2024-10-09": {
+      "release": "Extensions",
+      "context": "Manifest V2"
+    },
+    "2025-08-05": {
+      "release": "Chrome 139",
+      "context": "Manifest V2"
+    },
+    "2025-10-02": {
+      "release": "Workspace",
+      "context": "Gemini in Chrome"
+    },
+    "2025-10-28": {
+      "release": "Chrome 142",
+      "context": "Account storage"
+    },
+    "2026-04-09": {
+      "release": "Chrome 146",
+      "context": "Windows DBSC"
+    },
+    "2026-09-08": {
+      "release": "Chrome 153",
+      "context": "Stable releases"
+    },
+    "2026-09-22": {
+      "release": "Chrome 154",
+      "context": "Windows devices"
+    },
+    "2026-10-06": {
+      "release": "Chrome 155",
+      "context": "HTTPS warnings"
+    }
+  },
+  "controls": [
+    {
+      "name": "Extension installs",
+      "subtitle": "Store and admin approval",
+      "history": [
+        {
+          "id": "chrome-0-0",
+          "when": "2015-05-13",
+          "kind": "Restricted",
+          "note": "Off-store sources",
+          "effect": "gain",
+          "scope": "Windows · All release channels, with development and enterprise exceptions",
+          "what": "Chrome extended Web Store hosting requirements to every Windows channel. Enterprise deployments and local development kept separate install paths.",
+          "verify": "Check whether extensions outside the store have a managed source and owner.",
+          "sources": [
+            "chrome-chromium-extension-sources"
+          ]
+        },
+        {
+          "id": "chrome-0-1",
+          "when": "2024-10-09",
+          "until": "2025-08-05",
+          "kind": "Phase-out",
+          "note": "Older extensions",
+          "effect": "legacy",
+          "scope": "Stable rollout · Enterprises could temporarily defer enforcement",
+          "what": "Google announced the start of a gradual rollout to disable Manifest V2 extensions on Stable. Users could temporarily turn them back on, and enterprise policy could delay the change.",
+          "verify": "Identify required extensions that had yet to migrate.",
+          "sources": [
+            "chrome-manifest-v2-timeline"
+          ]
+        },
+        {
+          "id": "chrome-0-2",
+          "when": "2025-08-05",
+          "kind": "Removed",
+          "note": "Manifest V2",
+          "effect": "gain",
+          "scope": "Chrome 139 and later · Includes profiles upgraded under an enterprise exception",
+          "what": "Chrome removed support for Manifest V2. Chrome 138 was the last version where enterprise policy could keep these extensions running.",
+          "verify": "Confirm that old builds and unsupported dependencies have been retired.",
+          "sources": [
+            "chrome-manifest-v2-timeline",
+            "chrome-139-stable-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-0-3",
+        "kind": "Allowed",
+        "note": "No admin approval needed",
+        "effect": "risk",
+        "scope": "Desktop Chrome · Web Store installs unless administrator policy limits them",
+        "what": "Users can install Chrome Web Store extensions without administrator approval by default.",
+        "change": "Blocking an installed extension disables it. Lifting the block can turn it back on.",
+        "revoke": "Removing an extension cannot recall data it sent to a publisher. Review any linked accounts.",
+        "verify": "Compare allowed publishers and forced installs with the extensions actually present. Test what happens when a block expires.",
+        "sources": [
+          "chrome-installation-defaults",
+          "chrome-google-app-and-extension-management",
+          "chrome-manifest-v2-timeline"
+        ]
+      }
+    },
+    {
+      "name": "Extension access",
+      "subtitle": "Site grants and updates",
+      "history": [
+        {
+          "id": "chrome-1-0",
+          "when": "2018-10-16",
+          "kind": "Available",
+          "note": "Per-site grants",
+          "effect": "info",
+          "scope": "Desktop Chrome · Extensions requesting access to websites",
+          "what": "Chrome added user controls for restricting extension access to particular websites or a click on the current page.",
+          "verify": "Check which extensions requested access across all sites.",
+          "sources": [
+            "chrome-chromium-extension-site-permissions",
+            "chrome-70-stable-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-1-1",
+        "kind": "Check setup",
+        "note": "Forced installs and grants",
+        "effect": "check",
+        "scope": "Desktop · Installed extensions with access to page content",
+        "what": "Site permissions determine what an extension can read or change. Administrator-forced installs get permissions silently and users cannot disable them.",
+        "change": "The force-install URL normally controls the initial install. Later updates follow the extension manifest unless overridden.",
+        "revoke": "Check for remaining grants to the publisher’s service and copies of data already shared.",
+        "verify": "Identify extensions that can read sign-in or admin pages. Check who supplies their updates and who controls proxy settings.",
+        "sources": [
+          "chrome-manage-extension-access",
+          "chrome-chromium-extension-site-permissions",
+          "chrome-chromium-forced-installs-permissions-and-updates"
+        ]
+      }
+    },
+    {
+      "name": "Management scope",
+      "subtitle": "Browser and profile",
+      "history": [
+        {
+          "id": "chrome-2-0",
+          "when": "2019-04-11",
+          "kind": "Available",
+          "note": "GA confirmed",
+          "effect": "info",
+          "scope": "Enterprise · Administrators must enroll the browser",
+          "what": "By April 11, Google had confirmed general availability of Chrome Browser Cloud Management. Administrators could enroll installations across operating systems.",
+          "verify": "Compare enrolled browsers against the devices used for work.",
+          "sources": [
+            "chrome-google-cloud-general-availability"
+          ]
+        },
+        {
+          "id": "chrome-2-1",
+          "when": "2026-09-22",
+          "kind": "Changed",
+          "note": "Personal PCs",
+          "effect": "info",
+          "scope": "Windows · Personal devices outside a full Entra or Active Directory join",
+          "what": "Chrome added checks to avoid treating a personal Windows computer as enterprise-managed solely because someone signed in with a work or school account.",
+          "verify": "Recheck enforcement on personal computers after upgrades, especially where management was inferred from account sign-in.",
+          "sources": [
+            "chrome-google-windows-management-detection",
+            "chrome-154-stable-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-2-2",
+        "kind": "Fails open",
+        "note": "Can start unmanaged",
+        "effect": "risk",
+        "scope": "Desktop Chrome · Cloud enrollment attempted without mandatory enrollment",
+        "what": "If cloud enrollment fails, Chrome starts unmanaged by default. An invalid or revoked enrollment token can leave an installation outside browser-wide cloud policy.",
+        "change": "An existing work profile can receive policy even if the browser never enrolled. Personal profiles fall outside that policy.",
+        "revoke": "Removing the work account leaves browser management and personal profiles to check separately.",
+        "verify": "Match deployed devices to enrolled browsers. Test a failed enrollment and inspect effective policy in both work and personal profiles.",
+        "sources": [
+          "chrome-google-managed-profiles-and-browsers",
+          "chrome-google-windows-management-detection",
+          "chrome-google-browser-enrollment-and-startup-behavior"
+        ]
+      }
+    },
+    {
+      "name": "Profile separation",
+      "subtitle": "Work and personal data",
+      "history": [],
+      "current": {
+        "id": "chrome-11-0",
+        "kind": "Suggested",
+        "note": "Users can decline",
+        "effect": "risk",
+        "scope": "Desktop Chrome · Managed Google sign-in outside Incognito",
+        "what": "Chrome suggests a separate managed profile by default. A user who declines can continue browsing in an unmanaged profile.",
+        "change": "Bringing prior data into work converts the existing profile. Starting clean leaves the old profile accessible.",
+        "revoke": "Deleting a work profile leaves separate personal profiles and their saved data to check.",
+        "verify": "Test declining the prompt. Then check where prior bookmarks and passwords end up when a user accepts.",
+        "sources": [
+          "chrome-google-profile-separation-and-data-migration"
+        ]
+      }
+    },
+    {
+      "name": "Sign-in and sync",
+      "subtitle": "Work and personal accounts",
+      "history": [
+        {
+          "id": "chrome-3-0",
+          "when": "2018-10-16",
+          "kind": "Available",
+          "note": "Sign-in choice",
+          "effect": "info",
+          "scope": "Desktop · At the time, enabling Sync required a separate choice",
+          "what": "Chrome added the option to stop linking sign-in on Google websites with browser sign-in. Signing in alone did not turn on full sync.",
+          "verify": "Distinguish the account shown in the browser from the data the user chose to sync.",
+          "sources": [
+            "chrome-google-chrome-70-sign-in-and-sync",
+            "chrome-70-stable-release"
+          ]
+        },
+        {
+          "id": "chrome-3-1",
+          "when": "2025-10-28",
+          "kind": "Rollout",
+          "note": "Account storage",
+          "effect": "info",
+          "scope": "Windows, macOS and Linux · Gradual rollout by profile",
+          "what": "Chrome began rolling out a simpler sign-in experience on desktop. Users could store browser data in a Google Account without a separate Sync switch. Existing data policies continued to apply.",
+          "verify": "Check the actual account and data controls on upgraded profiles, even when the old Sync option is absent.",
+          "sources": [
+            "chrome-google-desktop-sign-in-rollout",
+            "chrome-142-stable-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-3-2",
+        "kind": "Check setup",
+        "note": "Personal vs. work account",
+        "effect": "check",
+        "scope": "Desktop · Web sign-in, Chrome sign-in and selected data types are distinct",
+        "what": "Signing in to Gmail and signing in to Chrome are separate choices. Signed-in Chrome users can save data to their account. History and tabs have a separate choice.",
+        "change": "Check the account and data types an older profile already syncs before changing the sign-in policy.",
+        "revoke": "A work-account sign-out cannot remove copies saved to a separate personal account.",
+        "verify": "Test whether a user can choose a personal account for work data on both corporate and personal devices.",
+        "sources": [
+          "chrome-browser-and-web-sign-in",
+          "chrome-google-desktop-sign-in-rollout",
+          {
+            "id": "chrome-google-profile-separation-and-data-migration",
+            "title": "Google · Chrome account policies"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Saved passwords",
+      "subtitle": "Storage and prior entries",
+      "history": [
+        {
+          "id": "chrome-4-2",
+          "when": "2020-12-08",
+          "kind": "Announced",
+          "note": "Account saves",
+          "effect": "info",
+          "scope": "Desktop Chrome · Signed-in users",
+          "what": "Google announced that signed-in users would be able to save passwords to their account without enabling full Chrome Sync. Rollout would follow over several months.",
+          "verify": "Check the chosen storage location separately from the Sync setting.",
+          "sources": [
+            "chrome-chromium-account-storage-announcement"
+          ]
+        },
+        {
+          "id": "chrome-4-0",
+          "when": "2025-10-28",
+          "kind": "Rollout",
+          "note": "Sign-in changes",
+          "effect": "info",
+          "scope": "Desktop · Simplified sign-in rollout, subject to enterprise policy",
+          "what": "Chrome 142 simplified how users signed in to save data to their Google Account. Saving passwords to an account without turning on full Sync was already available.",
+          "verify": "Review both local password storage and Google Account storage.",
+          "sources": [
+            "chrome-google-desktop-sign-in-rollout",
+            "chrome-142-stable-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-4-1",
+        "kind": "Default on",
+        "note": "Save prompt · prior entries",
+        "effect": "check",
+        "scope": "Desktop · A user must accept the offer to save a password",
+        "what": "Chrome offers to save passwords by default. A signed-in user can store them in a Google Account.",
+        "change": "Turning off password saving leaves previously saved passwords usable.",
+        "revoke": "Removing a managed profile cannot invalidate a saved password. Rotate shared credentials at the service.",
+        "verify": "Check where an existing work password is stored and whether it still fills after new saves are blocked.",
+        "sources": [
+          "chrome-google-password-storage",
+          "chrome-existing-passwords"
+        ]
+      }
+    },
+    {
+      "name": "Passkey storage",
+      "subtitle": "Device or account",
+      "history": [
+        {
+          "id": "chrome-12-0",
+          "when": "2024-09-19",
+          "kind": "Announced",
+          "note": "Desktop sync",
+          "effect": "info",
+          "scope": "Google Password Manager · Supported desktop systems",
+          "what": "Google announced desktop support for creating and synchronizing passkeys through Google Password Manager, extending support beyond Android.",
+          "verify": "Identify which desktop credentials users can recover on another device.",
+          "sources": [
+            "chrome-desktop-passkey-synchronization"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-12-1",
+        "kind": "By provider",
+        "note": "Sync or device-bound",
+        "effect": "check",
+        "scope": "Passkeys · Google Password Manager and other credential providers",
+        "what": "Passkeys in Google Password Manager can sync across eligible devices. A phishing-resistant sign-in alone does not establish that the key stays on one device.",
+        "change": "A new provider or device policy does not identify where earlier passkeys were saved.",
+        "revoke": "Wiping one laptop can leave synced passkeys elsewhere. Remove the registration at the service when access ends.",
+        "verify": "Check the credential provider, who controls account recovery and whether the service requires a device-bound key.",
+        "sources": [
+          "chrome-desktop-passkey-synchronization"
+        ]
+      }
+    },
+    {
+      "name": "Cookie protection",
+      "subtitle": "Local keys and sessions",
+      "history": [
+        {
+          "id": "chrome-5-0",
+          "when": "2024-07-30",
+          "kind": "Introduced",
+          "note": "App-bound keys",
+          "effect": "gain",
+          "scope": "Windows · Chrome 127 began with cookies",
+          "what": "Chrome began binding the encryption of locally stored cookies to the browser application on supported Windows installations.",
+          "verify": "Confirm which Windows profiles support the protection, especially where users roam between devices.",
+          "sources": [
+            "chrome-google-windows-cookie-protection"
+          ]
+        },
+        {
+          "id": "chrome-5-2",
+          "when": "2026-04-09",
+          "kind": "Available",
+          "note": "Bound sessions",
+          "effect": "info",
+          "scope": "Participating sites · Supported hardware on Windows and macOS",
+          "what": "Google confirmed public Windows availability of Device Bound Session Credentials in Chrome 146. Enterprise notes describe a gradual rollout starting with 145 on Windows and 147 on macOS.",
+          "verify": "Check browser eligibility and whether the site actually uses device-bound sessions.",
+          "sources": [
+            {
+              "id": "chrome-google-desktop-sign-in-rollout",
+              "title": "Chrome Enterprise · DBSC rollout by OS"
+            },
+            "chrome-google-windows-availability-and-site-requirements"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-5-1",
+        "kind": "Local default",
+        "note": "Site binding varies",
+        "effect": "gain",
+        "scope": "Eligible Windows installations · Device Bound Session Credentials also available on supported macOS devices",
+        "what": "On eligible Windows systems, Chrome ties local cookie encryption to the app by default. Device Bound Session Credentials (DBSC) separately tie a participating site’s session to supported hardware.",
+        "change": "Existing sites need to implement session binding. Updating Chrome alone leaves ordinary sessions in use.",
+        "revoke": "A protected cookie can still represent a valid session. End that session at the service.",
+        "verify": "Check roaming profiles and encryption exceptions. Confirm that sensitive sites register and refresh device-bound sessions and honor revocation.",
+        "sources": [
+          "chrome-google-windows-cookie-protection",
+          "chrome-chromium-app-bound-encryption-default",
+          {
+            "id": "chrome-google-desktop-sign-in-rollout",
+            "title": "Chrome Enterprise · DBSC rollout by OS"
+          },
+          "chrome-google-windows-availability-and-site-requirements"
+        ]
+      }
+    },
+    {
+      "name": "Gemini in Chrome",
+      "subtitle": "Tab sharing and actions",
+      "history": [
+        {
+          "id": "chrome-13-0",
+          "when": "2025-10-02",
+          "kind": "Rollout",
+          "note": "Eligible plans",
+          "effect": "info",
+          "scope": "Eligible Workspace editions · Extended rollout",
+          "what": "Gemini in Chrome started rolling out enabled for eligible accounts unless an admin had already disabled the Gemini service or Chrome integration.",
+          "verify": "Check both the service and browser settings for the affected organizational units.",
+          "sources": [
+            "chrome-workspace-gemini-in-chrome-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-13-1",
+        "kind": "Tab shared",
+        "note": "When Gemini opens",
+        "effect": "risk",
+        "scope": "Eligible desktop users with Gemini in Chrome available · Auto browse setting applies to managed users",
+        "what": "Opening Gemini in Chrome shares the current tab by default. Auto browse, which lets Gemini act on websites, starts off for managed users.",
+        "change": "Earlier service restrictions can block availability. Check inherited browser policy and the user’s tab-sharing preference.",
+        "revoke": "Stopping tab sharing prevents further sharing from that tab. Check retention of content already sent to Gemini.",
+        "verify": "Open Gemini on a harmless test page. Check shared tabs, the active account and whether it can take actions.",
+        "sources": [
+          "chrome-enterprise-managed-availability-and-auto-browse",
+          "chrome-google-how-gemini-uses-shared-tabs",
+          "chrome-workspace-gemini-in-chrome-rollout"
+        ]
+      }
+    },
+    {
+      "name": "Safe Browsing",
+      "subtitle": "Phishing and malware",
+      "history": [
+        {
+          "id": "chrome-6-0",
+          "when": "2024-03-14",
+          "kind": "Expanded",
+          "note": "Real-time checks",
+          "effect": "gain",
+          "scope": "Desktop · Standard protection rollout announced",
+          "what": "Google added real-time checks against known dangerous sites to Standard protection. Earlier versions relied on a periodically refreshed local list.",
+          "verify": "Check which protection mode is active on managed and unmanaged profiles.",
+          "sources": [
+            "chrome-google-real-time-safe-browsing"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-6-1",
+        "kind": "Default on",
+        "note": "Standard protection",
+        "effect": "gain",
+        "scope": "Desktop · Enhanced protection is a separate choice",
+        "what": "Standard protection is the default. It warns about known dangerous sites, extensions and downloads. Enhanced protection adds checks and sends more information to Google.",
+        "change": "A newer build does not establish which protection level an existing profile uses.",
+        "revoke": "A later warning cannot recall a submitted password. Reset exposed credentials and end affected sessions.",
+        "verify": "Compare effective protection in managed and unmanaged profiles. Check what information leaves the device.",
+        "sources": [
+          "chrome-protection-levels",
+          "chrome-google-real-time-safe-browsing"
+        ]
+      }
+    },
+    {
+      "name": "Downloads",
+      "subtitle": "Warnings and enforcement",
+      "history": [
+        {
+          "id": "chrome-7-0",
+          "when": "2024-07-24",
+          "kind": "Expanded",
+          "note": "Warning levels",
+          "effect": "gain",
+          "scope": "Desktop · Google described the updated warning experience",
+          "what": "Chrome introduced distinct warnings for suspicious and dangerous downloads. How Chrome examines password-protected archives depends on the Safe Browsing mode.",
+          "verify": "Review the effect of warning overrides on users who regularly download archives.",
+          "sources": [
+            "chrome-google-download-warnings"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-7-1",
+        "kind": "Check setup",
+        "note": "Warnings vs. blocks",
+        "effect": "check",
+        "scope": "Desktop · User decisions and organization-wide download restrictions",
+        "what": "Chrome blocks dangerous downloads by default. Some warnings still let the user keep a file. Managed restrictions can remove that choice.",
+        "change": "Tighter rules govern later download decisions. They do not clean up files already saved.",
+        "revoke": "Downloads outside the browser profile can remain on a reassigned computer after the account is removed.",
+        "verify": "Confirm which files users can keep after a warning and which downloads policy blocks outright.",
+        "sources": [
+          "chrome-download-decisions",
+          "chrome-google-enterprise-download-controls"
+        ]
+      }
+    },
+    {
+      "name": "HTTPS warnings",
+      "subtitle": "Public and internal sites",
+      "history": [
+        {
+          "id": "chrome-8-0",
+          "when": "2026-10-06",
+          "kind": "Default on",
+          "note": "Public sites",
+          "effect": "gain",
+          "scope": "Desktop · Chrome 155 rollout followed Enhanced protection users in Chrome 150",
+          "what": "With the Chrome 155 Stable rollout, Chrome began asking before a first visit to a public site that only supports HTTP. Users with Enhanced protection had received this behavior earlier.",
+          "verify": "Check for exceptions on older web applications and whether private destinations need separate coverage.",
+          "sources": [
+            "chrome-google-chrome-155-enterprise-release-notes",
+            "chrome-155-stable-rollout-date"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-8-1",
+        "kind": "Default on",
+        "note": "Public sites only",
+        "effect": "gain",
+        "scope": "Chrome 155+ · Default warning scope unless policy or user settings differ",
+        "what": "Chrome asks before the first insecure visit to a public site. Private network addresses and single-label internal names fall outside the default. Users can approve exceptions.",
+        "change": "Check previously approved sites and inherited HTTP exceptions when rolling out stricter warnings.",
+        "revoke": "A later HTTPS requirement cannot protect credentials already sent over an insecure connection.",
+        "verify": "Test a first visit to public and internal HTTP services using a clean profile and a returning one.",
+        "sources": [
+          "chrome-google-chrome-155-enterprise-release-notes"
+        ]
+      }
+    },
+    {
+      "name": "Site isolation",
+      "subtitle": "Cross-site data protection",
+      "history": [
+        {
+          "id": "chrome-9-0",
+          "when": "2018-07-11",
+          "kind": "Rollout",
+          "note": "Desktop default",
+          "effect": "gain",
+          "scope": "Desktop · Google reported 99% coverage in July 2018",
+          "what": "Chrome separated content from different sites into isolated browser processes. Google reported broad coverage while holding back a small share of users for monitoring.",
+          "verify": "Check for older installations and administrative exceptions to site isolation.",
+          "sources": [
+            "chrome-google-site-isolation-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-9-1",
+        "kind": "Default on",
+        "note": "Separate site processes",
+        "effect": "gain",
+        "scope": "Windows, macOS and Linux · Includes upgraded browsers",
+        "what": "Desktop Chrome isolates pages from different sites in separate processes by default.",
+        "change": "Existing extensions can retain permission to read multiple sites despite stronger process isolation.",
+        "revoke": "Separate processes do not end web sessions. Check signed-in profiles before handing a device to another user.",
+        "verify": "Confirm isolation is active. Review which extensions can read data across sites independently of that protection.",
+        "sources": [
+          "chrome-chromium-site-isolation-scope",
+          "chrome-manage-extension-access"
+        ]
+      }
+    },
+    {
+      "name": "Browser updates",
+      "subtitle": "Relaunch and rollout",
+      "history": [
+        {
+          "id": "chrome-10-0",
+          "when": "2023-08",
+          "kind": "Expanded",
+          "note": "Weekly fixes",
+          "effect": "gain",
+          "scope": "Stable channel · Security releases between major versions",
+          "what": "Chrome moved to weekly Stable updates between major releases to deliver security fixes sooner.",
+          "verify": "Check how quickly a released build becomes the version actually running.",
+          "sources": [
+            "chrome-google-security-updates"
+          ]
+        },
+        {
+          "id": "chrome-10-1",
+          "when": "2026-09-08",
+          "kind": "Changed",
+          "note": "Two-week cycle",
+          "effect": "info",
+          "scope": "Standard Stable channel · Major releases",
+          "what": "Chrome moved major Stable releases from a four-week to a two-week cycle. Security fixes between releases follow a separate schedule.",
+          "verify": "Compare the rollout schedule with the browser channel assigned to each device.",
+          "sources": [
+            "chrome-release-cycle"
+          ]
+        }
+      ],
+      "current": {
+        "id": "chrome-10-2",
+        "kind": "No deadline",
+        "note": "Relaunch left to user",
+        "effect": "risk",
+        "scope": "Desktop Chrome · No managed relaunch requirement",
+        "what": "Chrome signals a pending update by default. Without a managed deadline, the user decides when to relaunch.",
+        "change": "A downloaded update takes effect at relaunch. Pinned versions can keep older builds in service.",
+        "revoke": "Signing out of a work account leaves the installed build in place for the next user.",
+        "verify": "Compare running versions with pending updates on long-running devices. Check restart deadlines, pinned versions and update channels.",
+        "sources": [
+          "chrome-update-installation",
+          "chrome-google-managed-restarts",
+          "chrome-release-cycle"
+        ]
+      }
+    }
+  ],
+  "context": [],
+  "further_reading": [
+    "mac-cis-benchmarks",
+    "chrome-enterprise-release-notes",
+    "chrome-enterprise-policy-catalog",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

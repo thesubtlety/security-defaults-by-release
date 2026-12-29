@@ -1,0 +1,503 @@
+{
+  "name": "Jira Cloud",
+  "reviewed": "2026-12-23",
+  "scope": "Jira Cloud and Jira Service Management use different models for licensed users, customers and participants. Older sources use the term project for what Atlassian now calls a space.",
+  "current_label": "Applies to",
+  "initial": "jira-0-2",
+  "periods": {
+    "2018-03": {
+      "release": "REST API",
+      "context": "Deprecation"
+    },
+    "2019-06": {
+      "release": "REST API",
+      "context": "Phase-out begins"
+    },
+    "2020-03": {
+      "release": "Jira Cloud",
+      "context": "Automation"
+    },
+    "2020-06": {
+      "release": "Jira",
+      "context": "Project trash"
+    },
+    "2020-07-13": {
+      "release": "Next-gen",
+      "context": "Work items"
+    },
+    "2021-08": {
+      "release": "Jira Service",
+      "context": "Service projects"
+    },
+    "2024-05": {
+      "release": "App access",
+      "context": "Data policies"
+    },
+    "2024-06": {
+      "release": "Guard",
+      "context": "Anonymous access"
+    },
+    "2024-12": {
+      "release": "API tokens",
+      "context": "Account policies"
+    },
+    "2025-03": {
+      "release": "API tokens",
+      "context": "Earlier tokens"
+    },
+    "2026-03": {
+      "release": "API tokens",
+      "context": "Legacy expiry",
+      "label": "Mar–May 2026"
+    }
+  },
+  "controls": [
+    {
+      "name": "REST passwords",
+      "subtitle": "Jira Cloud API",
+      "history": [
+        {
+          "id": "jira-0-0",
+          "when": "2018-03",
+          "until": "2019-06",
+          "kind": "Deprecated",
+          "note": "Passwords & cookies",
+          "effect": "legacy",
+          "what": "Atlassian announced the retirement of password-based Basic authentication and cookie-based authentication for Jira Cloud REST APIs.",
+          "verify": "Identify which integrations still depend on user passwords or session cookies.",
+          "sources": [
+            "jira-atlassian-notice"
+          ]
+        },
+        {
+          "id": "jira-0-1",
+          "when": "2019-06",
+          "kind": "Phase-out",
+          "note": "From June 3",
+          "effect": "gain",
+          "scope": "Cloud REST calls · password and cookie authentication",
+          "what": "Atlassian began progressively disabling those methods on June 3, 2019. Basic authentication using an API token remained available.",
+          "verify": "Distinguish account-password authentication from API-token use. The phase-out start date does not establish the cutover date for every site.",
+          "sources": [
+            "jira-developer-announcement",
+            {
+              "id": "jira-atlassian-rest-authentication",
+              "title": "Current API authentication"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-0-2",
+        "kind": "Removed",
+        "note": "Account passwords",
+        "effect": "gain",
+        "scope": "Jira Cloud REST API · account passwords",
+        "what": "Jira Cloud REST clients can still use Basic authentication with an email address and an API token. The password phase-out removed the account password option.",
+        "change": "Older REST clients could keep the Basic authentication scheme only by replacing the account password with an API token.",
+        "revoke": "Revoke the integration’s token explicitly and check other clients using that account for distinct credentials.",
+        "verify": "Check the identity, token and permissions used by each integration.",
+        "sources": [
+          "jira-atlassian-rest-authentication",
+          {
+            "id": "jira-atlassian-token-policy",
+            "title": "Atlassian · token lifetimes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "API token lifetime",
+      "subtitle": "Atlassian accounts",
+      "history": [
+        {
+          "id": "jira-1-0",
+          "when": "2024-12",
+          "kind": "New default",
+          "note": "One year",
+          "effect": "gain",
+          "scope": "New account tokens after 15 December 2024",
+          "what": "New tokens created after December 15, 2024 default to a one-year lifetime. The owner may choose a shorter period.",
+          "verify": "Check actual expiry dates, token owners and the services that use them.",
+          "sources": [
+            "jira-atlassian-token-policy"
+          ]
+        },
+        {
+          "id": "jira-1-1",
+          "when": "2025-03",
+          "kind": "Expanded",
+          "note": "Legacy tokens",
+          "effect": "gain",
+          "scope": "Tokens created before 15 December 2024",
+          "what": "After March 13, 2025, Atlassian assigned a one-year expiry to user API tokens created before December 15, 2024.",
+          "verify": "Identify older integrations and verify that owners have a rotation process.",
+          "sources": [
+            "jira-atlassian-token-policy"
+          ]
+        },
+        {
+          "id": "jira-1-2",
+          "when": "2026-03",
+          "kind": "Expired",
+          "note": "Legacy cohort",
+          "effect": "gain",
+          "scope": "Pre-cutoff tokens · replacement tokens have separate expiries",
+          "what": "The original tokens in that earlier cohort reached their scheduled expiration dates between March 14 and May 12, 2026.",
+          "verify": "Verify each replacement token’s scope, owner and expiry independently.",
+          "sources": [
+            "jira-atlassian-token-policy"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-1-3",
+        "kind": "Default expiry",
+        "note": "One year for new tokens",
+        "effect": "gain",
+        "scope": "Atlassian account API tokens · new and replacement tokens",
+        "what": "New user tokens normally expire in one year. Users can choose shorter lifetimes, and managed authentication policies can specify a different expiry rule.",
+        "change": "Atlassian assigned older, previously indefinite tokens expiry dates from March 14 through May 12, 2026.",
+        "revoke": "Revocation permanently removes that token. Check replacement credentials separately before retiring an integration.",
+        "verify": "Check the expiry, owner and scopes of live tokens. See API token access for restrictions on members and external users.",
+        "sources": [
+          {
+            "id": "jira-atlassian-token-policy",
+            "title": "Atlassian · token lifetimes"
+          },
+          "jira-atlassian-member-authentication-policies"
+        ]
+      }
+    },
+    {
+      "name": "API token access",
+      "subtitle": "Member and guest policies",
+      "history": [
+        {
+          "id": "jira-11-0",
+          "when": "2024-12",
+          "kind": "Announced",
+          "note": "Member policies",
+          "effect": "info",
+          "scope": "Atlassian Cloud · Member authentication policies",
+          "what": "Atlassian announced wider availability of member controls for creating and using API tokens without a Guard Standard subscription. External users have a separate policy.",
+          "verify": "Check which members are covered and whether previously issued tokens can still access the organization.",
+          "sources": [
+            "jira-atlassian-december-2024-announcement",
+            "jira-atlassian-member-authentication-policies"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-11-1",
+        "kind": "Allowed",
+        "note": "External users included",
+        "effect": "risk",
+        "scope": "Members and external users · External token restrictions require Guard Standard",
+        "what": "Members can create and use API tokens by default. External users can also use tokens for data they have permission to access.",
+        "change": "Member policy changes cover existing tokens as well as new issuance and can take up to ten minutes to apply.",
+        "revoke": "Blocking members leaves external users under their own policy. Revoke individual tokens separately when ending an integration.",
+        "verify": "Test a current member and an external collaborator against the same app data after the policy has taken effect.",
+        "sources": [
+          "jira-atlassian-member-authentication-policies",
+          "jira-atlassian-external-user-policy",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    },
+    {
+      "name": "Public sharing",
+      "subtitle": "Issues and saved views",
+      "history": [
+        {
+          "id": "jira-5-0",
+          "when": "2024-06",
+          "kind": "Block option",
+          "note": "Guard Standard",
+          "effect": "info",
+          "what": "Atlassian announced a rollout allowing Guard Standard administrators to block anonymous issue access for selected Jira projects or entire sites.",
+          "verify": "Check which projects the policy covers and whether their own permissions allow anonymous users.",
+          "sources": [
+            "jira-atlassian-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-5-1",
+        "kind": "Check setup",
+        "note": "Check older public links",
+        "effect": "check",
+        "scope": "Site sharing settings · existing public objects need review",
+        "what": "On eligible paid sites, people with a public link may see a dashboard or filter. Underlying work items have separate access permissions.",
+        "change": "Stopping new public shares leaves earlier dashboards and filters to review, including those carried through migration.",
+        "revoke": "A deactivated owner’s shared filters can remain. Administrators can transfer or delete them from shared items.",
+        "verify": "Check existing public dashboards and filters alongside anonymous access to the issues they reference.",
+        "sources": [
+          "jira-existing-public-shares",
+          "jira-anonymous-access-rules",
+          "jira-atlassian-migration-warning",
+          "jira-atlassian-former-owners-filters"
+        ]
+      }
+    },
+    {
+      "name": "Internal visibility",
+      "subtitle": "Space and item access",
+      "history": [
+        {
+          "id": "jira-10-0",
+          "when": "2020-07-13",
+          "kind": "Expanded",
+          "note": "Role restrictions",
+          "effect": "info",
+          "scope": "Next-gen projects · now called team-managed spaces",
+          "what": "Atlassian extended issue restrictions to next-gen projects. Administrators could limit visibility by role for individual issues or by default for an issue type.",
+          "verify": "Distinguish team-managed restrictions from company-managed security schemes.",
+          "sources": [
+            "jira-atlassian-issue-restrictions"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-10-1",
+        "kind": "Check setup",
+        "note": "Space and item access",
+        "effect": "check",
+        "scope": "Company-managed spaces · shared schemes and item security",
+        "what": "Group or role membership can grant Browse spaces through a shared permission scheme. Members can see a work item unless its security level restricts them.",
+        "change": "Editing a shared permission scheme changes access across every space using it, including previously configured spaces.",
+        "revoke": "After removing a role assignment, test whether another group or scheme still grants the person access.",
+        "verify": "Check a typical group member’s access to a sensitive item, including after a move to another space.",
+        "sources": [
+          "jira-atlassian-space-permissions",
+          "jira-atlassian-work-item-security",
+          "jira-atlassian-shared-schemes"
+        ]
+      }
+    },
+    {
+      "name": "Request sharing",
+      "subtitle": "Jira Service Management",
+      "history": [],
+      "current": {
+        "id": "jira-8-0",
+        "kind": "Default on",
+        "note": "Customer organization",
+        "effect": "risk",
+        "scope": "Jira Service Management · reporters in a customer organization",
+        "what": "By default, Jira Service Management shares new requests with the reporter’s customer organization where applicable. Changing the default still lets customers choose to share where permitted.",
+        "change": "After switching the default to private, inspect older requests for existing customer organizations and named participants.",
+        "revoke": "Removing a customer from one organization leaves their site account and possible access through other customer organizations.",
+        "verify": "Submit a test request as an organization member and check who can see it by default and after explicit sharing.",
+        "sources": [
+          "jira-atlassian-sharing-default",
+          "jira-portal-visibility",
+          "jira-request-participants",
+          "jira-atlassian-removing-customers"
+        ]
+      }
+    },
+    {
+      "name": "App data access",
+      "subtitle": "Marketplace and custom",
+      "history": [
+        {
+          "id": "jira-6-0",
+          "when": "2024-05",
+          "kind": "Available",
+          "note": "Project coverage",
+          "effect": "info",
+          "what": "By May 2024, Atlassian had announced general availability of controls to restrict eligible apps’ access to content in selected Jira projects.",
+          "verify": "Check whether sensitive projects fall under a policy that restricts installed apps.",
+          "sources": [
+            "jira-atlassian-availability-update",
+            "jira-release-scope"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-6-1",
+        "kind": "Allowed",
+        "note": "App and content scope",
+        "effect": "risk",
+        "scope": "Installed apps · allowed within grants unless policy restricts them",
+        "what": "Installed apps can use granted access by default. Even where an app access rule blocks work item content, shared configuration such as workflows and permission schemes remains outside that block.",
+        "change": "After extending an app restriction, check older spaces and newly created spaces against the policy’s actual coverage.",
+        "revoke": "Ask the vendor which previously copied records remain after access ends and how to confirm their deletion.",
+        "verify": "Compare the app’s granted permissions with the data categories the policy actually blocks, including shared configuration.",
+        "sources": [
+          "jira-app-policy-coverage",
+          "jira-atlassian-app-access-coverage"
+        ]
+      }
+    },
+    {
+      "name": "Automation rights",
+      "subtitle": "Flow execution identity",
+      "history": [
+        {
+          "id": "jira-9-0",
+          "when": "2020-03",
+          "kind": "Introduced",
+          "note": "Native flows",
+          "effect": "info",
+          "what": "Atlassian announced native Jira Cloud automation for workflows and integrations with external services.",
+          "verify": "Identify automation that operates across sensitive spaces or sends information to external tools.",
+          "sources": [
+            "jira-atlassian-automation-launch"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-9-1",
+        "kind": "Check setup",
+        "note": "Actor rights",
+        "effect": "check",
+        "scope": "Each automation flow · actor and permissions can change",
+        "what": "Jira runs automated actions as the configured flow actor. The default identity is Automation for Jira, and app administrators can select other accounts.",
+        "change": "Transferring rule ownership changes the error contact. Check the separate actor setting before assuming execution permissions changed.",
+        "revoke": "When an actor leaves, test dependent flows and review outgoing actions already completed under that identity.",
+        "verify": "Check who can edit or trigger important flows and what the chosen actor can read, change or share.",
+        "sources": [
+          "jira-flow-actor-permissions",
+          "jira-automation-access-checks",
+          "jira-atlassian-rule-actor-and-owner"
+        ]
+      }
+    },
+    {
+      "name": "Data recovery",
+      "subtitle": "Spaces and work items",
+      "history": [
+        {
+          "id": "jira-7-0",
+          "when": "2020-06",
+          "kind": "Rollout",
+          "note": "60-day recovery",
+          "effect": "gain",
+          "what": "Jira Cloud began rolling out a 60-day trash period for deleted projects, now called spaces. Administrators could restore projects or delete them permanently before the window closed.",
+          "verify": "Confirm who can restore a space and who can permanently delete it.",
+          "sources": [
+            "jira-cloud-rollout"
+          ]
+        },
+        {
+          "id": "jira-7-1",
+          "when": "2021-08",
+          "kind": "Expanded",
+          "note": "Service desks",
+          "effect": "gain",
+          "what": "Atlassian documented the rollout of the same 60-day trash period for Jira Service Management projects.",
+          "verify": "Include service desk spaces and their attachments in recovery exercises.",
+          "sources": [
+            "jira-service-project-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "jira-7-2",
+        "kind": "Check setup",
+        "note": "Space vs. single item",
+        "effect": "check",
+        "scope": "Deleted spaces · individual work items have different recovery options",
+        "what": "A deleted Jira space can stay in the trash for 60 days. An individual work item deleted from an active space has no equivalent recovery window. Restoring its contents requires a copy that predates deletion.",
+        "change": "A new export can protect work that still exists. Recovery of earlier deletions depends on a pre-deletion copy.",
+        "revoke": "After restoring a space, validate permissions against current membership before reopening sensitive requests.",
+        "verify": "Confirm that backups or exports cover individual work items and test how much history and attachment data can be recovered.",
+        "sources": [
+          "jira-space-recovery-limits",
+          {
+            "id": "jira-atlassian-item-recovery",
+            "title": "Work item recovery"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Space creation",
+      "subtitle": "Team-managed software",
+      "history": [],
+      "current": {
+        "id": "jira-2-0",
+        "kind": "Allowed",
+        "note": "All Jira users",
+        "effect": "risk",
+        "scope": "Team-managed software spaces · creation permission is configurable",
+        "what": "By default, anyone with Jira product access can create a team-managed software space. Each space can have independent settings.",
+        "change": "When restricting creation, inventory older team-managed spaces for independent permissions and local administrators.",
+        "revoke": "After a creator leaves, confirm another active administrator can manage each space and remove stale memberships.",
+        "verify": "Review the global permission to create team-managed spaces and the governance of independently configured spaces.",
+        "sources": [
+          "jira-atlassian-permissions"
+        ]
+      }
+    },
+    {
+      "name": "Space admins",
+      "subtitle": "Always-Free sites",
+      "history": [],
+      "current": {
+        "id": "jira-3-0",
+        "kind": "Plan limit",
+        "note": "Always on Free plan",
+        "effect": "check",
+        "scope": "Always-Free sites · downgrades can retain prior permissions",
+        "what": "On a site that has always used Free, everyone with Jira access administers all Jira spaces. Site administration is separate.",
+        "change": "Migration or downgrade to Free preserves previous space permissions, removes anonymous access and limits further customization.",
+        "revoke": "On an always-Free site, anyone who retains Jira access still has space administration rights.",
+        "verify": "Trace the site’s plan history and check which ordinary Jira users can change space settings.",
+        "sources": [
+          "jira-free-plan"
+        ]
+      }
+    },
+    {
+      "name": "Jira audit logs",
+      "subtitle": "All Jira apps on Free",
+      "history": [],
+      "current": {
+        "id": "jira-4-0",
+        "kind": "Plan limit",
+        "note": "Free-only sites",
+        "effect": "check",
+        "scope": "Sites with only Free Jira apps · site audit log",
+        "what": "When all Jira Cloud apps on a site are on the Free plan, the site lacks access to Jira audit logs. This is a plan restriction.",
+        "change": "Upgrading any Jira app to Standard or higher enables site audit logs. Verify the earliest event actually available.",
+        "revoke": "Removing administrative access cannot recall earlier CSV exports. These can include events outside the selected on-screen filters.",
+        "verify": "Verify the subscription mix and whether your audit requirements call for Jira event coverage.",
+        "sources": [
+          "jira-free-plan",
+          "jira-atlassian-export-coverage"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "Atlassian warns that public dashboards and filters can expose names after migration. Separate issue permissions govern access to the work itself.",
+      "sources": [
+        "jira-atlassian-migration-warning",
+        "jira-existing-public-shares"
+      ]
+    },
+    {
+      "text": "Atlassian distinguishes whole-space recovery from deleted work items. Recovering an individually deleted work item requires a prior copy of its data.",
+      "sources": [
+        "jira-atlassian-item-recovery"
+      ]
+    }
+  ],
+  "further_reading": [
+    {
+      "id": "jira-atlassian-token-policy",
+      "title": "Atlassian account tokens"
+    },
+    {
+      "id": "jira-free-plan",
+      "title": "Jira plan limitations"
+    },
+    "mac-cis-benchmarks",
+    "azure-api-token-controls-vendor-comparison",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

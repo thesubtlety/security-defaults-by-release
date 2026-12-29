@@ -1,0 +1,27 @@
+{
+  "platforms": [
+    "mac",
+    "win",
+    "linux",
+    "chrome",
+    "ad",
+    "aws",
+    "azure",
+    "gcp",
+    "office",
+    "workspace",
+    "github",
+    "okta",
+    "jira",
+    "jamf",
+    "intune",
+    "openai",
+    "anthropic"
+  ],
+  "redirects": {
+    "win-2-0": "win-3-0",
+    "win-2-1": "win-3-1",
+    "mac-4-0": "mac-11-0",
+    "mac-4-1": "mac-11-1"
+  }
+}

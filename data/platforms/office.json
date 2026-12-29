@@ -1,0 +1,715 @@
+{
+  "name": "Microsoft 365",
+  "reviewed": "2026-12-23",
+  "scope": "Exchange Online, Teams, SharePoint and OneDrive use different controls for external access. Macro milestones concern internet-marked files in supported Windows apps. See Azure & Entra for guest invitations and OAuth consent.",
+  "current_label": "Applies to",
+  "initial": "office-9-2",
+  "periods": {
+    "2019-03": {
+      "release": "Exchange",
+      "context": "Mailbox auditing"
+    },
+    "2020-06": {
+      "release": "Safe Docs",
+      "context": "General availability"
+    },
+    "2021": {
+      "release": "Exchange",
+      "context": "Forwarding"
+    },
+    "2022-01-26": {
+      "release": "Teams",
+      "context": "External chat"
+    },
+    "2022-04-12": {
+      "release": "2203",
+      "context": "Current preview"
+    },
+    "2022-07-27": {
+      "release": "2206",
+      "context": "Current"
+    },
+    "2022-09": {
+      "release": "Exchange",
+      "context": "Retirement notice"
+    },
+    "2022-10-11": {
+      "release": "2208",
+      "context": "Monthly Enterprise"
+    },
+    "2022-12-01": {
+      "release": "Exchange",
+      "context": "Application roles"
+    },
+    "2023-01": {
+      "release": "Exchange",
+      "context": "Mail access"
+    },
+    "2023-01-10": {
+      "release": "2208",
+      "context": "Semi-Annual Ent."
+    },
+    "2023-02-14": {
+      "release": "2301",
+      "context": "Current"
+    },
+    "2023-09-25": {
+      "release": "Partners",
+      "context": "New customers"
+    },
+    "2023-10-17": {
+      "release": "Purview",
+      "context": "Audit Standard"
+    },
+    "2024-07-31": {
+      "release": "Backup",
+      "context": "General release"
+    },
+    "2024-08-13": {
+      "release": "2407",
+      "context": "Current"
+    },
+    "2026-10": {
+      "release": "Publisher",
+      "context": "End of support"
+    },
+    "2026-10-01": {
+      "release": "Exchange",
+      "context": "EWS rollout"
+    },
+    "2026-12": {
+      "release": "Exchange",
+      "context": "New tenants"
+    },
+    "2026-12-16": {
+      "release": "Exchange",
+      "context": "Rollout notice"
+    }
+  },
+  "controls": [
+    {
+      "name": "Mailbox delegation",
+      "subtitle": "Read and send permissions",
+      "history": [
+        {
+          "id": "office-9-0",
+          "when": "2019-03",
+          "kind": "Default on",
+          "note": "Audit events",
+          "effect": "gain",
+          "what": "In March 2019 Microsoft confirmed the worldwide rollout of mailbox auditing by default. Exchange records selected actions by mailbox owners, delegates and administrators.",
+          "verify": "Check which delegate actions are logged and confirm the investigation team can retrieve them.",
+          "sources": [
+            "office-microsoft-rollout",
+            "office-mailbox-auditing"
+          ]
+        },
+        {
+          "id": "office-9-1",
+          "when": "2023-10-17",
+          "kind": "Expanded",
+          "note": "180 days",
+          "effect": "gain",
+          "what": "For Audit Standard records generated from October 17, 2023, Microsoft extended default retention from 90 to 180 days. Premium licenses and retention policies can change coverage.",
+          "verify": "Compare actual log availability with the time needed to investigate a mailbox incident.",
+          "sources": [
+            "office-standard-audit-retention",
+            "office-mailbox-auditing"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-9-2",
+        "kind": "Check setup",
+        "note": "Read vs. send",
+        "effect": "check",
+        "scope": "Exchange Online · Direct and group-based grants on existing or new mailboxes",
+        "what": "Full Access allows a delegate to read and manage a mailbox. Sending as that mailbox or on its behalf requires separate rights. Groups can also hold permissions.",
+        "change": "New shared mailboxes block direct sign-in by default. Converting a user mailbox preserves inbox rules and can leave the original password usable if sign-in remains allowed.",
+        "revoke": "Removing Full Access can leave independent sending permissions or a second grant through a group.",
+        "verify": "Check direct sign-in, password reset and inbox rules after conversion. Review effective readers and senders, including group membership.",
+        "sources": [
+          "office-exchange-permissions",
+          "office-microsoft-shared-mailbox-defaults",
+          "office-shared-conversion"
+        ]
+      }
+    },
+    {
+      "name": "Mailbox apps",
+      "subtitle": "App-only permissions",
+      "history": [
+        {
+          "id": "office-12-0",
+          "when": "2022-12-01",
+          "kind": "Preview",
+          "note": "Application RBAC",
+          "effect": "info",
+          "scope": "Exchange Online · Applications operating without a signed-in user",
+          "what": "Microsoft previewed role-based access control for applications so administrators could grant an app access to a subset of mailboxes.",
+          "verify": "Identify integrations with broad mailbox access and document which users they need.",
+          "sources": [
+            "office-exchange-team-preview",
+            "office-exchange-application-permissions"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-12-1",
+        "kind": "Check setup",
+        "note": "Grants add together",
+        "effect": "check",
+        "scope": "New and existing grants · Entra application permissions and Exchange roles add together",
+        "what": "Application access can come from Exchange role assignments and Entra permissions together. A tenant-wide grant can extend access beyond a scoped mailbox role.",
+        "change": "Adding a scoped Exchange role leaves broader Entra grants in force. Migrate the earlier grants explicitly.",
+        "revoke": "Active apps can cache Exchange permissions for up to two hours. The authorization test bypasses this cache.",
+        "verify": "Review both sets of grants and test the running application against a permitted mailbox and one outside the approved scope.",
+        "sources": [
+          "office-exchange-application-permissions",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    },
+    {
+      "name": "Mail forwarding",
+      "subtitle": "Exchange Online",
+      "history": [
+        {
+          "id": "office-5-0",
+          "when": "2021",
+          "kind": "Default off",
+          "note": "Phased change",
+          "effect": "gain",
+          "what": "In 2021 Microsoft changed the automatic outbound forwarding policy to block external forwarding for new organizations and existing ones that were not actively using the automatic setting.",
+          "verify": "Check the tenant’s history as well as the policy label. Some organizations retained the older behavior.",
+          "sources": [
+            "office-microsoft-forwarding-policy"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-5-1",
+        "kind": "Check setup",
+        "note": "New off · older may allow",
+        "effect": "check",
+        "scope": "New tenants default to blocking · Earlier active tenants can differ",
+        "what": "The default system-controlled policy can still allow external forwarding in older tenants. Explicit outbound exceptions and destination restrictions also affect delivery.",
+        "change": "In 2021, new tenants and those without active use moved to blocking. Active forwarding could continue under the previous policy.",
+        "revoke": "Blocking future forwards cannot recall delivered copies. Check the recipient and the period during which mail was forwarded.",
+        "verify": "Review effective forwarding policies and the external destinations of mailbox and inbox rules. Confirm a business owner for each exception.",
+        "sources": [
+          "office-microsoft-forwarding-policy",
+          "office-microsoft-incident-analysis"
+        ]
+      }
+    },
+    {
+      "name": "Teams federation",
+      "subtitle": "External chats and calls",
+      "history": [
+        {
+          "id": "office-14-0",
+          "when": "2022-01-26",
+          "kind": "Expanded",
+          "note": "Personal accounts",
+          "effect": "risk",
+          "scope": "Commercial Teams · Personal accounts outside the organization",
+          "what": "Microsoft expanded external chat to personal Teams accounts. Incoming and outgoing chats with these accounts were enabled by default at rollout.",
+          "verify": "Review the policy for unmanaged accounts separately from federation with other organizations.",
+          "sources": [
+            "office-microsoft-personal-teams-accounts"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-14-1",
+        "kind": "Allowed",
+        "note": "All domains by default",
+        "effect": "risk",
+        "scope": "Work and school accounts · Both organizations must allow external communication",
+        "what": "Teams allows external chat and calls with all domains by default. Someone claiming to be support can contact a user without guest membership. Federation alone grants no team or file access.",
+        "change": "Adding a specific external user to the Teams blocklist removes that person from existing chats.",
+        "revoke": "Blocking federation leaves guest membership and separately shared files to check in Teams and SharePoint.",
+        "verify": "Compare organization and user policies, including unmanaged accounts. Confirm support requests through a known internal channel before accepting remote help.",
+        "sources": [
+          "office-microsoft-external-chat-and-meetings",
+          "office-microsoft-guest-and-external-access",
+          "win-microsoft-support-impersonation"
+        ]
+      }
+    },
+    {
+      "name": "Partner access",
+      "subtitle": "Delegated administration",
+      "history": [
+        {
+          "id": "office-10-0",
+          "when": "2023-09-25",
+          "kind": "New default",
+          "note": "Scoped roles",
+          "effect": "gain",
+          "what": "For new customer creation through the Cloud Solution Provider program, Microsoft replaced broad delegated administration with default granular delegated admin privileges (GDAP). The initial roles depend on the partner type.",
+          "verify": "Check the actual partner relationship and assigned roles, especially for older tenants.",
+          "sources": [
+            "office-partner-access-defaults"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-10-1",
+        "kind": "Check setup",
+        "note": "Partner auto-renewal",
+        "effect": "check",
+        "scope": "Existing partner relationships · Renewal depends on roles and settings",
+        "what": "With automatic extension enabled, eligible granular delegated admin privileges (GDAP) renew for six months at a time. Relationships with Global Administrator are excluded.",
+        "change": "An eligible active relationship can gain automatic renewal without another customer approval, even if originally time-limited.",
+        "revoke": "Termination removes administrative rights through the mapped partner group. Check separate applications, accounts and other partner relationships.",
+        "verify": "Confirm which providers can administer the tenant, the scope of their roles and whether renewal is still justified. Remove access when a contract ends.",
+        "sources": [
+          "office-partner-renewals",
+          "office-partner-access-defaults",
+          "office-microsoft-ending-delegated-access"
+        ]
+      }
+    },
+    {
+      "name": "External sharing",
+      "subtitle": "SharePoint and OneDrive",
+      "history": [],
+      "current": {
+        "id": "office-6-0",
+        "kind": "Allowed",
+        "note": "Site limits can differ",
+        "effect": "risk",
+        "scope": "Organization default · Individual sites and OneDrive can be stricter",
+        "what": "The organization permits external sharing by default. Site rules can be more restrictive. A file still needs a grant or shared link before an outsider can read it.",
+        "change": "Turning tenant sharing back on can restore earlier guest access. Review old grants before reopening it.",
+        "revoke": "Removing a named guest leaves anonymous links usable by anyone holding them until restricted, revoked or expired.",
+        "verify": "Compare tenant and site limits with actual guest access and anonymous links to sensitive material.",
+        "sources": [
+          "office-sharepoint-and-onedrive",
+          "office-microsoft-link-types",
+          "office-microsoft-re-enabling-external-sharing"
+        ]
+      }
+    },
+    {
+      "name": "Data recovery",
+      "subtitle": "Microsoft 365 Backup",
+      "history": [
+        {
+          "id": "office-8-0",
+          "when": "2024-07-31",
+          "kind": "Available",
+          "note": "M365 Backup",
+          "effect": "info",
+          "what": "Microsoft made Microsoft 365 Backup generally available for Exchange Online, SharePoint and OneDrive. The service has separate usage-based billing.",
+          "verify": "Identify the recovery service responsible for each workload and which data it protects.",
+          "sources": [
+            "office-microsoft-365-backup-release",
+            "office-backup-pricing"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-8-1",
+        "kind": "Check setup",
+        "note": "New workload coverage",
+        "effect": "check",
+        "scope": "Enrolled workloads · Newly created content needs matching policy coverage",
+        "what": "Microsoft 365 Backup requires activation and backup policies. Newly created mailboxes, sites and drives can fall outside the selected scope.",
+        "change": "Dynamic policy membership can lag by a day. New restore points begin once the resource enters coverage.",
+        "revoke": "Removing someone from the only matching backup group stops new backups after policy refresh. Earlier restore points remain until expiry.",
+        "verify": "Check newly created mailboxes, sites and drives against backup coverage. Test recovery of representative content, including access to the restored data.",
+        "sources": [
+          "office-backup-policies",
+          "office-backup-activation"
+        ]
+      }
+    },
+    {
+      "name": "Impersonation",
+      "subtitle": "Named sender protection",
+      "history": [],
+      "current": {
+        "id": "office-11-0",
+        "kind": "Default off",
+        "note": "Named senders",
+        "effect": "risk",
+        "scope": "Defender for Office 365 · Default anti-phishing policy",
+        "what": "The default Defender for Office 365 policy includes spoof protection and mailbox intelligence. It has no named senders configured for targeted impersonation protection.",
+        "change": "When changing recipient groups, confirm the policy that now applies still covers existing executive and supplier identities.",
+        "revoke": "After an executive leaves, review aliases and shared addresses before removing that identity from impersonation protection.",
+        "verify": "Check the effective policy for finance, executives and key suppliers. Verify both the senders protected against impersonation and the recipients covered.",
+        "sources": [
+          "office-anti-phishing-coverage"
+        ]
+      }
+    },
+    {
+      "name": "Mail sign-in",
+      "subtitle": "IMAP, POP and EWS",
+      "history": [
+        {
+          "id": "office-7-0",
+          "when": "2022-09",
+          "until": "2023-01",
+          "kind": "Phasing out",
+          "note": "Basic sign-in",
+          "effect": "legacy",
+          "what": "In September 2022, Microsoft outlined the October start of the final retirement rollout for Basic authentication on specified Exchange Online protocols.",
+          "verify": "Separate authentication changes from protocol retirement. Modern authentication can keep supported clients working.",
+          "sources": [
+            "office-exchange-announcement",
+            "office-protocol-scope"
+          ]
+        },
+        {
+          "id": "office-7-1",
+          "when": "2023-01",
+          "kind": "Removed",
+          "note": "Basic sign-in",
+          "effect": "gain",
+          "scope": "Exchange Online · Includes IMAP, POP and EWS. SMTP AUTH is separate.",
+          "what": "Microsoft permanently disabled Basic authentication for several Exchange Online protocols in January 2023, including IMAP, POP and Exchange Web Services. SMTP AUTH followed a separate schedule.",
+          "verify": "Check application and device sign-ins separately, including mail submission and OAuth permissions.",
+          "sources": [
+            "office-protocol-scope",
+            "office-microsoft-service-timeline"
+          ]
+        },
+        {
+          "id": "office-ews-rollout",
+          "when": "2026-10-01",
+          "kind": "Rollout",
+          "note": "EWS blocking",
+          "effect": "info",
+          "scope": "Existing Exchange Online tenants with EWSEnabled unset",
+          "what": "Microsoft began moving tenants with no explicit EWS setting to disabled. Tenants that enabled EWS and configured an application ID allowlist could retain access.",
+          "verify": "Check the organization setting and allowed application IDs. Microsoft could populate the list from earlier use.",
+          "sources": [
+            "office-ews-transition",
+            "office-separate-ews-schedule"
+          ]
+        },
+        {
+          "id": "office-ews-new",
+          "when": "2026-12",
+          "kind": "Default off",
+          "note": "EWS · new tenants",
+          "effect": "gain",
+          "what": "Microsoft specified December as the start of provisioning new Exchange Online tenants with Exchange Web Services (EWS) disabled by default.",
+          "verify": "Confirm the tenant setting. Administrators can temporarily re-enable EWS before the scheduled shutdown.",
+          "sources": [
+            "office-ews-transition"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-7-2",
+        "kind": "Removed",
+        "note": "Basic · excludes SMTP",
+        "effect": "gain",
+        "scope": "Exchange Online · Basic authentication for IMAP, POP and EWS, plus tenant policy for EWS itself",
+        "what": "Basic authentication is gone for these protocols. EWS defaults off for new tenants starting in December 2026. Microsoft scheduled permanent EWS shutdown for April 1, 2027.",
+        "change": "Older tenants can still allow EWS. Switching a client to OAuth does not remove its dependency on EWS.",
+        "revoke": "After retiring a mail client, check any remaining application grants and copies already synchronized to devices.",
+        "verify": "Review EWSEnabled, allowed application IDs and actual EWS use. Check SMTP AUTH separately.",
+        "sources": [
+          "office-protocol-scope",
+          "office-microsoft-service-timeline",
+          "office-separate-ews-schedule",
+          "office-ews-transition"
+        ],
+        "recheck": "2027-04"
+      }
+    },
+    {
+      "name": "SMTP AUTH",
+      "subtitle": "Client mail submission",
+      "history": [
+        {
+          "id": "office-13-0",
+          "when": "2026-12-16",
+          "kind": "Scheduled",
+          "note": "Late Jan 2027",
+          "effect": "info",
+          "scope": "Exchange Online · Change announced ahead of a phased rollout",
+          "what": "Microsoft confirmed that the rollout to disable Basic authentication for SMTP AUTH by default is scheduled to begin in late January 2027.",
+          "verify": "Identify applications and devices that submit mail with a password.",
+          "sources": [
+            "office-smtp-auth-settings",
+            "office-december-service-update"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-13-1",
+        "kind": "Check setup",
+        "note": "Jan 2027 rollout pending",
+        "effect": "check",
+        "scope": "Exchange Online disabled SMTP AUTH in tenants where it was unused. Mailbox settings can differ.",
+        "what": "Basic sign-in for SMTP AUTH still depends on tenant and mailbox settings, security defaults and authentication policies. Microsoft plans gradual enforcement starting in late January 2027.",
+        "change": "Mailbox settings can override the tenant’s SMTP AUTH setting. Microsoft offers temporary Basic authentication exemptions for up to 50 mailboxes through March 31, 2027.",
+        "revoke": "After retiring a scanner, remove its mailbox exception and credentials, then check for other applications sharing that identity.",
+        "verify": "Compare the SMTP AUTH submission report with approved exceptions. Check security defaults and authentication policies for each remaining sender.",
+        "sources": [
+          "office-smtp-auth-settings",
+          "office-december-service-update",
+          "office-protocol-scope",
+          "office-microsoft-service-timeline"
+        ],
+        "recheck": "2027-01"
+      }
+    },
+    {
+      "name": "VBA macro block",
+      "subtitle": "Five core Windows apps",
+      "history": [
+        {
+          "id": "office-0-0",
+          "when": "2022-04-12",
+          "kind": "Preview",
+          "note": "Current preview",
+          "effect": "info",
+          "what": "Microsoft began testing the default internet macro block in the Current Channel preview of Access, Excel, PowerPoint, Visio and Word on Windows.",
+          "verify": "Check Mark of the Web, applicable trust settings and policy. Other files can still run macros.",
+          "sources": [
+            {
+              "id": "office-macro-policy",
+              "title": "Microsoft"
+            }
+          ]
+        },
+        {
+          "id": "office-0-1",
+          "when": "2022-07-27",
+          "kind": "Default on",
+          "note": "Current Channel",
+          "effect": "gain",
+          "what": "Microsoft began blocking VBA macros in internet-marked files by default in Word, Excel, PowerPoint, Access and Visio.",
+          "verify": "Check Mark of the Web, applicable trust settings and policy. Other files can still run macros.",
+          "sources": [
+            {
+              "id": "office-macro-policy",
+              "title": "Microsoft"
+            }
+          ]
+        },
+        {
+          "id": "office-0-2",
+          "when": "2022-10-11",
+          "kind": "Expanded",
+          "note": "Monthly Enterprise",
+          "effect": "gain",
+          "what": "Monthly Enterprise Channel version 2208 added the default block for VBA macros in internet-marked files in Word, Excel, Access, Visio and PowerPoint on Windows.",
+          "verify": "Check the Office channel and application as well as the build. This rollout applied to Office on Windows.",
+          "sources": [
+            {
+              "id": "office-macro-policy",
+              "title": "Microsoft"
+            }
+          ]
+        },
+        {
+          "id": "office-0-3",
+          "when": "2023-01-10",
+          "kind": "Expanded",
+          "note": "Semi-Annual",
+          "effect": "gain",
+          "what": "The Semi-Annual Enterprise Channel received the same default in version 2208, three months after Monthly Enterprise.",
+          "verify": "Check the Office channel and application as well as the build. This rollout applied to Office on Windows.",
+          "sources": [
+            {
+              "id": "office-macro-policy",
+              "title": "Microsoft"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-0-4",
+        "kind": "Default on",
+        "note": "Internet-marked files",
+        "effect": "gain",
+        "scope": "Updated Office for Windows · Access, Excel, PowerPoint, Visio and Word",
+        "what": "Supported builds block VBA macros by default in files marked as coming from the internet. Local files, trusted locations and trusted publishers can follow different rules.",
+        "change": "Files trusted through Enable Content before the default changed can keep running macros after the upgrade.",
+        "revoke": "Removing one trusted file leaves publisher and folder trust to review on each affected device.",
+        "verify": "Check the installed build, channel, trust settings and whether downloaded files retain their internet origin mark.",
+        "sources": [
+          {
+            "id": "office-macro-policy",
+            "title": "Microsoft"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trusted Locations",
+      "subtitle": "User-defined folders",
+      "history": [],
+      "current": {
+        "id": "office-4-0",
+        "kind": "Allowed",
+        "note": "User-defined local folders",
+        "effect": "risk",
+        "scope": "Office for Windows · Local folders unless restricted by policy",
+        "what": "Users can normally define local Trusted Locations, which bypass active content checks. Network trust starts off but users can enable it unless policy blocks it.",
+        "change": "A policy explicitly disabling network Trusted Locations overrides previously approved network paths, including paths configured by administrators.",
+        "revoke": "Revoking folder trust leaves the underlying files in place. Review write access before reusing that location.",
+        "verify": "Check who can create trusted folders and who can write to them. Keep exceptions narrow, particularly for macro-enabled documents.",
+        "sources": [
+          "office-microsoft-trusted-locations"
+        ]
+      }
+    },
+    {
+      "name": "Safe Documents",
+      "subtitle": "Protected View scans",
+      "history": [
+        {
+          "id": "office-3-0",
+          "when": "2020-06",
+          "kind": "Available",
+          "note": "Eligible licenses",
+          "effect": "info",
+          "what": "Microsoft made Safe Documents generally available for eligible Microsoft 365 enterprise subscriptions. It adds a Defender check for files opened in Protected View.",
+          "verify": "Confirm current licensing and supported Apps for enterprise versions.",
+          "sources": [
+            "office-microsoft-launch",
+            "office-current-requirements"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-3-1",
+        "kind": "Default off",
+        "note": "Tenant setting",
+        "effect": "check",
+        "scope": "Eligible licenses · New or existing tenants must enable Safe Documents",
+        "what": "Even with an eligible license, Safe Documents defaults to off. This is an additional scanning control for Protected View.",
+        "change": "Assigning an eligible license leaves activation separate. Check whether users may override a malicious verdict in Protected View.",
+        "revoke": "Defender retains submitted file information only through analysis, typically less than 24 hours. Check existing local copies separately.",
+        "verify": "Review the tenant setting and supported clients. The service submits files to Defender for scanning, so include data handling in the assessment.",
+        "sources": [
+          "office-microsoft-setting-reference",
+          {
+            "id": "office-current-requirements",
+            "title": "Safe Documents"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Publisher",
+      "subtitle": "Internet VBA macros",
+      "history": [
+        {
+          "id": "office-1-0",
+          "when": "2023-02-14",
+          "kind": "Default on",
+          "note": "Windows",
+          "effect": "gain",
+          "what": "Publisher adopted the internet-file macro block on Windows. The Current Channel build was 2301. Other channels received it on different builds.",
+          "verify": "Use the application-specific rollout table when reviewing mixed Office estates.",
+          "sources": [
+            {
+              "id": "office-macro-policy",
+              "title": "Microsoft"
+            }
+          ]
+        },
+        {
+          "id": "office-1-1",
+          "when": "2026-10",
+          "kind": "Retired",
+          "note": "Subscription app",
+          "effect": "info",
+          "scope": "Microsoft 365 subscribers · Perpetual editions have a separate support date",
+          "what": "Microsoft began removing Publisher from Microsoft 365 in October. Support for perpetual Publisher ended on October 13.",
+          "verify": "Check for offline installations and documents that still require Publisher.",
+          "sources": [
+            "office-publisher-retirement"
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-1-2",
+        "kind": "Retired",
+        "note": "Old copies unsupported",
+        "effect": "info",
+        "scope": "Microsoft 365 no longer includes Publisher · Perpetual installations can remain",
+        "what": "Publisher has reached end of support. Organizations may still have active documents and unsupported installations that need migration.",
+        "change": "Microsoft 365 lost Publisher access in October 2026. Perpetual copies can still run without support.",
+        "revoke": "After removing Publisher, locate remaining source files and confirm that converted copies open under supported software.",
+        "verify": "Inventory remaining installations and migrate documents that depend on them.",
+        "sources": [
+          "office-publisher-retirement",
+          {
+            "id": "office-macro-policy",
+            "title": "Microsoft"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Project",
+      "subtitle": "Internet VBA macros",
+      "history": [
+        {
+          "id": "office-2-0",
+          "when": "2024-08-13",
+          "kind": "Default on",
+          "note": "Windows",
+          "effect": "gain",
+          "what": "Project adopted the internet-file macro block on Windows. The Current Channel build was 2407. Other channels received it on different builds.",
+          "verify": "Use the application-specific rollout table when reviewing mixed Office estates.",
+          "sources": [
+            {
+              "id": "office-macro-policy",
+              "title": "Microsoft"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "office-2-1",
+        "kind": "Default on",
+        "note": "Internet-marked files",
+        "effect": "gain",
+        "scope": "Project on Windows · Supported builds by update channel",
+        "what": "The default blocks VBA macros in internet-marked Project files on supported builds. Older installations and trusted files can behave differently.",
+        "change": "Project followed a separate release schedule. Older files already marked trusted can still run macros after the update.",
+        "revoke": "When retiring a project template, review local trusted copies and shared locations that may still distribute it.",
+        "verify": "Check the Project build and channel separately from Word or Excel, then review trusted locations and policy.",
+        "sources": [
+          {
+            "id": "office-macro-policy",
+            "title": "Microsoft"
+          }
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "Microsoft found forwarding rules on hundreds of compromised mailboxes across multiple organizations during one business email compromise campaign.",
+      "sources": [
+        "office-microsoft-incident-analysis"
+      ]
+    },
+    {
+      "text": "Microsoft documented attacks that targeted service providers’ delegated privileges to reach customers. Review provider relationships independently of employee access.",
+      "sources": [
+        "azure-microsoft-provider-investigation"
+      ]
+    }
+  ],
+  "further_reading": [
+    "office-macro-policy",
+    "mac-cis-benchmarks",
+    "azure-api-token-controls-vendor-comparison",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

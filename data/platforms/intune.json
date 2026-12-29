@@ -1,0 +1,592 @@
+{
+  "name": "Microsoft Intune",
+  "reviewed": "2026-12-23",
+  "scope": "Windows, Apple and Android devices can respond differently to management commands. Microsoft Entra device join, Intune enrollment and Conditional Access each have separate requirements.",
+  "current_label": "Applies to",
+  "initial": "intune-0-1",
+  "periods": {
+    "2017-10": {
+      "release": "Win 10 1709",
+      "context": "Group Policy"
+    },
+    "2019-07": {
+      "release": "Intune",
+      "context": "Windows MDM"
+    },
+    "2019-11": {
+      "release": "Win 10 1909",
+      "context": "BitLocker"
+    },
+    "2020-09": {
+      "release": "Intune",
+      "context": "Endpoint Analytics"
+    },
+    "2021-05": {
+      "release": "2105",
+      "context": "App assignments"
+    },
+    "2023-02": {
+      "release": "2302",
+      "context": "Compliance"
+    },
+    "2023-05": {
+      "release": "Intune",
+      "context": "Baselines"
+    },
+    "2024-06": {
+      "release": "Autopilot",
+      "context": "Device preparation"
+    },
+    "2024-07": {
+      "release": "Autopilot",
+      "context": "Ownership"
+    },
+    "2025-05": {
+      "release": "Intune",
+      "context": "Device approval"
+    },
+    "2025-07": {
+      "release": "Intune",
+      "context": "Device cleanup"
+    },
+    "2025-08": {
+      "release": "Intune",
+      "context": "Admin approval"
+    },
+    "2026-03": {
+      "release": "Intune",
+      "context": "Scoped permissions"
+    },
+    "2026-06-30": {
+      "release": "Entra ID",
+      "context": "Mobile access"
+    },
+    "2026-09": {
+      "release": "Intune",
+      "context": "Windows compliance"
+    }
+  },
+  "controls": [
+    {
+      "name": "Device compliance",
+      "subtitle": "Conditional Access",
+      "history": [
+        {
+          "id": "intune-0-0",
+          "when": "2023-02",
+          "kind": "Reporting",
+          "note": "Coverage gaps",
+          "effect": "info",
+          "scope": "Reporting change · tenant setting unchanged",
+          "what": "Intune expanded its report for devices without a compliance policy. The report shows how the tenant treats these devices and can filter them by ownership and platform.",
+          "verify": "Review the unassigned population before tightening access requirements.",
+          "sources": [
+            "intune-microsoft-february-2023-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-0-1",
+        "kind": "Compliant",
+        "note": "No policy assigned",
+        "effect": "risk",
+        "scope": "New and existing enrollments · A tenant setting controls how unassigned devices are treated",
+        "what": "Intune marks an enrolled device compliant by default if no compliance policy is assigned. That device can meet an Entra Conditional Access requirement for compliance without passing the checks the administrator intended.",
+        "change": "Removing the last policy assignment can move a previously evaluated device into the tenant’s unassigned category.",
+        "revoke": "For a lost device, block access directly and check active sessions before withdrawing assignments.",
+        "verify": "Check the unassigned-device report against Conditional Access coverage. For assigned devices, see Compliance timing for failed checks, errors and missing reports.",
+        "sources": [
+          "intune-microsoft-device-compliance",
+          "intune-microsoft-conditional-access"
+        ]
+      }
+    },
+    {
+      "name": "Compliance timing",
+      "subtitle": "Reporting and grace",
+      "history": [
+        {
+          "id": "intune-1-1",
+          "when": "2026-09",
+          "kind": "Available",
+          "note": "Faster checks",
+          "effect": "info",
+          "scope": "Supported Windows devices · Week of September 14",
+          "what": "Windows devices gained the ability to request a new compliance check when security conditions change, before the next scheduled check-in.",
+          "verify": "Verify when the device last reported and whether Intune finished evaluating its policy.",
+          "sources": [
+            "intune-microsoft-september-2026-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-1-0",
+        "kind": "By outcome",
+        "note": "Immediate · 7 or 30 days",
+        "effect": "check",
+        "scope": "Assigned policies · An evaluation error can preserve earlier access",
+        "what": "By default, a failed check marks the device noncompliant immediately. An evaluation error preserves its last state for up to seven days before any grace period. A missing successful report has a separate 30-day default limit.",
+        "change": "When tightening compliance rules, compare devices reporting fresh results with those still relying on an earlier successful evaluation.",
+        "revoke": "For urgent offboarding, revoke sessions directly and verify app access before the normal reporting window expires.",
+        "verify": "Compare the last successful report, evaluation errors and configured grace periods. Check devices with no assigned policy separately under Device compliance.",
+        "sources": [
+          "intune-microsoft-device-compliance",
+          "intune-microsoft-noncompliance-actions",
+          "intune-microsoft-conditional-access",
+          "intune-microsoft-errors-and-access-decisions"
+        ]
+      }
+    },
+    {
+      "name": "Windows enrollment",
+      "subtitle": "Device join and MDM scope",
+      "history": [
+        {
+          "id": "intune-2-0",
+          "when": "2017-10",
+          "kind": "Available",
+          "note": "Existing PCs",
+          "effect": "info",
+          "scope": "Domain-joined Windows · requires enrollment policy",
+          "what": "Windows 10 version 1709 supported automatic mobile device management enrollment through Group Policy for eligible domain-joined PCs.",
+          "verify": "Check hybrid join and enrollment status separately on existing PCs.",
+          "sources": [
+            "intune-microsoft-group-policy-enrollment",
+            "win-microsoft-windows-10-versions"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-2-1",
+        "kind": "Allowed",
+        "note": "Device join · all users",
+        "effect": "risk",
+        "scope": "User-driven Windows joins · Intune auto-enrollment also requires an applicable MDM scope and license",
+        "what": "Entra allows all users to join devices by default. Its dedicated MFA requirement for join or registration defaults to off. Conditional Access can still require MFA and expects this separate setting to stay off.",
+        "change": "Tightening who can join affects future requests. Inventory devices joined before the change separately.",
+        "revoke": "After removing the owner’s access, check whether their old device identity remains enabled and managed.",
+        "verify": "Check who can join a device and whether MFA applies at that point. Match Entra registrations against Intune enrollment and the MDM user scope.",
+        "sources": [
+          "intune-microsoft-mdm-enrollment",
+          "intune-microsoft-group-policy-enrollment",
+          "intune-microsoft-entra-join-and-mfa-defaults"
+        ]
+      }
+    },
+    {
+      "name": "Personal devices",
+      "subtitle": "Enrollment restrictions",
+      "history": [
+        {
+          "id": "intune-3-0",
+          "when": "2024-07",
+          "kind": "Available",
+          "note": "Corporate IDs",
+          "effect": "info",
+          "scope": "Windows Autopilot device preparation · at enrollment",
+          "what": "Windows Autopilot device preparation gained support for preloaded corporate identifiers. Organizations could block personal enrollment while admitting matching Windows devices.",
+          "verify": "Check whether device records match the purchased hardware before setup.",
+          "sources": [
+            "intune-microsoft-autopilot-releases",
+            "intune-microsoft-corporate-identifiers"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-3-1",
+        "kind": "Check setup",
+        "note": "At enrollment only",
+        "effect": "check",
+        "scope": "New enrollments · A default rule applies unless a more specific assigned rule takes precedence",
+        "what": "The default platform policy applies to enrollments without a higher-priority match. Ownership depends on the enrollment method and device identifiers. A compromised device can misrepresent itself.",
+        "change": "A stricter enrollment rule can leave earlier personal devices enrolled under the previous ownership assessment.",
+        "revoke": "For departing staff, confirm removal of managed work data on personal devices while preserving personal content.",
+        "verify": "Compare personal enrollment restrictions by platform and method. Require a separate compliance check for resource access.",
+        "sources": [
+          "intune-microsoft-enrollment-restrictions",
+          "intune-microsoft-corporate-identifiers",
+          "intune-microsoft-selective-wipe-of-corporate-data",
+          "intune-microsoft-default-and-assigned-enrollment-rules"
+        ]
+      }
+    },
+    {
+      "name": "Assignment targeting",
+      "subtitle": "Groups and exclusions",
+      "history": [
+        {
+          "id": "intune-11-0",
+          "when": "2021-05",
+          "kind": "Preview",
+          "note": "Device filters",
+          "effect": "info",
+          "scope": "Supported apps and policies · Intune release 2105",
+          "what": "Intune previewed filters that let administrators narrow a group assignment by device properties, including when targeting a user across multiple devices.",
+          "verify": "Identify assignments that should reach only some of a user’s devices.",
+          "sources": [
+            "intune-microsoft-device-filters-preview",
+            "intune-microsoft-filter-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-11-1",
+        "kind": "Check setup",
+        "note": "Mixed exclusions",
+        "effect": "check",
+        "scope": "New and existing app assignments · User groups and device groups are evaluated separately",
+        "what": "An app assigned to All Users still reaches those users if the only exclusion is a group of personal devices. Intune ignores that mixed exclusion.",
+        "change": "Correcting an exclusion changes future targeting. Inventory personal devices that received the app under the old assignment.",
+        "revoke": "Removing an assignment can leave the app installed. Check whether a separate uninstall or data wipe is needed.",
+        "verify": "Use the same group type for inclusion and exclusion, or a supported device filter. Check delivery on both a personal and a corporate device.",
+        "sources": [
+          "intune-microsoft-app-assignment-exclusions",
+          "intune-microsoft-app-assignment-scope"
+        ]
+      }
+    },
+    {
+      "name": "App protection",
+      "subtitle": "Work data on mobile",
+      "history": [
+        {
+          "id": "intune-4-0",
+          "when": "2026-06-30",
+          "kind": "Read-only",
+          "note": "Old app grant",
+          "effect": "info",
+          "scope": "Entra Conditional Access · existing mobile policies",
+          "what": "Policies using the approved client app grant became read-only. Enabled policies continued to apply, while Microsoft directed new policies to require app protection.",
+          "verify": "Find older policies that rely solely on the approved client list.",
+          "sources": [
+            "intune-microsoft-approved-client-migration"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-4-1",
+        "kind": "Check setup",
+        "note": "App and access policy",
+        "effect": "check",
+        "scope": "Supported mobile apps · managed and unmanaged devices",
+        "what": "Intune can protect work data in supported apps on enrolled and unenrolled devices. Requiring that protection for access depends on a separate Entra Conditional Access policy.",
+        "change": "After widening policy scope, check previously signed-in mobile apps as well as newly configured accounts.",
+        "revoke": "A selective wipe depends on the app contacting the service. Track pending requests on offline phones.",
+        "verify": "Compare targeted users and apps across both policies, including personal phones.",
+        "sources": [
+          "intune-microsoft-app-based-access",
+          "intune-microsoft-approved-client-migration",
+          "intune-microsoft-selective-wipe-of-corporate-data"
+        ]
+      }
+    },
+    {
+      "name": "Autopilot rights",
+      "subtitle": "Local administrators",
+      "history": [
+        {
+          "id": "intune-5-0",
+          "when": "2024-06",
+          "kind": "Available",
+          "note": "User role",
+          "effect": "info",
+          "scope": "Windows 11 · user-driven Entra join",
+          "what": "Microsoft documented general availability of Windows Autopilot device preparation, a deployment path with its own policy for the joining user’s local role.",
+          "verify": "Identify which deployment path and account type apply to each device.",
+          "sources": [
+            "intune-microsoft-autopilot-releases",
+            "intune-microsoft-device-preparation-policy"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-5-1",
+        "kind": "Check setup",
+        "note": "Existing PCs keep rights",
+        "effect": "check",
+        "scope": "User-driven Windows setup · Profile changes apply after reset and re-enrollment",
+        "what": "By default, a user who joins a PC to Entra becomes a local administrator. An Autopilot profile can assign a standard account. Editing that profile leaves already enrolled devices unchanged.",
+        "change": "Compare PCs still on their original setup with those reset and enrolled under the revised profile.",
+        "revoke": "At handover, remove prior local administrator grants and check for separate accounts created by the former owner.",
+        "verify": "Compare actual local administrator membership on existing PCs with the account type set for new deployments.",
+        "sources": [
+          "intune-microsoft-autopilot-profiles",
+          "intune-microsoft-device-preparation-policy",
+          "intune-microsoft-local-administrators-at-join"
+        ]
+      }
+    },
+    {
+      "name": "Security baselines",
+      "subtitle": "Versions and assignments",
+      "history": [
+        {
+          "id": "intune-6-0",
+          "when": "2019-07",
+          "kind": "Available",
+          "note": "Baseline profiles",
+          "effect": "info",
+          "scope": "Windows · administrator-assigned profiles",
+          "what": "Microsoft made Windows MDM security baselines generally available as templates for administrators to deploy.",
+          "verify": "Identify which device groups were assigned a baseline.",
+          "sources": [
+            "intune-microsoft-windows-baseline-release",
+            "intune-microsoft-baseline-updates"
+          ]
+        },
+        {
+          "id": "intune-6-1",
+          "when": "2023-05",
+          "kind": "Changed",
+          "note": "New format",
+          "effect": "info",
+          "scope": "Existing profiles · migration depends on format",
+          "what": "Microsoft changed the baseline profile format. Profiles created before May 2023 follow a separate migration process.",
+          "verify": "Identify older profiles and compare their custom settings with the replacement version.",
+          "sources": [
+            "intune-microsoft-baseline-updates"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-6-2",
+        "kind": "Check setup",
+        "note": "Older profiles persist",
+        "effect": "check",
+        "scope": "New template versions · existing assignments persist",
+        "what": "Publishing a new baseline leaves the older profile in force where assigned. Updating a current-format profile creates a copy without the original group assignments or scope tags.",
+        "change": "During rollout, compare actual settings on devices assigned the old profile, the replacement or both.",
+        "revoke": "Some settings persist after profile removal. Test the resulting device state before releasing machines from management.",
+        "verify": "Confirm the replacement reaches the right devices and administrators before retiring the old profile.",
+        "sources": [
+          "intune-microsoft-baseline-updates",
+          "intune-microsoft-settings-after-profile-removal"
+        ]
+      }
+    },
+    {
+      "name": "BitLocker recovery",
+      "subtitle": "Key custody and rotation",
+      "history": [
+        {
+          "id": "intune-7-0",
+          "when": "2019-11",
+          "kind": "Available",
+          "note": "Key rotation",
+          "effect": "info",
+          "scope": "Windows 10 1909+ · requires rotation policy",
+          "what": "Windows added policy support for rotating a BitLocker recovery password after someone uses it to unlock a drive.",
+          "verify": "Verify that the replacement key reaches the directory after recovery.",
+          "sources": [
+            "intune-microsoft-bitlocker-recovery",
+            "win-microsoft-windows-10-versions"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-7-1",
+        "kind": "Check setup",
+        "note": "Key backup and access",
+        "effect": "check",
+        "scope": "Entra-backed keys · existing encrypted devices may lack a backup",
+        "what": "Intune can display keys backed up to Entra ID to administrators with permission to read them. Users can retrieve their own keys by default unless the tenant restricts self-service.",
+        "change": "After tenant migration, check whether drives encrypted beforehand have recovery records available in the destination tenant.",
+        "revoke": "Disabling self-service cannot recall saved keys. Rotate exposed recovery passwords and verify that replacements reached Entra.",
+        "verify": "Match each drive to a current key and review retrievals. Before deleting an Intune record, check the BitLocker impact under Device offboarding.",
+        "sources": [
+          {
+            "id": "win-microsoft-bitlocker-self-service-and-tenant-restrictions",
+            "title": "Microsoft · BitLocker in Intune"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Delegated admins",
+      "subtitle": "RBAC and scope tags",
+      "history": [
+        {
+          "id": "intune-8-0",
+          "when": "2025-08",
+          "kind": "Available",
+          "note": "Role approval",
+          "effect": "info",
+          "scope": "Intune roles · requires a matching approval policy",
+          "what": "Intune expanded optional second-admin approval to role updates, assignments and scope tags.",
+          "verify": "Check whether changes to delegated administrator access require approval.",
+          "sources": [
+            "intune-microsoft-august-2025-release",
+            "intune-microsoft-multi-admin-approval"
+          ]
+        },
+        {
+          "id": "intune-8-1",
+          "when": "2026-03",
+          "kind": "Preview",
+          "note": "Per-tag access",
+          "effect": "info",
+          "scope": "Tenant opt-in · multiple role assignments",
+          "what": "Microsoft introduced an opt-in preview that keeps each role assignment’s permissions within its own scope tags. Enabling it is irreversible.",
+          "verify": "Review the Permissions Assessment Report for changes in effective access.",
+          "sources": [
+            "intune-microsoft-role-and-scope-behavior"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-8-2",
+        "kind": "Default merge",
+        "note": "Across scope tags",
+        "effect": "risk",
+        "scope": "Overlapping roles · tenants without scoped permissions enabled",
+        "what": "By default, Intune merges permissions in the same category across assignments with different tags, which can broaden access. Intune tags do not constrain Microsoft Entra administrative roles.",
+        "change": "When changing scope tags, test an existing technician with overlapping assignments alongside a newly delegated administrator.",
+        "revoke": "Remove partner and directory grants separately, then confirm the former administrator cannot act on a representative device.",
+        "verify": "Review effective permissions for support teams and partners, including their separate Entra roles.",
+        "sources": [
+          "intune-microsoft-role-and-scope-behavior",
+          "intune-microsoft-delegated-partner-roles"
+        ]
+      }
+    },
+    {
+      "name": "Scripts and fixes",
+      "subtitle": "Windows Remediations",
+      "history": [
+        {
+          "id": "intune-9-0",
+          "when": "2020-09",
+          "kind": "Available",
+          "note": "Remediations",
+          "effect": "info",
+          "scope": "Eligible managed Windows devices",
+          "what": "Endpoint Analytics reached general availability with Proactive Remediations. Administrators could deploy scripts to detect and fix recurring problems.",
+          "verify": "Identify the administrators who can publish and assign script packages.",
+          "sources": [
+            "intune-microsoft-endpoint-analytics-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-9-1",
+        "kind": "User default",
+        "note": "System can be selected",
+        "effect": "check",
+        "scope": "Managed Windows devices · Remediations licensing varies",
+        "what": "The Intune console defaults new Windows platform scripts to the signed-in user’s credentials. An administrator can choose System. Remediations can repeat on a schedule.",
+        "change": "Before replacing recurring fixes, compare devices that ran the old script with devices receiving only its replacement.",
+        "revoke": "Removing the assignment leaves any files, local accounts or scheduled tasks the script already created.",
+        "verify": "Review who can change scripts, their execution context and the groups they reach.",
+        "sources": [
+          "intune-microsoft-windows-scripts",
+          "intune-microsoft-windows-remediations",
+          "intune-microsoft-platform-script-defaults"
+        ]
+      }
+    },
+    {
+      "name": "Remote wipe",
+      "subtitle": "Admins and API access",
+      "history": [
+        {
+          "id": "intune-10-2",
+          "when": "2025-05",
+          "kind": "Announced",
+          "note": "Device approval",
+          "effect": "info",
+          "scope": "Tenant opt-in · Device actions covered by an approval policy",
+          "what": "Microsoft announced optional approval by a second administrator for Wipe, Retire and Delete. Existing tenants needed to set up an approval policy.",
+          "verify": "Confirm which device actions and administrator groups the policy covers.",
+          "sources": [
+            "intune-microsoft-may-2025-release",
+            "intune-microsoft-multi-admin-approval"
+          ]
+        },
+        {
+          "id": "intune-10-0",
+          "when": "2025-08",
+          "kind": "Confirmed",
+          "note": "Device actions",
+          "effect": "info",
+          "scope": "August release · Device actions and role administration",
+          "what": "Microsoft confirmed coverage of Wipe, Retire and Delete alongside the expansion to role changes. Each workload still required an approval policy.",
+          "verify": "Check approval policies for device actions and for administrators who can change roles.",
+          "sources": [
+            "intune-microsoft-august-2025-release",
+            "intune-microsoft-multi-admin-approval",
+            "intune-microsoft-may-2025-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-10-1",
+        "kind": "Opt-in",
+        "note": "Second approval",
+        "effect": "check",
+        "scope": "All tenants · approval is opt-in per workload",
+        "what": "A remote wipe can factory-reset a device. Multi Admin Approval covers configured actions, including third-party Microsoft Graph requests, unless an approved exclusion applies to that application.",
+        "change": "When adding approval requirements, test integrations already authorized to send device commands as well as interactive operators.",
+        "revoke": "After withdrawing operator privileges, review pending wipe requests and confirm what offline devices eventually received.",
+        "verify": "Review who can wipe devices and which automation accounts are exempt from approval. See Device offboarding for how Delete differs across platforms.",
+        "sources": [
+          {
+            "id": "intune-microsoft-wipe-a-device",
+            "title": "Microsoft · Remote wipe"
+          },
+          "intune-microsoft-multi-admin-approval",
+          "intune-microsoft-approval-for-graph",
+          "intune-microsoft-delete-behavior-by-platform",
+          "intune-microsoft-troubleshooting-device-actions"
+        ]
+      }
+    },
+    {
+      "name": "Device offboarding",
+      "subtitle": "Cleanup, retire and delete",
+      "history": [
+        {
+          "id": "intune-12-0",
+          "when": "2025-07",
+          "kind": "Expanded",
+          "note": "Platform rules",
+          "effect": "info",
+          "scope": "Stale records · Windows, Apple and Android devices",
+          "what": "Intune added separate cleanup rules by platform. A cleanup rule hides stale records without sending a Retire or Wipe command.",
+          "verify": "Check whether a missing record was hidden by cleanup. A device can reappear if it checks in before its certificate expires.",
+          "sources": [
+            "intune-microsoft-july-2025-release",
+            "intune-microsoft-stale-device-cleanup"
+          ]
+        }
+      ],
+      "current": {
+        "id": "intune-12-1",
+        "kind": "Check setup",
+        "note": "Delete vs. wipe",
+        "effect": "check",
+        "scope": "Managed devices · Delete behavior varies by platform and enrollment type",
+        "what": "Cleanup only hides records. Delete triggers Retire on Windows and Apple devices, but can trigger a factory wipe on some Android enrollments. On an Entra-joined PC, deleting the Intune record can suspend BitLocker on the OS drive.",
+        "change": "For previously enrolled devices, inspect the original enrollment type before applying a new bulk deletion procedure.",
+        "revoke": "Check work-account sessions and access to cloud apps separately, especially while the device remains offline.",
+        "verify": "Before deletion, confirm the intended outcome. Retire preserves personal data. Check the action result and verify encryption on any returned PC.",
+        "sources": [
+          "intune-microsoft-delete-behavior-by-platform",
+          {
+            "id": "win-microsoft-bitlocker-self-service-and-tenant-restrictions",
+            "title": "Microsoft · BitLocker and device deletion"
+          },
+          "intune-microsoft-retire-a-device",
+          "intune-microsoft-wipe-a-device",
+          "intune-microsoft-stale-device-cleanup",
+          "intune-microsoft-troubleshooting-device-actions"
+        ]
+      }
+    }
+  ],
+  "context": [],
+  "further_reading": [
+    "mac-cis-benchmarks",
+    "intune-microsoft-intune-release-notes",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

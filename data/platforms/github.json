@@ -1,0 +1,785 @@
+{
+  "name": "GitHub",
+  "reviewed": "2026-12-23",
+  "scope": "GitHub.com defaults vary by plan, repository ownership and organization age. Review inherited enterprise policy. Personal access tokens, repository deploy keys and the Actions workflow token have independent rules.",
+  "current_label": "Applies to",
+  "initial": "github-4-1",
+  "periods": {
+    "2015-01": {
+      "release": "OAuth",
+      "context": "Org approval"
+    },
+    "2015-09": {
+      "release": "Branches",
+      "context": "Protection rules"
+    },
+    "2019-09": {
+      "release": "Recovery",
+      "context": "Self-service"
+    },
+    "2020-07": {
+      "release": "Passwords",
+      "context": "Documented state"
+    },
+    "2020-08-03": {
+      "release": "Actions",
+      "context": "Fork workflows"
+    },
+    "2020-08-05": {
+      "release": "Actions",
+      "context": "Runner groups"
+    },
+    "2020-10-16": {
+      "release": "Actions",
+      "context": "Runner groups"
+    },
+    "2021-04": {
+      "release": "Actions",
+      "context": "Token settings"
+    },
+    "2021-08": {
+      "release": "Git",
+      "context": "HTTPS sign-in"
+    },
+    "2021-11": {
+      "release": "Actions",
+      "context": "Cloud deployment"
+    },
+    "2022-04": {
+      "release": "Enterprise",
+      "context": "Invitations"
+    },
+    "2022-10-18": {
+      "release": "GitHub.com",
+      "context": "Token access"
+    },
+    "2023-02": {
+      "release": "Actions",
+      "context": "Token defaults"
+    },
+    "2023-05": {
+      "release": "Push checks",
+      "context": "Public repositories"
+    },
+    "2024-02-29": {
+      "release": "GitHub.com",
+      "context": "Users"
+    },
+    "2024-03": {
+      "release": "Push checks",
+      "context": "New personal repos"
+    },
+    "2024-03-19": {
+      "release": "Enterprise",
+      "context": "Audit log"
+    },
+    "2024-10-18": {
+      "release": "GitHub.com",
+      "context": "Token lifetime"
+    },
+    "2024-10-23": {
+      "release": "GitHub.com",
+      "context": "Deploy keys"
+    },
+    "2025-03-18": {
+      "release": "GitHub.com",
+      "context": "Token policy"
+    },
+    "2025-08": {
+      "release": "Actions",
+      "context": "Pinning policy"
+    },
+    "2026-07-15": {
+      "release": "Actions",
+      "context": "OIDC identity"
+    },
+    "2026-09-17": {
+      "release": "Actions",
+      "context": "Event policy"
+    },
+    "2026-12-02": {
+      "release": "Actions",
+      "context": "Public repos"
+    }
+  },
+  "controls": [
+    {
+      "name": "OAuth app grants",
+      "subtitle": "Organization resources",
+      "history": [
+        {
+          "id": "github-4-0",
+          "when": "2015-01",
+          "kind": "Available",
+          "note": "App approval",
+          "effect": "info",
+          "what": "GitHub introduced organization approval for third-party applications. Owners could decide which integrations could reach organization resources.",
+          "verify": "Identify integrations with access to private repositories and confirm who approves them.",
+          "sources": [
+            "github-announcement"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-4-1",
+        "kind": "Check setup",
+        "note": "Prior approvals can return",
+        "effect": "check",
+        "scope": "New organizations restrict OAuth apps · existing approvals can return",
+        "what": "New organizations restrict OAuth apps by default. Owners generally approve access to private resources, with exceptions for privileged apps.",
+        "change": "Re-enabling restrictions restores previous app approvals. The first rollout automatically allows apps owned by the organization.",
+        "revoke": "Withdrawing approval stops delivery from the app’s existing webhooks. Those hooks can resume if access returns.",
+        "verify": "Review the approved OAuth apps and their business owners separately from installed GitHub Apps.",
+        "sources": [
+          "github-oauth-approval-policy",
+          "github-incident-review"
+        ]
+      }
+    },
+    {
+      "name": "Personal tokens",
+      "subtitle": "Personal access tokens",
+      "history": [
+        {
+          "id": "github-11-0",
+          "when": "2022-10-18",
+          "kind": "Preview",
+          "note": "Scoped tokens",
+          "effect": "info",
+          "scope": "GitHub.com · Personal access tokens (PATs)",
+          "what": "GitHub introduced fine-grained personal access tokens in preview. Developers could limit a token to selected repositories and permissions.",
+          "verify": "Identify which integrations still use classic tokens and what they can access.",
+          "sources": [
+            "github-fine-grained-token-preview"
+          ]
+        },
+        {
+          "id": "github-11-1",
+          "when": "2024-10-18",
+          "kind": "Preview",
+          "note": "Lifetime limits",
+          "effect": "info",
+          "scope": "Organization and enterprise policies · Personal projects can differ",
+          "what": "GitHub previewed separate lifetime policies for classic and fine-grained tokens. The default organization limit for fine-grained tokens was 366 days.",
+          "verify": "Check which token types the lifetime policy covers. A limit on one type leaves the other unchanged.",
+          "sources": [
+            "github-rotation-policies"
+          ]
+        },
+        {
+          "id": "github-11-2",
+          "when": "2025-03-18",
+          "kind": "Available",
+          "note": "Prior opt-outs",
+          "effect": "info",
+          "scope": "All organizations · Explicit preview opt-outs carried over",
+          "what": "Fine-grained tokens became generally available and enabled by default. Organizations and enterprises that had explicitly disabled them during preview kept that choice.",
+          "verify": "Review inherited enterprise policy alongside the organization’s current token settings.",
+          "sources": [
+            "github-general-availability"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-11-3",
+        "kind": "Allowed",
+        "note": "Classic · no expiry rule",
+        "effect": "risk",
+        "scope": "GitHub.com organizations · Earlier opt-outs and enterprise policies can change access",
+        "what": "Organizations allow both types of personal access token (PAT) by default. Classic tokens require neither approval nor an expiry date. Fine-grained tokens have a 366-day limit and require approval unless an organization owner creates them.",
+        "change": "A shorter lifetime rule can block older tokens against organization resources while they remain valid elsewhere.",
+        "revoke": "Check which other organizations and personal repositories a departing user’s remaining tokens can still reach.",
+        "verify": "Compare lifetime, approval and access rules for both token types, including policies inherited from the enterprise.",
+        "sources": [
+          "github-token-policies",
+          "github-general-availability",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    },
+    {
+      "name": "Deploy keys",
+      "subtitle": "Repository SSH access",
+      "history": [
+        {
+          "id": "github-12-0",
+          "when": "2024-10-23",
+          "kind": "Default off",
+          "note": "New orgs only",
+          "effect": "gain",
+          "scope": "GitHub Enterprise Cloud · Policy split at rollout",
+          "what": "New organizations and enterprises started with deploy keys disabled. GitHub kept the feature enabled for existing ones to preserve deployment workflows.",
+          "verify": "Check organization and enterprise policy, especially for repositories that predate this change.",
+          "sources": [
+            "github-new-and-existing-organizations"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-12-1",
+        "kind": "By org age",
+        "note": "Off for new organizations",
+        "effect": "check",
+        "scope": "New organizations default to off · Older organizations kept access unless policy changed",
+        "what": "A deploy key authenticates directly to one repository without a built-in expiry. Write access depends on the key’s grant.",
+        "change": "The policy launched with deploy keys disabled for new organizations and enabled for existing ones.",
+        "revoke": "Removing the person who created a deploy key leaves it usable. Disabling deploy keys for the organization blocks existing keys.",
+        "verify": "Match each active key to a live build server or vendor and identify any that permit writes.",
+        "sources": [
+          "github-deployment-key-policy",
+          "github-deploy-key-ownership",
+          "github-new-and-existing-organizations",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    },
+    {
+      "name": "SSO offboarding",
+      "subtitle": "Membership and tokens",
+      "history": [
+        {
+          "id": "github-13-0",
+          "when": "2024-03-19",
+          "kind": "Audit data",
+          "note": "SAML and SCIM",
+          "effect": "info",
+          "scope": "GitHub Enterprise Cloud · Identity fields in audit logs",
+          "what": "GitHub began including applicable SAML and SCIM identity data in audit log events. These fields help correlate GitHub accounts with the identity provider.",
+          "verify": "Use those identifiers to match an account to directory membership and check the deprovisioning result.",
+          "sources": [
+            "github-audit-log-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-13-1",
+        "kind": "Separate step",
+        "note": "SSO alone keeps tokens",
+        "effect": "check",
+        "scope": "GitHub Enterprise Cloud · Organizations using SAML with personal GitHub accounts",
+        "what": "SAML single sign-on alone does not remove organization membership. Automatic offboarding requires a working provisioning integration such as SCIM.",
+        "change": "Manual invitations can leave accounts unlinked to SCIM. Reconcile existing members when enabling directory provisioning.",
+        "revoke": "Removing identity-provider access alone can leave authorized tokens working even after the SSO session expires.",
+        "verify": "Test a departed user’s membership and token access. Without SCIM, remove the user at both the identity provider and GitHub.",
+        "sources": [
+          "github-saml-provisioning-and-existing-tokens"
+        ]
+      }
+    },
+    {
+      "name": "Outside access",
+      "subtitle": "External collaborators",
+      "history": [
+        {
+          "id": "github-7-0",
+          "when": "2022-04",
+          "kind": "Available",
+          "note": "Owner controls",
+          "effect": "info",
+          "what": "GitHub Enterprise added the option to reserve outside collaborator invitations for enterprise owners, including restrictions on organization owners.",
+          "verify": "Check who can authorize external repository access across the enterprise.",
+          "sources": [
+            "github-invitation-policy"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-7-1",
+        "kind": "Check setup",
+        "note": "SSO exceptions",
+        "effect": "check",
+        "scope": "Enterprise Cloud with personal accounts · outside collaborators",
+        "what": "Outside collaborators can have direct access to an organization’s repositories. On GitHub Enterprise Cloud with personal accounts, organization SAML single sign-on does not apply to them.",
+        "change": "Reinstatement can restore a former collaborator’s private repository privileges for three months after removal.",
+        "revoke": "A former collaborator may retain local clones. Check whether any credentials in those copies need rotation.",
+        "verify": "Reconcile outside collaborators with active contracts and sponsors. Check access removal separately from employee offboarding.",
+        "sources": [
+          "github-outside-access",
+          "github-saml-requirements",
+          "github-reinstating-outside-collaborators",
+          "github-copies-of-sensitive-data"
+        ]
+      }
+    },
+    {
+      "name": "Deployment trust",
+      "subtitle": "Actions to cloud roles",
+      "history": [
+        {
+          "id": "github-8-0",
+          "when": "2021-11",
+          "kind": "Available",
+          "note": "OIDC federation",
+          "effect": "info",
+          "what": "GitHub made OpenID Connect for Actions generally available. A workflow can obtain short-lived credentials from a cloud provider instead of keeping a permanent cloud key in GitHub.",
+          "verify": "Identify which production deployments still use stored credentials and which use federated access.",
+          "sources": [
+            "github-oidc-release"
+          ]
+        },
+        {
+          "id": "github-8-2",
+          "when": "2026-07-15",
+          "kind": "New default",
+          "note": "Stable IDs",
+          "effect": "gain",
+          "scope": "GitHub.com · Repositories created, renamed or transferred after July 15",
+          "what": "GitHub added immutable owner and repository IDs to the default OpenID Connect (OIDC) subject for these repositories. Older repositories retain name-based subjects unless migrated.",
+          "verify": "Compare the actual subject format with the identity allowed by the cloud role.",
+          "sources": [
+            "github-repository-identity"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-8-1",
+        "kind": "Check setup",
+        "note": "New IDs vs. older names",
+        "effect": "check",
+        "scope": "After July 15, 2026 · New, renamed or transferred repositories use IDs. Older repositories can retain names.",
+        "what": "The cloud provider determines which GitHub workflows may assume a role. Short-lived credentials still carry that role’s permissions.",
+        "change": "After July 15, 2026, new, renamed or transferred cloud repositories use immutable IDs. Older unchanged repositories can retain name-based subjects.",
+        "revoke": "When removing workflow trust, check separately for live cloud sessions and other repositories permitted to assume that role.",
+        "verify": "Check that the cloud role trusts the intended repository, branch or deployment environment. Match its rule to the actual OIDC subject format.",
+        "sources": [
+          "github-cloud-trust",
+          "github-workflow-identity-claims",
+          "github-repository-identity"
+        ]
+      }
+    },
+    {
+      "name": "Self-hosted runners",
+      "subtitle": "Workflow isolation",
+      "history": [
+        {
+          "id": "github-10-0",
+          "when": "2020-08-05",
+          "kind": "Available",
+          "note": "Group access",
+          "effect": "info",
+          "scope": "Enterprise and organization runners",
+          "what": "Runner groups let administrators limit which repositories could schedule jobs on shared machines.",
+          "verify": "Record which repositories can reach each group.",
+          "sources": [
+            "github-runner-groups"
+          ]
+        },
+        {
+          "id": "github-10-1",
+          "when": "2020-10-16",
+          "kind": "Default off",
+          "note": "Public access",
+          "effect": "gain",
+          "scope": "Existing groups created before 4 September 2020",
+          "what": "GitHub disabled public repository access by default for older self-hosted runner groups. Owners could allow it again.",
+          "verify": "Check which groups now accept jobs from public repositories.",
+          "sources": [
+            "github-group-defaults"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-10-2",
+        "kind": "Check setup",
+        "note": "Untrusted builds",
+        "effect": "check",
+        "scope": "Self-hosted runners · groups default to private repositories",
+        "what": "Runner groups default to private repositories. Untrusted workflow code on a reused machine can affect later jobs, even within a private organization.",
+        "change": "After restricting a runner group, inspect reused machines for state left by previously permitted jobs.",
+        "revoke": "Retiring runner access also requires checking the host for cached credentials, workspaces and mounted storage.",
+        "verify": "Check whether jobs from less trusted repositories share a persistent machine with release jobs.",
+        "sources": [
+          "github-runner-access",
+          "github-workflow-security"
+        ]
+      }
+    },
+    {
+      "name": "GITHUB_TOKEN",
+      "subtitle": "Workflow permissions",
+      "history": [
+        {
+          "id": "github-1-0",
+          "when": "2021-04",
+          "until": "2023-02",
+          "kind": "Read/write",
+          "note": "Original default",
+          "effect": "legacy",
+          "what": "Actions workflows originally received a read/write token by default, with exceptions such as pull requests from forks. In April 2021, maintainers gained controls to narrow permissions.",
+          "verify": "Check the organization or repository default and the permissions declared by each job.",
+          "sources": [
+            "github-actions-release"
+          ]
+        },
+        {
+          "id": "github-1-1",
+          "when": "2023-02",
+          "kind": "Read-only",
+          "note": "New orgs & repos",
+          "effect": "gain",
+          "scope": "New personal repos, standalone organizations and enterprises",
+          "what": "GitHub changed the starting permissions for new personal repositories, standalone organizations and enterprises. Organization repositories inherit their parent policy.",
+          "verify": "Check the owner and inherited policy. GitHub left existing configurations in place at rollout.",
+          "sources": [
+            {
+              "id": "github-new-repositories-and-inheritance",
+              "title": "GitHub token policy"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-1-2",
+        "kind": "Check setup",
+        "note": "Older write grants persist",
+        "effect": "check",
+        "scope": "Existing settings carry over · job permissions can differ",
+        "what": "New personal repositories start read-only. New organization repositories inherit their parent’s default, which can grant writes. Jobs can request different permissions.",
+        "change": "Existing enterprises, organizations and repositories kept earlier permissions during the read-only rollout.",
+        "revoke": "A job’s token expires by job completion or its lifetime limit. Review writes and releases it already made.",
+        "verify": "Confirm the effective default and any workflow or job overrides before assuming the token is read-only.",
+        "sources": [
+          "github-new-repositories-and-inheritance",
+          {
+            "id": "github-repository-actions-settings",
+            "title": "Repository settings"
+          },
+          "github-job-token-lifetime"
+        ]
+      }
+    },
+    {
+      "name": "Fork workflows",
+      "subtitle": "Pull request trust",
+      "history": [
+        {
+          "id": "github-fork-intro",
+          "when": "2020-08-03",
+          "kind": "Available",
+          "note": "Base repo trust",
+          "effect": "info",
+          "what": "GitHub introduced pull_request_target for automation such as labeling. Unlike a normal fork pull request, it ran the base repository’s workflow with access to secrets and a write token.",
+          "verify": "Identify workflows that need privileged access to respond to outside contributions.",
+          "sources": [
+            "github-fork-launch"
+          ]
+        },
+        {
+          "id": "github-fork-evaluate",
+          "when": "2026-09-17",
+          "until": "2026-12-02",
+          "kind": "Audit mode",
+          "note": "Public repos",
+          "effect": "info",
+          "what": "GitHub introduced a default rule for public repositories without an applicable event policy. Evaluation showed which pull_request_target runs the rule would block.",
+          "verify": "Distinguish evaluation results from blocked runs in policy insights.",
+          "sources": [
+            "github-fork-policy"
+          ]
+        },
+        {
+          "id": "github-fork-enforce",
+          "when": "2026-12-02",
+          "kind": "Blocked",
+          "note": "Public default",
+          "effect": "gain",
+          "what": "GitHub began blocking pull_request_target by default in affected public repositories. An applicable event policy can explicitly allow the trigger.",
+          "verify": "Check event policy exceptions, including rules for individual workflow files.",
+          "sources": [
+            "github-fork-enforcement",
+            "github-fork-policy"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-fork-current",
+        "kind": "By visibility",
+        "note": "Forks and secrets",
+        "effect": "check",
+        "scope": "GitHub.com · repository visibility, event policy and workflow trigger",
+        "what": "Public repositories block pull_request_target by default. Ordinary pull_request runs from public forks get a read-only token and no repository secrets.",
+        "change": "Private and internal repositories fall outside the default block. Where allowed, pull_request_target uses the base repository’s workflow and can access its secrets. It does not run fork code by default.",
+        "revoke": "Blocking future runs leaves earlier changes in place. Rotate any credentials exposed to untrusted code.",
+        "verify": "Check policy insights and exceptions. Review whether privileged jobs execute code or artifacts from untrusted contributions.",
+        "sources": [
+          "github-fork-trust",
+          "github-fork-enforcement",
+          "github-workflow-security"
+        ]
+      }
+    },
+    {
+      "name": "Action dependencies",
+      "subtitle": "External code in workflows",
+      "history": [
+        {
+          "id": "github-3-0",
+          "when": "2025-08",
+          "kind": "Available",
+          "note": "SHA pinning",
+          "effect": "info",
+          "scope": "Optional action policy · reusable workflows excluded",
+          "what": "GitHub added a policy requiring actions to use full commit SHAs, including actions from GitHub itself. Reusable workflows can still use tags.",
+          "verify": "Check shared workflow references separately from action dependencies.",
+          "sources": [
+            "github-policy-release",
+            {
+              "id": "github-repository-actions-settings",
+              "title": "GitHub · SHA policy scope"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-3-1",
+        "kind": "Allowed",
+        "note": "Public actions allowed",
+        "effect": "risk",
+        "scope": "Actions enabled · parent restrictions apply",
+        "what": "By default, enabled workflows can call public actions and reusable workflows unless a parent policy restricts them. The action pinning policy still permits tags for reusable workflows.",
+        "change": "When introducing commit pinning, inspect existing reusable workflow references that still use movable tags.",
+        "revoke": "After removing a dependency, review earlier runs for access to secrets and artifacts shipped to downstream consumers.",
+        "verify": "Review allowed sources and confirm how each shared workflow revision is selected.",
+        "sources": [
+          {
+            "id": "github-repository-actions-settings",
+            "title": "GitHub settings"
+          },
+          {
+            "id": "github-policy-release",
+            "title": "Pinning policy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Branch protection",
+      "subtitle": "Code review and exceptions",
+      "history": [
+        {
+          "id": "github-5-0",
+          "when": "2015-09",
+          "kind": "Rollout",
+          "note": "Required checks",
+          "effect": "info",
+          "what": "GitHub announced a rollout of protected branches. Administrators could block force pushes and require status checks before merging.",
+          "verify": "Check which branches feed builds and releases and whether protection covers each one.",
+          "sources": [
+            "github-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-5-1",
+        "kind": "Exempt",
+        "note": "Classic rules · admins",
+        "effect": "risk",
+        "scope": "Classic branch rules · bypass depends on role and rule",
+        "what": "Classic branch protection rules normally exempt repository administrators and roles with permission to bypass protection. Requiring an approving review is optional.",
+        "change": "After changing a ruleset, check older release branches against its target patterns and the existing classic rules.",
+        "revoke": "Removing a bypass role leaves earlier merges in history. Review releases built from changes that skipped approval.",
+        "verify": "Check whether a single person can change release code without independent review, including exceptions in applicable rulesets.",
+        "sources": [
+          "github-branch-protection"
+        ]
+      }
+    },
+    {
+      "name": "Repo push protection",
+      "subtitle": "Repository policy",
+      "history": [
+        {
+          "id": "github-2-0",
+          "when": "2023-05",
+          "kind": "Available",
+          "note": "Public repos",
+          "effect": "info",
+          "scope": "Public repositories · opt-in at launch",
+          "what": "Public repository owners could turn on push protection to block pushes containing supported secrets.",
+          "verify": "Check repository-level configuration and organization security settings.",
+          "sources": [
+            "github-release"
+          ]
+        },
+        {
+          "id": "github-2-1",
+          "when": "2024-03",
+          "kind": "Default on",
+          "note": "New personal repos",
+          "effect": "gain",
+          "scope": "New personal public repositories at rollout · excludes organizations",
+          "what": "New public repositories owned by personal accounts began receiving secret scanning and push protection by default. An administrator could change those settings.",
+          "verify": "Verify the repository owner, visibility and effective settings. Private repositories and organizations can have different coverage.",
+          "sources": [
+            {
+              "id": "github-personal-repository-rollout",
+              "title": "GitHub defaults"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-2-2",
+        "kind": "By owner",
+        "note": "Bypass rights vary",
+        "effect": "check",
+        "scope": "Repository owner, visibility, creation date and security policy",
+        "what": "Repository push protection normally starts off. New personal public repositories default to on. With protection enabled, writers can normally bypass a block by giving a reason.",
+        "change": "Older projects can retain earlier settings. Delegated bypass can require approval, and trusted actors can be exempt.",
+        "revoke": "Blocking a later push cannot invalidate a previously exposed credential. Revoke it with the issuing service.",
+        "verify": "Check repository coverage, who can bypass without review and which bypasses produced alerts.",
+        "sources": [
+          "github-push-protection-modes",
+          "github-personal-repository-rollout",
+          {
+            "id": "github-copies-of-sensitive-data",
+            "title": "GitHub · Exposed credentials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "User push protection",
+      "subtitle": "Personal accounts",
+      "history": [
+        {
+          "id": "github-9-0",
+          "when": "2024-02-29",
+          "kind": "Default on",
+          "note": "Free accounts",
+          "effect": "gain",
+          "scope": "Free accounts · pushes to public repositories",
+          "what": "GitHub enabled personal push protection for free accounts. It could stop supported secrets even on repositories without their own protection.",
+          "verify": "Distinguish the contributor’s account setting from the destination repository policy.",
+          "sources": [
+            "github-user-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-9-1",
+        "kind": "Default on",
+        "note": "Public repositories only",
+        "effect": "gain",
+        "scope": "GitHub.com accounts · public destinations only",
+        "what": "Personal push protection checks supported secrets by default. A bypass creates no repository alert unless that repository also has push protection enabled.",
+        "change": "A contributor’s default protection can cover pushes even where the repository has never enabled its own protection.",
+        "revoke": "After a bypass, revoke any real credential at its source even if the repository has no corresponding alert.",
+        "verify": "Check whether contributors and repositories each have protection enabled.",
+        "sources": [
+          "github-push-protection-modes",
+          {
+            "id": "github-copies-of-sensitive-data",
+            "title": "GitHub · Exposed credentials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Git passwords",
+      "subtitle": "GitHub.com over HTTPS",
+      "history": [
+        {
+          "id": "github-0-0",
+          "when": "2020-07",
+          "until": "2021-08",
+          "kind": "Allowed",
+          "note": "Without 2FA",
+          "effect": "legacy",
+          "what": "In July 2020, GitHub documented that accounts without two-factor authentication could still use account passwords for Git operations over HTTPS.",
+          "verify": "Distinguish Git operations from signing in to the GitHub website and from using the REST API.",
+          "sources": [
+            "github-announcement-2"
+          ]
+        },
+        {
+          "id": "github-0-1",
+          "when": "2021-08",
+          "kind": "Removed",
+          "note": "Account passwords",
+          "effect": "gain",
+          "what": "On August 13, 2021, GitHub.com ended account-password authentication for Git operations. Tokens and SSH remained supported.",
+          "verify": "Confirm the authentication method used by local Git clients and automation. The web sign-in process has separate requirements.",
+          "sources": [
+            "github-confirmation"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-0-2",
+        "kind": "Removed",
+        "note": "Account passwords",
+        "effect": "gain",
+        "scope": "GitHub.com · all authenticated Git operations over HTTPS",
+        "what": "GitHub no longer accepts account passwords for Git over HTTPS. Tokens and SSH keys can still grant repository access.",
+        "change": "Older HTTPS clients must replace saved account passwords with a supported credential, even for previously cloned repositories.",
+        "revoke": "Removing an HTTPS token leaves independent SSH keys and copies of previously downloaded source code to review.",
+        "verify": "Review personal access tokens and repository deploy keys separately. Check write access and ownership before retiring an integration.",
+        "sources": [
+          "github-git-authentication"
+        ]
+      }
+    },
+    {
+      "name": "Repository recovery",
+      "subtitle": "Deleted repositories",
+      "history": [
+        {
+          "id": "github-6-0",
+          "when": "2019-09",
+          "kind": "Introduced",
+          "note": "90-day restore",
+          "effect": "gain",
+          "what": "GitHub introduced owner-initiated restoration of eligible repositories deleted within the previous 90 days.",
+          "verify": "Identify who can restore a critical organization repository and where to find its backup.",
+          "sources": [
+            "github-restore-launch"
+          ]
+        }
+      ],
+      "current": {
+        "id": "github-6-1",
+        "kind": "Check setup",
+        "note": "90 days with exceptions",
+        "effect": "check",
+        "scope": "Eligible deleted repositories · active fork networks have limits",
+        "what": "GitHub normally offers 90 days for self-service restoration. A nonempty fork network can prevent the owner from restoring a repository directly.",
+        "change": "Restoration omits team permissions. Rebuild them from current membership and responsibilities before returning a project to service.",
+        "revoke": "Repository deletion cannot recall local clones. Review copied secrets separately even if the hosted project is gone.",
+        "verify": "Test restoration of a representative repository, including how to reconstruct team access and handle forked projects.",
+        "sources": [
+          "github-recovery-limits",
+          "github-copies-of-sensitive-data"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "GitHub found that stolen tokens from two OAuth integrations let an attacker download data from dozens of organizations in 2022.",
+      "sources": [
+        "github-incident-review"
+      ]
+    },
+    {
+      "text": "GitHub states that organization SAML sign-in requirements exclude outside collaborators. Reviewing the identity provider’s membership alone can miss their access.",
+      "sources": [
+        {
+          "id": "github-saml-requirements",
+          "title": "GitHub SAML coverage"
+        }
+      ]
+    }
+  ],
+  "further_reading": [
+    "github-repository-actions-settings",
+    {
+      "id": "github-new-repositories-and-inheritance",
+      "title": "Workflow token defaults"
+    },
+    "mac-cis-benchmarks",
+    "azure-api-token-controls-vendor-comparison",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

@@ -1,0 +1,3026 @@
+{
+  "ad-account-identities": {
+    "title": "Microsoft · User and computer identities",
+    "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/active-directory-accounts"
+  },
+  "ad-administrative-delegation": {
+    "title": "Administrative delegation",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+  },
+  "ad-delegation-scope": {
+    "title": "Delegation scope",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegation-control-wizard"
+  },
+  "ad-ds-2012-features": {
+    "title": "AD DS 2012 features",
+    "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831477(v=ws.11)"
+  },
+  "ad-ds-history": {
+    "title": "AD DS history",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-ds-simplified-administration"
+  },
+  "ad-forest-recovery-planning": {
+    "title": "Forest recovery planning",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover"
+  },
+  "ad-group-policy-delegation": {
+    "title": "Group Policy delegation",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console"
+  },
+  "ad-join-hardening": {
+    "title": "Microsoft · Domain join hardening timeline",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows/2022/10/kb5020276-netjoin-domain-join-hardening-changes"
+  },
+  "ad-join-permissions": {
+    "title": "Microsoft · Computer creation and reuse",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/active-directory-domain-join-permissions"
+  },
+  "ad-join-right": {
+    "title": "Microsoft · Default join rights and quota",
+    "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/add-workstations-to-domain"
+  },
+  "ad-joint-ad-guidance": {
+    "title": "Joint AD guidance",
+    "url": "https://www.cyber.gov.au/sites/default/files/2025-03/Detecting%20and%20mitigating%20Active%20Directory%20compromises%20%28January%202025%29.pdf"
+  },
+  "ad-ldap-signing": {
+    "title": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing"
+  },
+  "ad-managed-service-accounts": {
+    "title": "Managed service accounts",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-service-accounts"
+  },
+  "ad-microsoft-certificate-assessment": {
+    "title": "Microsoft certificate assessment",
+    "url": "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-edit-misconfigured-acl"
+  },
+  "ad-microsoft-certificate-mapping-rollout": {
+    "title": "Microsoft certificate mapping rollout",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers"
+  },
+  "ad-microsoft-certificate-revocation-and-publication": {
+    "title": "Microsoft · Certificate revocation and publication",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/operate-certificate-revocation-crl-cdp"
+  },
+  "ad-microsoft-connect-sync-scheduling": {
+    "title": "Microsoft · Connect Sync scheduling",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler"
+  },
+  "ad-microsoft-connect-sync-staging-servers": {
+    "title": "Microsoft · Connect Sync staging servers",
+    "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-staging-server"
+  },
+  "ad-microsoft-default-group-memberships": {
+    "title": "Microsoft · Default group memberships",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"
+  },
+  "ad-microsoft-delegation-across-existing-trusts": {
+    "title": "Microsoft · Delegation across existing trusts",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2019/08/updates-to-tgt-delegation-across-incoming-trusts-in-windows-server"
+  },
+  "ad-microsoft-dmsa-overview": {
+    "title": "Microsoft dMSA overview",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview"
+  },
+  "ad-microsoft-group-policy-preferences-after-scope-changes": {
+    "title": "Microsoft · Group Policy Preferences after scope changes",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-preferences"
+  },
+  "ad-microsoft-inheritance-on-formerly-protected-accounts": {
+    "title": "Microsoft · Inheritance on formerly protected accounts",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface"
+  },
+  "ad-microsoft-kerberos-defaults": {
+    "title": "Microsoft Kerberos defaults",
+    "url": "https://techcommunity.microsoft.com/blog/AskDS/what-is-going-on-with-rc4-in-kerberos/4489365"
+  },
+  "ad-microsoft-kerberos-pac-enforcement-timeline": {
+    "title": "Microsoft · Kerberos PAC enforcement timeline",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows/2024/04/how-to-manage-pac-validation-changes-related-to-cve-2024-26248-and-cve-2024-29056"
+  },
+  "ad-microsoft-kerberos-ticket-and-session-lifetimes": {
+    "title": "Microsoft · Kerberos ticket and session lifetimes",
+    "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/maximum-lifetime-for-service-ticket"
+  },
+  "ad-microsoft-ldap-signing-enforcement-and-upgrades": {
+    "title": "Microsoft · LDAP signing enforcement and upgrades",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy"
+  },
+  "ad-microsoft-managed-account-password-retrieval": {
+    "title": "Microsoft · Managed account password retrieval",
+    "url": "https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts"
+  },
+  "ad-microsoft-privileged-access": {
+    "title": "Microsoft privileged access",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-g--securing-administrators-groups-in-active-directory"
+  },
+  "ad-microsoft-privileged-access-model": {
+    "title": "Microsoft privileged access model",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model"
+  },
+  "ad-microsoft-product-history": {
+    "title": "Microsoft product history",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/products/azure-active-directory-ad-connect"
+  },
+  "ad-microsoft-recovery-guide": {
+    "title": "Microsoft recovery guide",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/active-directory-recycle-bin"
+  },
+  "ad-microsoft-service-ticket-encryption-defaults": {
+    "title": "Microsoft · Service ticket encryption defaults",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows/2025/11/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2"
+  },
+  "ad-microsoft-session-revocation": {
+    "title": "Microsoft · Session revocation",
+    "url": "https://learn.microsoft.com/entra/identity/users/users-revoke-access"
+  },
+  "ad-microsoft-template-lifecycle-and-existing-certificates": {
+    "title": "Microsoft · Template lifecycle and existing certificates",
+    "url": "https://learn.microsoft.com/windows-server/identity/ad-cs/manage-certificate-templates"
+  },
+  "ad-policy-scope-and-filtering": {
+    "title": "Policy scope and filtering",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope"
+  },
+  "ad-protected-users": {
+    "title": "Protected Users",
+    "url": "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group"
+  },
+  "ad-securing-the-sync-server": {
+    "title": "Securing the sync server",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites"
+  },
+  "ad-selective-authentication": {
+    "title": "Selective authentication",
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectory.forest.getselectiveauthenticationstatus"
+  },
+  "ad-server-2016-release": {
+    "title": "Server 2016 release",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016"
+  },
+  "ad-testing-forest-recovery": {
+    "title": "Testing forest recovery",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-faq"
+  },
+  "ad-time-limited-privileges": {
+    "title": "Time-limited privileges",
+    "url": "https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-in-windows-server-2016"
+  },
+  "ad-trust-direction": {
+    "title": "Trust direction",
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectory.trustdirection"
+  },
+  "ad-virtual-dc-safeguards": {
+    "title": "Virtual DC safeguards",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/introduction-to-active-directory-domain-services-ad-ds-virtualization-level-100"
+  },
+  "ad-windows-server-2008-r2": {
+    "title": "Release date",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2008-r2"
+  },
+  "ad-windows-server-2012-powers-the-cloud-os": {
+    "title": "Release date",
+    "url": "https://news.microsoft.com/source/2012/09/04/windows-server-2012-powers-the-cloud-os/"
+  },
+  "ad-windows-server-2012-rtm-now-available-for-msdn-and-technet": {
+    "title": "Release date",
+    "url": "https://www.microsoft.com/en-us/windows-server/blog/2013/09/09/windows-server-2012-rtm-now-available-for-msdn-and-technet-subscribers/"
+  },
+  "anthropic-api-key-types-and-expiry": {
+    "title": "Anthropic · API key types and expiry",
+    "url": "https://platform.claude.com/docs/en/manage-claude/api-keys"
+  },
+  "anthropic-auto-mode-rollout": {
+    "title": "Anthropic · Auto mode rollout",
+    "url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code"
+  },
+  "anthropic-changing-training-consent": {
+    "title": "Anthropic · Changing training consent",
+    "url": "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings"
+  },
+  "anthropic-chat-and-cowork-actions": {
+    "title": "Anthropic · Chat and Cowork actions",
+    "url": "https://claude.com/docs/cowork/overview"
+  },
+  "anthropic-chat-snapshots": {
+    "title": "Anthropic · Chat snapshots",
+    "url": "https://support.claude.com/en/articles/10593882-share-and-unshare-chats"
+  },
+  "anthropic-claude-code-starting-modes": {
+    "title": "Anthropic · Claude Code starting modes",
+    "url": "https://code.claude.com/docs/en/permission-modes"
+  },
+  "anthropic-claude-platform-releases": {
+    "title": "Anthropic · Claude Platform releases",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  "anthropic-commercial-data-retention": {
+    "title": "Anthropic · Commercial data retention",
+    "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+  },
+  "anthropic-commercial-model-training": {
+    "title": "Anthropic · Commercial model training",
+    "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training"
+  },
+  "anthropic-connecting-services": {
+    "title": "Anthropic · Connecting services",
+    "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  },
+  "anthropic-console-workspaces": {
+    "title": "Anthropic · Console workspaces",
+    "url": "https://platform.claude.com/docs/en/manage-claude/workspaces"
+  },
+  "anthropic-consumer-terms-update": {
+    "title": "Anthropic · Consumer terms update",
+    "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms"
+  },
+  "anthropic-consumer-training-choices": {
+    "title": "Anthropic · Consumer training choices",
+    "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+  },
+  "anthropic-covered-model-exceptions": {
+    "title": "Anthropic · Covered model exceptions",
+    "url": "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-covered-models"
+  },
+  "anthropic-cowork-general-availability": {
+    "title": "Anthropic · Cowork general availability",
+    "url": "https://claude.com/resources/articles/cowork-for-enterprise"
+  },
+  "anthropic-cowork-in-organizations": {
+    "title": "Anthropic · Cowork in organizations",
+    "url": "https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans"
+  },
+  "anthropic-cowork-permission-modes": {
+    "title": "Anthropic · Cowork permission modes",
+    "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
+  },
+  "anthropic-custom-mcp-connectors": {
+    "title": "Anthropic · Custom MCP connectors",
+    "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+  },
+  "anthropic-enterprise-protections": {
+    "title": "Anthropic · Enterprise protections",
+    "url": "https://www.anthropic.com/news/claude-for-enterprise"
+  },
+  "anthropic-enterprise-retention-rules": {
+    "title": "Anthropic · Enterprise retention rules",
+    "url": "https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans"
+  },
+  "anthropic-existing-accounts-and-sso": {
+    "title": "Anthropic · Existing accounts and SSO",
+    "url": "https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning"
+  },
+  "anthropic-external-invitations": {
+    "title": "Anthropic · External invitations",
+    "url": "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people"
+  },
+  "anthropic-files-api-lifecycle": {
+    "title": "Anthropic · Files API lifecycle",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/files"
+  },
+  "anthropic-former-members-data": {
+    "title": "Anthropic · Former members’ data",
+    "url": "https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization"
+  },
+  "anthropic-incognito-chats": {
+    "title": "Anthropic · Incognito chats",
+    "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+  },
+  "anthropic-jit-and-scim": {
+    "title": "Anthropic · JIT and SCIM",
+    "url": "https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning"
+  },
+  "anthropic-member-removal-and-return": {
+    "title": "Anthropic · Member removal and return",
+    "url": "https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans"
+  },
+  "anthropic-memory-defaults-by-creation-date": {
+    "title": "Anthropic · Memory defaults by creation date",
+    "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  },
+  "anthropic-memory-launch": {
+    "title": "Anthropic · Memory launch",
+    "url": "https://claude.com/resources/articles/memory"
+  },
+  "anthropic-personal-data-retention": {
+    "title": "Anthropic · Personal data retention",
+    "url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+  },
+  "anthropic-privacy-center": {
+    "title": "Anthropic · Privacy Center",
+    "url": "https://privacy.claude.com/"
+  },
+  "anthropic-project-sharing-launch": {
+    "title": "Anthropic · Project sharing launch",
+    "url": "https://www.anthropic.com/news/projects"
+  },
+  "anthropic-public-chat-links": {
+    "title": "Anthropic · Public chat links",
+    "url": "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats"
+  },
+  "anthropic-remote-integrations-launch": {
+    "title": "Anthropic · Remote integrations launch",
+    "url": "https://www.anthropic.com/news/integrations"
+  },
+  "anthropic-repository-permissions": {
+    "title": "Anthropic · Repository permissions",
+    "url": "https://code.claude.com/docs/en/auto-mode-config"
+  },
+  "anthropic-sso-enforcement": {
+    "title": "Anthropic · SSO enforcement",
+    "url": "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso"
+  },
+  "anthropic-zero-retention-by-feature": {
+    "title": "Anthropic · Zero retention by feature",
+    "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+  },
+  "aws-access-analyzer-launch": {
+    "title": "Access Analyzer launch",
+    "url": "https://aws.amazon.com/blogs/aws/identify-unintended-resource-access-with-aws-identity-and-access-management-iam-access-analyzer/"
+  },
+  "aws-access-keys": {
+    "title": "AWS access keys",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/securing_access-keys.html"
+  },
+  "aws-active-role-sessions": {
+    "title": "AWS · Active role sessions",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html"
+  },
+  "aws-amazon-s3-defaults": {
+    "title": "Amazon S3 defaults",
+    "url": "https://aws.amazon.com/blogs/aws/heads-up-amazon-s3-security-changes-are-coming-in-april-of-2023/"
+  },
+  "aws-ami-public-sharing-and-account-history": {
+    "title": "AWS · AMI public sharing and account history",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-public-access-to-amis.html"
+  },
+  "aws-azure-and-google-cloud": {
+    "title": "AWS, Azure and Google Cloud",
+    "url": "https://csoh.org/cloud-security-comparison.html"
+  },
+  "aws-backup-copy-encryption": {
+    "title": "AWS · Backup copy encryption",
+    "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/encryption.html"
+  },
+  "aws-backup-launch": {
+    "title": "AWS Backup launch",
+    "url": "https://aws.amazon.com/blogs/storage/building-cyber-resiliency-with-aws-backup-logically-air-gapped-vault/"
+  },
+  "aws-centralized-root-access": {
+    "title": "AWS · Centralized root access",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-enable-root-access.html"
+  },
+  "aws-cloudtrail-history": {
+    "title": "CloudTrail history",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-document-history.html"
+  },
+  "aws-cloudtrail-history-limits": {
+    "title": "CloudTrail · history limits",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+  },
+  "aws-connection-tracking": {
+    "title": "AWS · Connection tracking",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html"
+  },
+  "aws-created-invited-and-project-accounts": {
+    "title": "AWS · Created, invited and project accounts",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access-cross-account-role.html"
+  },
+  "aws-creating-accounts-with-an-admin-role": {
+    "title": "AWS · Creating accounts with an admin role",
+    "url": "https://aws.amazon.com/blogs/security/how-to-use-aws-organizations-to-automate-end-to-end-account-creation/"
+  },
+  "aws-default-controls-for-console-created-organizations": {
+    "title": "AWS · Default controls for console-created organizations",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_default_controls.html"
+  },
+  "aws-default-encryption-faq": {
+    "title": "AWS",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html"
+  },
+  "aws-default-security-group": {
+    "title": "AWS",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html"
+  },
+  "aws-ec2-release-history": {
+    "title": "AWS · EC2 release history",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/DocumentHistory.html"
+  },
+  "aws-ec2-role-launch": {
+    "title": "EC2 role launch",
+    "url": "https://aws.amazon.com/blogs/aws/iam-roles-for-ec2-instances-simplified-secure-access-to-aws-service-apis-from-ec2/"
+  },
+  "aws-existing-versions": {
+    "title": "AWS · Existing versions",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html"
+  },
+  "aws-history-of-cloud-defaults": {
+    "title": "History of cloud defaults",
+    "url": "https://uctechnews.ucop.edu/the-evolution-of-cloud-security-defaults/"
+  },
+  "aws-iam-guidance": {
+    "title": "AWS IAM guidance",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+  },
+  "aws-iam-identity-center-history": {
+    "title": "AWS · IAM Identity Center history",
+    "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/doc-history.html"
+  },
+  "aws-imdsv2-introduction": {
+    "title": "AWS · IMDSv2 introduction",
+    "url": "https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/"
+  },
+  "aws-incident-response-findings": {
+    "title": "AWS incident response findings",
+    "url": "https://aws.amazon.com/blogs/security/practical-steps-to-minimize-key-exposure-using-aws-security-services/"
+  },
+  "aws-instance-metadata-precedence": {
+    "title": "AWS · instance metadata precedence",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html"
+  },
+  "aws-key-rotation": {
+    "title": "AWS · Key rotation",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html"
+  },
+  "aws-launch": {
+    "title": "AWS launch",
+    "url": "https://aws.amazon.com/blogs/aws/amazon-s3-block-public-access-another-layer-of-protection-for-your-accounts-and-buckets/"
+  },
+  "aws-launch-2": {
+    "title": "AWS launch",
+    "url": "https://aws.amazon.com/blogs/aws/new-simplify-access-management-for-data-stored-in-amazon-s3/"
+  },
+  "aws-logging-data-events-with-cloudtrail": {
+    "title": "AWS",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+  },
+  "aws-mfa-scope": {
+    "title": "AWS MFA scope",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+  },
+  "aws-mfa-timeline": {
+    "title": "AWS MFA timeline",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-iam-mfa-root-users-across-all-account-types/"
+  },
+  "aws-organizations-launch": {
+    "title": "AWS Organizations · launch",
+    "url": "https://aws.amazon.com/blogs/security/now-generally-available-aws-organizations-policy-based-management-for-multiple-aws-accounts/"
+  },
+  "aws-organizations-scp-coverage": {
+    "title": "AWS Organizations · SCP coverage",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+  },
+  "aws-permission-set-session-length": {
+    "title": "AWS · Permission set session length",
+    "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/howtosessionduration.html"
+  },
+  "aws-portal-and-account-sessions": {
+    "title": "AWS · Portal and account sessions",
+    "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html"
+  },
+  "aws-public-access-policy-effects": {
+    "title": "AWS · Public access policy effects",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+  },
+  "aws-ransomware-guidance": {
+    "title": "AWS ransomware guidance",
+    "url": "https://aws.amazon.com/blogs/security/anatomy-of-a-ransomware-event-targeting-data-in-amazon-s3/"
+  },
+  "aws-regional-defaults-and-enforcement": {
+    "title": "AWS · regional defaults and enforcement",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html"
+  },
+  "aws-restoring-old-acls": {
+    "title": "AWS · Restoring old ACLs",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html"
+  },
+  "aws-reviewing-external-access": {
+    "title": "Reviewing external access",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings.html"
+  },
+  "aws-revoking-workforce-access": {
+    "title": "AWS · Revoking workforce access",
+    "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/revoke-user-permissions.html"
+  },
+  "aws-role-credentials-on-ec2": {
+    "title": "AWS · role credentials on EC2",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html"
+  },
+  "aws-roles-retained-after-leaving-an-organization": {
+    "title": "AWS · Roles retained after leaving an organization",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_leave-as-member.html"
+  },
+  "aws-root-access": {
+    "title": "AWS root access",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html"
+  },
+  "aws-root-access-to-member-accounts": {
+    "title": "AWS · Root access to member accounts",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html"
+  },
+  "aws-s3-versioning-defaults": {
+    "title": "S3 Versioning defaults",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+  },
+  "aws-s3-versioning-launch": {
+    "title": "S3 Versioning launch",
+    "url": "https://aws.amazon.com/blogs/aws/amazon-s3-versioning-now-ready/"
+  },
+  "aws-sharing-with-specific-accounts": {
+    "title": "AWS · Sharing with specific accounts",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-explicit.html"
+  },
+  "aws-third-party-access": {
+    "title": "AWS third-party access",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec03-bp05.html"
+  },
+  "aws-trail-deletion": {
+    "title": "AWS · Trail deletion",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-delete-trails-console.html"
+  },
+  "aws-vault-isolation-and-recovery": {
+    "title": "Vault isolation and recovery",
+    "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html"
+  },
+  "azure-activity-log": {
+    "title": "Azure · Activity Log",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log"
+  },
+  "azure-anonymous-read-access-overview": {
+    "title": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-overview"
+  },
+  "azure-api-reference": {
+    "title": "API reference",
+    "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/2019-04-01/storageaccounts"
+  },
+  "azure-api-token-controls-vendor-comparison": {
+    "title": "API Token Controls · vendor comparison",
+    "url": "https://www.thesubtlety.com/api-token-controls/"
+  },
+  "azure-backup-defaults": {
+    "title": "Azure Backup defaults",
+    "url": "https://learn.microsoft.com/en-us/azure/backup/secure-by-default"
+  },
+  "azure-cae": {
+    "title": "Microsoft · Critical events, clients and migration",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation"
+  },
+  "azure-cae-logs": {
+    "title": "Microsoft · Check CAE in sign-in logs",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-continuous-access-evaluation-troubleshoot"
+  },
+  "azure-cae-release": {
+    "title": "Microsoft · Continuous access evaluation release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/continuous-access-evaluation-in-azure-ad-is-now-generally-available/2464398"
+  },
+  "azure-entra-identity-assignments": {
+    "title": "Entra · identity assignments",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-users-groups"
+  },
+  "azure-entra-report-only-mode": {
+    "title": "Entra · report-only mode",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"
+  },
+  "azure-entra-security-defaults": {
+    "title": "Entra · security defaults",
+    "url": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults"
+  },
+  "azure-intune-compliance-defaults": {
+    "title": "Intune compliance defaults",
+    "url": "https://learn.microsoft.com/en-us/intune/intune-service/protect/device-compliance-get-started"
+  },
+  "azure-lighthouse-launch": {
+    "title": "Azure Lighthouse launch",
+    "url": "https://azure.microsoft.com/en-us/blog/introducing-azure-lighthouse/"
+  },
+  "azure-management-groups-launch": {
+    "title": "Management groups launch",
+    "url": "https://azure.microsoft.com/en-us/blog/azure-management-groups-now-in-general-availability/"
+  },
+  "azure-microsoft-activity-log-forwarding": {
+    "title": "Microsoft · activity log forwarding",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/azure-active-directory-activity-logs-in-azure-log-analytics-now-available/274843"
+  },
+  "azure-microsoft-app-deactivation": {
+    "title": "Microsoft · App deactivation",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/deactivate-app-registration"
+  },
+  "azure-microsoft-b2b-collaboration": {
+    "title": "Microsoft · B2B collaboration",
+    "url": "https://learn.microsoft.com/en-us/entra/external-id/what-is-b2b"
+  },
+  "azure-microsoft-b2b-invitation-rollout": {
+    "title": "Microsoft · B2B invitation rollout",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/azure-ad-b2b-new-updates-make-cross-business-collab-easy/245198"
+  },
+  "azure-microsoft-changing-the-permission-model": {
+    "title": "Microsoft · Changing the permission model",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide"
+  },
+  "azure-microsoft-consent-changes": {
+    "title": "Microsoft · Consent changes",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent"
+  },
+  "azure-microsoft-consent-policy-exceptions": {
+    "title": "Microsoft · Consent policy exceptions",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies"
+  },
+  "azure-microsoft-container-overrides": {
+    "title": "Microsoft · Container overrides",
+    "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-configure"
+  },
+  "azure-microsoft-contributor-rights-under-access-policies": {
+    "title": "Microsoft · Contributor rights under access policies",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-access-policy"
+  },
+  "azure-microsoft-default-access-model-by-api-version": {
+    "title": "Microsoft · Default access model by API version",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/access-control-default"
+  },
+  "azure-microsoft-default-outbound-access-for-new-and-existing": {
+    "title": "Microsoft · Default outbound access for new and existing networks",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"
+  },
+  "azure-microsoft-delegated-provider-access": {
+    "title": "Microsoft · Delegated provider access",
+    "url": "https://learn.microsoft.com/en-us/azure/lighthouse/how-to/view-manage-service-providers"
+  },
+  "azure-microsoft-diagnostic-retention": {
+    "title": "Microsoft · Diagnostic retention",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/migrate-to-azure-storage-lifecycle-policy"
+  },
+  "azure-microsoft-domain-restrictions": {
+    "title": "Microsoft · Domain restrictions",
+    "url": "https://learn.microsoft.com/en-us/azure/active-directory/b2b/allow-deny-list"
+  },
+  "azure-microsoft-earlier-api-defaults": {
+    "title": "Microsoft · Earlier API defaults",
+    "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.keyvault/2025-05-01/vaults"
+  },
+  "azure-microsoft-external-collaboration-settings": {
+    "title": "Microsoft · external collaboration settings",
+    "url": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure"
+  },
+  "azure-microsoft-global-administrator-elevation-and-removal": {
+    "title": "Microsoft · Global Administrator elevation and removal",
+    "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin"
+  },
+  "azure-microsoft-grant-review": {
+    "title": "Microsoft grant review",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-consent-requests"
+  },
+  "azure-microsoft-https-requirement": {
+    "title": "Microsoft · HTTPS requirement",
+    "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-require-secure-transfer"
+  },
+  "azure-microsoft-incident-analysis": {
+    "title": "Microsoft incident analysis",
+    "url": "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/"
+  },
+  "azure-microsoft-initial-managed-policy-rollout": {
+    "title": "Microsoft · Initial managed policy rollout",
+    "url": "https://www.microsoft.com/en-us/security/blog/2023/11/06/automatic-conditional-access-policies-in-microsoft-entra-streamline-identity-protection/"
+  },
+  "azure-microsoft-key-vault-release-history": {
+    "title": "Microsoft · Key Vault release history",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/whats-new"
+  },
+  "azure-microsoft-launch": {
+    "title": "Microsoft launch",
+    "url": "https://azure.microsoft.com/en-us/blog/secure-transfer-required-is-available-in-azure-storage-account/"
+  },
+  "azure-microsoft-license-changes": {
+    "title": "Microsoft · License changes",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
+  },
+  "azure-microsoft-mfa-rollout": {
+    "title": "Microsoft MFA rollout",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication"
+  },
+  "azure-microsoft-microsoft-managed-policies-and-enforcement": {
+    "title": "Microsoft · Microsoft-managed policies and enforcement",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies"
+  },
+  "azure-microsoft-portal-rollout-and-network-api-version": {
+    "title": "Microsoft · Portal rollout and Network API version",
+    "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/private-subnets-by-default-in-azure-virtual-networks-what-changed-and-how-to-use/4513778"
+  },
+  "azure-microsoft-private-subnet-preview": {
+    "title": "Microsoft · Private subnet preview",
+    "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/secure-your-subnet-via-private-subnet-and-explicit-outbound-methods/3984177"
+  },
+  "azure-microsoft-provider-investigation": {
+    "title": "Microsoft provider investigation",
+    "url": "https://www.microsoft.com/en-us/security/blog/2021/10/25/nobelium-targeting-delegated-administrative-privileges-to-facilitate-broader-attacks/"
+  },
+  "azure-microsoft-provider-trust-review": {
+    "title": "Microsoft provider trust review",
+    "url": "https://www.microsoft.com/en-us/security/blog/2021/11/22/how-to-investigate-service-provider-trust-chains-in-the-cloud/"
+  },
+  "azure-microsoft-recreated-resources": {
+    "title": "Microsoft · Recreated resources",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings"
+  },
+  "azure-microsoft-release": {
+    "title": "Microsoft release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/publisher-verification-and-app-consent-policies-are-now-generally-available/1257374"
+  },
+  "azure-microsoft-removing-inherited-access": {
+    "title": "Microsoft · Removing inherited access",
+    "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-remove"
+  },
+  "azure-microsoft-report-only-release": {
+    "title": "Microsoft · report-only release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/updates-to-azure-ad-conditional-access-report-only-mode-insights--reporting-and-/1257357"
+  },
+  "azure-microsoft-restrict-sign-in-by-assignment": {
+    "title": "Microsoft · Restrict sign-in by assignment",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users"
+  },
+  "azure-microsoft-role-guidance": {
+    "title": "Microsoft role guidance",
+    "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices"
+  },
+  "azure-microsoft-rollout": {
+    "title": "Microsoft rollout",
+    "url": "https://techcommunity.microsoft.com/blog/AzureStorageBlog/azure-storage-updating-some-default-security-settings-on-new-accounts---rollout-/3819554"
+  },
+  "azure-microsoft-shared-key-sas-and-conditional-access": {
+    "title": "Microsoft · Shared Key, SAS and Conditional Access",
+    "url": "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent"
+  },
+  "azure-microsoft-soft-delete-retention": {
+    "title": "Microsoft · Soft-delete retention",
+    "url": "https://learn.microsoft.com/azure/backup/backup-azure-security-feature-cloud"
+  },
+  "azure-removing-provider-access": {
+    "title": "Removing provider access",
+    "url": "https://learn.microsoft.com/en-us/azure/lighthouse/how-to/remove-delegation"
+  },
+  "azure-role-inheritance": {
+    "title": "Azure role inheritance",
+    "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview"
+  },
+  "azure-service-baselines": {
+    "title": "Azure service baselines",
+    "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/security-baselines-overview"
+  },
+  "azure-session-incident": {
+    "title": "Microsoft · Session theft investigation",
+    "url": "https://www.microsoft.com/en-us/security/blog/2023/06/08/detecting-and-mitigating-a-multi-stage-aitm-phishing-and-bec-campaign/"
+  },
+  "azure-storage-require-secure-transfer": {
+    "title": "Microsoft",
+    "url": "https://learn.microsoft.com/azure/storage/common/storage-require-secure-transfer"
+  },
+  "azure-vm-backup-launch": {
+    "title": "Azure VM backup launch",
+    "url": "https://azure.microsoft.com/en-us/updates?id=soft-delete-virtual-machine-backup"
+  },
+  "azure-vm-backup-recovery": {
+    "title": "VM backup recovery",
+    "url": "https://learn.microsoft.com/en-us/azure/backup/soft-delete-virtual-machines"
+  },
+  "chrome-139-stable-release": {
+    "title": "Chrome 139 · Stable release",
+    "url": "https://chromereleases.googleblog.com/2025/08/stable-channel-update-for-desktop.html"
+  },
+  "chrome-142-stable-release": {
+    "title": "Chrome 142 · Stable release",
+    "url": "https://chromereleases.googleblog.com/2025/10/stable-channel-update-for-desktop_28.html"
+  },
+  "chrome-154-stable-release": {
+    "title": "Chrome 154 · Stable release",
+    "url": "https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0856730748.html"
+  },
+  "chrome-155-stable-rollout-date": {
+    "title": "Chrome 155 · Stable rollout date",
+    "url": "https://developer.chrome.com/blog/debugger-enterprise-policy-restrictions"
+  },
+  "chrome-70-stable-release": {
+    "title": "Chrome 70 · Stable release",
+    "url": "https://chromereleases.googleblog.com/2018/10/stable-channel-update-for-desktop.html"
+  },
+  "chrome-browser-and-web-sign-in": {
+    "title": "Chrome · Browser and web sign-in",
+    "url": "https://support.google.com/chrome/answer/13948160?hl=en"
+  },
+  "chrome-chromium-account-storage-announcement": {
+    "title": "Chromium · Account storage announcement",
+    "url": "https://blog.chromium.org/2020/12/seamless-payments-and-password.html"
+  },
+  "chrome-chromium-app-bound-encryption-default": {
+    "title": "Chromium · App-bound encryption default",
+    "url": "https://chromium.googlesource.com/chromium/src/+/main/components/policy/resources/templates/policy_definitions/Miscellaneous/ApplicationBoundEncryptionEnabled.yaml"
+  },
+  "chrome-chromium-extension-site-permissions": {
+    "title": "Chromium · Extension site permissions",
+    "url": "https://blog.chromium.org/2018/10/trustworthy-chrome-extensions-by-default.html"
+  },
+  "chrome-chromium-extension-sources": {
+    "title": "Chromium · Extension sources",
+    "url": "https://blog.chromium.org/2015/05/continuing-to-protect-chrome-users-from.html"
+  },
+  "chrome-chromium-forced-installs-permissions-and-updates": {
+    "title": "Chromium · Forced installs, permissions and updates",
+    "url": "https://chromium.googlesource.com/chromium/src/%2B/HEAD/components/policy/resources/templates/policy_definitions/Extensions/ExtensionInstallForcelist.yaml"
+  },
+  "chrome-chromium-site-isolation-scope": {
+    "title": "Chromium · Site isolation scope",
+    "url": "https://www.chromium.org/Home/chromium-security/site-isolation/"
+  },
+  "chrome-desktop-passkey-synchronization": {
+    "title": "Chrome · Desktop passkey synchronization",
+    "url": "https://developer.chrome.com/blog/passkeys-gpm-desktop?hl=en"
+  },
+  "chrome-download-decisions": {
+    "title": "Chrome · Download decisions",
+    "url": "https://support.google.com/chrome/answer/6261569?hl=en"
+  },
+  "chrome-enterprise-managed-availability-and-auto-browse": {
+    "title": "Chrome Enterprise · Managed availability and auto browse",
+    "url": "https://support.google.com/chrome/a/answer/16291696?hl=en"
+  },
+  "chrome-enterprise-policy-catalog": {
+    "title": "Chrome Enterprise policy catalog",
+    "url": "https://chromeenterprise.google/policies/"
+  },
+  "chrome-enterprise-release-notes": {
+    "title": "Chrome Enterprise release notes",
+    "url": "https://chromeenterprise.google/resources/release-notes/"
+  },
+  "chrome-existing-passwords": {
+    "title": "Chrome · Existing passwords",
+    "url": "https://chromeenterprise.google/intl/en_ca/policies/password-manager-enabled/"
+  },
+  "chrome-google-app-and-extension-management": {
+    "title": "Google · App and extension management",
+    "url": "https://support.google.com/chrome/a/answer/6177431?hl=en"
+  },
+  "chrome-google-browser-enrollment-and-startup-behavior": {
+    "title": "Google · Browser enrollment and startup behavior",
+    "url": "https://support.google.com/chrome/a/answer/9301891?hl=en"
+  },
+  "chrome-google-chrome-155-enterprise-release-notes": {
+    "title": "Google · Chrome 155 enterprise release notes",
+    "url": "https://chromeenterprise.google/resources/release-notes/?featId=6217730430730240&ver=155"
+  },
+  "chrome-google-chrome-70-sign-in-and-sync": {
+    "title": "Google · Chrome 70 sign-in and sync",
+    "url": "https://blog.google/products-and-platforms/products/chrome/product-updates-based-your-feedback/"
+  },
+  "chrome-google-cloud-general-availability": {
+    "title": "Google Cloud · General availability",
+    "url": "https://cloud.google.com/blog/products/chrome-enterprise/chrome-browser-cloud-management-unified-browser-management-made-easy"
+  },
+  "chrome-google-desktop-sign-in-rollout": {
+    "title": "Google · Desktop sign-in rollout",
+    "url": "https://support.google.com/chrome/a/answer/10314655?hl=en"
+  },
+  "chrome-google-download-warnings": {
+    "title": "Google · Download warnings",
+    "url": "https://security.googleblog.com/2024/07/building-security-into-redesigned.html"
+  },
+  "chrome-google-enterprise-download-controls": {
+    "title": "Google · Enterprise download controls",
+    "url": "https://support.google.com/chrome/a/answer/7579271?hl=en"
+  },
+  "chrome-google-how-gemini-uses-shared-tabs": {
+    "title": "Google · How Gemini uses shared tabs",
+    "url": "https://support.google.com/gemini/answer/16283624?hl=en"
+  },
+  "chrome-google-managed-profiles-and-browsers": {
+    "title": "Google · Managed profiles and browsers",
+    "url": "https://support.google.com/chrome/a/answer/15591684?hl=en"
+  },
+  "chrome-google-managed-restarts": {
+    "title": "Google · Managed restarts",
+    "url": "https://support.google.com/chrome/a/answer/7679871?hl=en"
+  },
+  "chrome-google-password-storage": {
+    "title": "Google · Password storage",
+    "url": "https://support.google.com/chrome/answer/6197437?hl=en"
+  },
+  "chrome-google-profile-separation-and-data-migration": {
+    "title": "Google · Profile separation and data migration",
+    "url": "https://support.google.com/chrome/a/answer/2657289?hl=en"
+  },
+  "chrome-google-real-time-safe-browsing": {
+    "title": "Google · Real-time Safe Browsing",
+    "url": "https://blog.google/products-and-platforms/products/chrome/google-chrome-safe-browsing-real-time/"
+  },
+  "chrome-google-security-updates": {
+    "title": "Google · Security updates",
+    "url": "https://security.googleblog.com/2023/08/an-update-on-chrome-security-updates.html"
+  },
+  "chrome-google-site-isolation-rollout": {
+    "title": "Google · Site isolation rollout",
+    "url": "https://security.googleblog.com/2018/07/mitigating-spectre-with-site-isolation.html"
+  },
+  "chrome-google-windows-availability-and-site-requirements": {
+    "title": "Google · Windows availability and site requirements",
+    "url": "https://blog.google/security/protecting-cookies-with-device-bound-session-credentials/"
+  },
+  "chrome-google-windows-cookie-protection": {
+    "title": "Google · Windows cookie protection",
+    "url": "https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html"
+  },
+  "chrome-google-windows-management-detection": {
+    "title": "Google · Windows management detection",
+    "url": "https://chromeenterprise.google/intl/en_us/resources/release-notes/?featId=5148353408139264&ver=152"
+  },
+  "chrome-installation-defaults": {
+    "title": "Chrome · Installation defaults",
+    "url": "https://chromeenterprise.google/intl/en_ca/policies/extension-install-blocklist/"
+  },
+  "chrome-manage-extension-access": {
+    "title": "Chrome · Manage extension access",
+    "url": "https://support.google.com/chrome/answer/2664769?hl=en"
+  },
+  "chrome-manifest-v2-timeline": {
+    "title": "Chrome · Manifest V2 timeline",
+    "url": "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline"
+  },
+  "chrome-protection-levels": {
+    "title": "Chrome · Protection levels",
+    "url": "https://support.google.com/chrome/answer/9890866?hl=en"
+  },
+  "chrome-release-cycle": {
+    "title": "Chrome · Release cycle",
+    "url": "https://developer.chrome.com/blog/chrome-two-week-release"
+  },
+  "chrome-update-installation": {
+    "title": "Chrome · Update installation",
+    "url": "https://support.google.com/chrome/answer/95414?hl=en"
+  },
+  "chrome-workspace-gemini-in-chrome-rollout": {
+    "title": "Workspace · Gemini in Chrome rollout",
+    "url": "https://workspaceupdates.googleblog.com/2025/10/use-gemini-in-chrome-ai-browsing-assistant.html"
+  },
+  "gcp-cloud-storage-launch": {
+    "title": "Cloud Storage launch",
+    "url": "https://cloud.google.com/resources/storage/soft-delete-announce"
+  },
+  "gcp-google-cloud-2sv-schedule": {
+    "title": "Google Cloud · 2SV schedule",
+    "url": "https://docs.cloud.google.com/docs/authentication/mfa-requirement"
+  },
+  "gcp-google-cloud-audit-configuration": {
+    "title": "Google Cloud · Audit configuration",
+    "url": "https://docs.cloud.google.com/logging/docs/audit/configure-data-access"
+  },
+  "gcp-google-cloud-blog": {
+    "title": "Google Cloud blog",
+    "url": "https://cloud.google.com/blog/products/management-tools/best-practices-for-working-with-google-cloud-audit-logging"
+  },
+  "gcp-google-cloud-cloud-build-rollout-by-first-build": {
+    "title": "Google Cloud · Cloud Build rollout by first build",
+    "url": "https://docs.cloud.google.com/build/docs/cloud-build-service-account-updates"
+  },
+  "gcp-google-cloud-cloud-storage-release-notes": {
+    "title": "Google Cloud · Cloud Storage release notes",
+    "url": "https://docs.cloud.google.com/storage/docs/release-notes"
+  },
+  "gcp-google-cloud-default-firewall-rules": {
+    "title": "Google Cloud · Default firewall rules",
+    "url": "https://cloud.google.com/firewall/docs/firewalls"
+  },
+  "gcp-google-cloud-default-networks": {
+    "title": "Google Cloud · default networks",
+    "url": "https://docs.cloud.google.com/vpc/docs/vpc"
+  },
+  "gcp-google-cloud-disabling-keys": {
+    "title": "Google Cloud · Disabling keys",
+    "url": "https://docs.cloud.google.com/iam/docs/keys-disable-enable"
+  },
+  "gcp-google-cloud-domain-restrictions": {
+    "title": "Google Cloud · domain restrictions",
+    "url": "https://docs.cloud.google.com/organization-policy/domain-restricted-sharing"
+  },
+  "gcp-google-cloud-enabling-os-login": {
+    "title": "Google Cloud · Enabling OS Login",
+    "url": "https://docs.cloud.google.com/compute/docs/oslogin/set-up-oslogin"
+  },
+  "gcp-google-cloud-iam-propagation": {
+    "title": "Google Cloud · IAM propagation",
+    "url": "https://docs.cloud.google.com/iam/docs/access-change-propagation"
+  },
+  "gcp-google-cloud-inherited-roles": {
+    "title": "Google Cloud · Inherited roles",
+    "url": "https://docs.cloud.google.com/iam/docs/manage-access-other-resources"
+  },
+  "gcp-google-cloud-initial-organization-grants": {
+    "title": "Google Cloud · Initial organization grants",
+    "url": "https://docs.cloud.google.com/resource-manager/docs/default-access-control"
+  },
+  "gcp-google-cloud-json-api-bucket-defaults": {
+    "title": "Google Cloud · JSON API bucket defaults",
+    "url": "https://docs.cloud.google.com/storage/docs/json_api/v1/buckets"
+  },
+  "gcp-google-cloud-key-lifetime": {
+    "title": "Google Cloud · Key lifetime",
+    "url": "https://docs.cloud.google.com/iam/docs/service-account-creds"
+  },
+  "gcp-google-cloud-log-retention": {
+    "title": "Google Cloud · Log retention",
+    "url": "https://docs.cloud.google.com/logging/quotas"
+  },
+  "gcp-google-cloud-metadata-keys-and-suspended-users": {
+    "title": "Google Cloud · Metadata keys and suspended users",
+    "url": "https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/login-access"
+  },
+  "gcp-google-cloud-network-creation": {
+    "title": "Google Cloud · Network creation",
+    "url": "https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints"
+  },
+  "gcp-google-cloud-new-project-networks": {
+    "title": "Google Cloud · New project networks",
+    "url": "https://cloud.google.com/vpc/docs/vpc"
+  },
+  "gcp-google-cloud-organization-baseline-release-notes": {
+    "title": "Google Cloud · Organization baseline release notes",
+    "url": "https://docs.cloud.google.com/resource-manager/docs/release-notes"
+  },
+  "gcp-google-cloud-organization-creation-date-and-baseline-poli": {
+    "title": "Google Cloud · Organization creation date and baseline policies",
+    "url": "https://docs.cloud.google.com/resource-manager/docs/manage-baseline-constraints"
+  },
+  "gcp-google-cloud-os-login-release-history": {
+    "title": "Google Cloud · OS Login release history",
+    "url": "https://docs.cloud.google.com/compute/docs/release-notes-archive"
+  },
+  "gcp-google-cloud-owner-granted-to-each-project-creator": {
+    "title": "Google Cloud · Owner granted to each project creator",
+    "url": "https://docs.cloud.google.com/iam/docs/allow-policies"
+  },
+  "gcp-google-cloud-policies-for-new-and-existing-buckets": {
+    "title": "Google Cloud · Policies for new and existing buckets",
+    "url": "https://docs.cloud.google.com/storage/docs/org-policy-constraints"
+  },
+  "gcp-google-cloud-project-and-instance-ssh-keys": {
+    "title": "Google Cloud · Project and instance SSH keys",
+    "url": "https://docs.cloud.google.com/compute/docs/connect/add-ssh-keys"
+  },
+  "gcp-google-cloud-project-creator-permissions": {
+    "title": "Google Cloud · Project Creator permissions",
+    "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager"
+  },
+  "gcp-google-cloud-public-access-and-audit-log-coverage": {
+    "title": "Google Cloud · Public access and audit log coverage",
+    "url": "https://docs.cloud.google.com/logging/docs/audit"
+  },
+  "gcp-google-cloud-public-grants-and-caches": {
+    "title": "Google Cloud · Public grants and caches",
+    "url": "https://docs.cloud.google.com/storage/docs/public-access-prevention"
+  },
+  "gcp-google-cloud-soft-delete-changes": {
+    "title": "Google Cloud · Soft-delete changes",
+    "url": "https://docs.cloud.google.com/storage/docs/soft-delete"
+  },
+  "gcp-google-cloud-threat-horizons": {
+    "title": "Google Cloud Threat Horizons",
+    "url": "https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025"
+  },
+  "gcp-google-cloud-token-revocation": {
+    "title": "Google Cloud · Token revocation",
+    "url": "https://docs.cloud.google.com/docs/security/compromised-credentials"
+  },
+  "gcp-google-cloud-uniform-access-and-object-acls": {
+    "title": "Google Cloud · Uniform access and object ACLs",
+    "url": "https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access"
+  },
+  "gcp-google-federation-announcement": {
+    "title": "Google federation announcement",
+    "url": "https://cloud.google.com/blog/products/identity-security/enable-keyless-access-to-gcp-with-workload-identity-federation"
+  },
+  "gcp-google-key-expiry-launch": {
+    "title": "Google key expiry launch",
+    "url": "https://cloud.google.com/blog/products/identity-security/introducing-time-bound-key-authentication-for-service-accounts/"
+  },
+  "gcp-google-key-exposure-policy": {
+    "title": "Google key exposure policy",
+    "url": "https://cloud.google.com/blog/products/identity-security/automatically-disabling-leaked-service-account-keys-what-you-need-to-know"
+  },
+  "gcp-google-release-notes": {
+    "title": "Google release notes",
+    "url": "https://docs.cloud.google.com/vpc/docs/release-notes"
+  },
+  "gcp-iam-key-creation-and-exemptions": {
+    "title": "IAM · key creation and exemptions",
+    "url": "https://docs.cloud.google.com/iam/docs/keys-create-delete"
+  },
+  "gcp-iam-service-account-types": {
+    "title": "IAM · service account types",
+    "url": "https://docs.cloud.google.com/iam/docs/service-account-types"
+  },
+  "gcp-key-rotation": {
+    "title": "Key rotation",
+    "url": "https://docs.cloud.google.com/iam/docs/key-rotation"
+  },
+  "gcp-preventative-controls": {
+    "title": "Google",
+    "url": "https://docs.cloud.google.com/architecture/blueprints/security-foundations/preventative-controls"
+  },
+  "gcp-service-account-impersonation": {
+    "title": "Service account impersonation",
+    "url": "https://docs.cloud.google.com/iam/docs/service-account-impersonation"
+  },
+  "gcp-third-party-deployment-services": {
+    "title": "Third-party deployment services",
+    "url": "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines"
+  },
+  "github-actions-release": {
+    "title": "GitHub Actions release",
+    "url": "https://github.blog/changelog/2021-04-20-github-actions-control-permissions-for-github_token/"
+  },
+  "github-announcement": {
+    "title": "GitHub announcement",
+    "url": "https://github.blog/news-insights/product-news/organization-approved-applications/"
+  },
+  "github-announcement-2": {
+    "title": "GitHub announcement",
+    "url": "https://github.blog/news-insights/company-news/token-authentication-requirements-for-api-and-git-operations/"
+  },
+  "github-audit-log-release": {
+    "title": "GitHub · Audit log release",
+    "url": "https://github.blog/changelog/2024-03-19-logging-saml-sso-and-scim-identity-data-in-audit-log-events-is-generally-available/"
+  },
+  "github-branch-protection": {
+    "title": "GitHub branch protection",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+  },
+  "github-cloud-trust": {
+    "title": "GitHub cloud trust",
+    "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/concepts/security/openid-connect"
+  },
+  "github-confirmation": {
+    "title": "GitHub confirmation",
+    "url": "https://github.blog/news-insights/product-news/securing-your-github-account-two-factor-authentication/"
+  },
+  "github-copies-of-sensitive-data": {
+    "title": "GitHub · Copies of sensitive data",
+    "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+  },
+  "github-deploy-key-ownership": {
+    "title": "GitHub · deploy key ownership",
+    "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys"
+  },
+  "github-deployment-key-policy": {
+    "title": "GitHub · deployment key policy",
+    "url": "https://docs.github.com/en/organizations/managing-organization-settings/restricting-deploy-keys-in-your-organization"
+  },
+  "github-fine-grained-token-preview": {
+    "title": "GitHub · fine-grained token preview",
+    "url": "https://github.blog/changelog/2022-10-18-introducing-fine-grained-personal-access-tokens/"
+  },
+  "github-fork-enforcement": {
+    "title": "GitHub · Default block for public repositories",
+    "url": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/"
+  },
+  "github-fork-launch": {
+    "title": "GitHub · Fork event introduction",
+    "url": "https://github.blog/news-insights/product-news/github-actions-improvements-for-fork-and-pull-request-workflows/"
+  },
+  "github-fork-policy": {
+    "title": "GitHub · Workflow execution policy rollout",
+    "url": "https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/"
+  },
+  "github-fork-trust": {
+    "title": "GitHub · Pull request event permissions",
+    "url": "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target"
+  },
+  "github-general-availability": {
+    "title": "GitHub · general availability",
+    "url": "https://github.blog/changelog/2025-03-18-fine-grained-pats-are-now-generally-available/"
+  },
+  "github-git-authentication": {
+    "title": "GitHub · Git authentication",
+    "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github"
+  },
+  "github-group-defaults": {
+    "title": "GitHub · group defaults",
+    "url": "https://github.blog/changelog/2020-10-16-github-actions-self-hosted-runner-group-access-changes/"
+  },
+  "github-incident-review": {
+    "title": "GitHub incident review",
+    "url": "https://github.blog/news-insights/company-news/npm-security-update-oauth-tokens/"
+  },
+  "github-invitation-policy": {
+    "title": "GitHub invitation policy",
+    "url": "https://github.blog/changelog/2022-04-08-enterprise-admin-only-policy-for-outside-collaborators/"
+  },
+  "github-job-token-lifetime": {
+    "title": "GitHub · Job token lifetime",
+    "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+  },
+  "github-new-and-existing-organizations": {
+    "title": "GitHub · new and existing organizations",
+    "url": "https://github.blog/changelog/2024-10-23-repository-deploy-keys-are-controlled-by-enterprise-and-organization-policy-ga/"
+  },
+  "github-new-repositories-and-inheritance": {
+    "title": "GitHub · New repositories and inheritance",
+    "url": "https://github.blog/changelog/2023-02-02-github-actions-updating-the-default-github_token-permissions-to-read-only/"
+  },
+  "github-oauth-approval-policy": {
+    "title": "OAuth approval policy",
+    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+  },
+  "github-oidc-release": {
+    "title": "GitHub OIDC release",
+    "url": "https://github.blog/changelog/2021-11-23-secure-cloud-deployments-with-oidc-is-now-ga/"
+  },
+  "github-outside-access": {
+    "title": "GitHub outside access",
+    "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/adding-outside-collaborators-to-repositories-in-your-organization"
+  },
+  "github-personal-repository-rollout": {
+    "title": "GitHub · personal repository rollout",
+    "url": "https://github.blog/changelog/2024-03-11-secret-scanning-and-push-protection-are-enabled-by-default-on-new-public-repositories/"
+  },
+  "github-policy-release": {
+    "title": "GitHub policy release",
+    "url": "https://github.blog/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/"
+  },
+  "github-push-protection-modes": {
+    "title": "GitHub · push protection modes",
+    "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+  },
+  "github-recovery-limits": {
+    "title": "GitHub recovery limits",
+    "url": "https://docs.github.com/en/enterprise-cloud%40latest/repositories/creating-and-managing-repositories/restoring-a-deleted-repository"
+  },
+  "github-reinstating-outside-collaborators": {
+    "title": "GitHub · Reinstating outside collaborators",
+    "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/reinstating-a-former-outside-collaborators-access-to-your-organization"
+  },
+  "github-release": {
+    "title": "GitHub release",
+    "url": "https://github.blog/changelog/2023-05-09-secret-scannings-push-protection-is-available-on-public-repositories-for-free/"
+  },
+  "github-repository-actions-settings": {
+    "title": "Repository Actions settings",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+  },
+  "github-repository-identity": {
+    "title": "GitHub repository identity",
+    "url": "https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims"
+  },
+  "github-restore-launch": {
+    "title": "GitHub restore launch",
+    "url": "https://github.blog/changelog/2019-09-30-restore-deleted-repositories/"
+  },
+  "github-rollout": {
+    "title": "GitHub rollout",
+    "url": "https://github.blog/news-insights/product-news/protected-branches-and-required-status-checks/"
+  },
+  "github-rotation-policies": {
+    "title": "GitHub · rotation policies",
+    "url": "https://github.blog/changelog/2024-10-18-new-pat-rotation-policies-preview-and-optional-expiration-for-fine-grained-pats/"
+  },
+  "github-runner-access": {
+    "title": "GitHub · runner access",
+    "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
+  },
+  "github-runner-groups": {
+    "title": "GitHub · runner groups",
+    "url": "https://github.blog/changelog/2020-08-05-github-actions-enterprise-runners-and-runner-groups/"
+  },
+  "github-saml-provisioning-and-existing-tokens": {
+    "title": "GitHub · SAML, provisioning and existing tokens",
+    "url": "https://docs.github.com/en/enterprise-cloud%40latest/organizations/managing-saml-single-sign-on-for-your-organization/about-scim-for-organizations"
+  },
+  "github-saml-requirements": {
+    "title": "GitHub SAML requirements",
+    "url": "https://docs.github.com/en/enterprise-cloud%40latest/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization"
+  },
+  "github-token-policies": {
+    "title": "GitHub · token policies",
+    "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization"
+  },
+  "github-user-rollout": {
+    "title": "GitHub · user rollout",
+    "url": "https://github.blog/changelog/2024-02-29-push-protection-is-enabled-for-free-users-on-github/"
+  },
+  "github-workflow-identity-claims": {
+    "title": "Workflow identity claims",
+    "url": "https://docs.github.com/en/actions/reference/security/oidc"
+  },
+  "github-workflow-security": {
+    "title": "GitHub · workflow security",
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+  },
+  "intune-microsoft-app-assignment-exclusions": {
+    "title": "Microsoft · App assignment exclusions",
+    "url": "https://learn.microsoft.com/en-us/intune/app-management/deployment/configure-assignment-scope"
+  },
+  "intune-microsoft-app-assignment-scope": {
+    "title": "Microsoft · App assignment scope",
+    "url": "https://learn.microsoft.com/intune/app-management/deployment/configure-assignment-scope"
+  },
+  "intune-microsoft-app-based-access": {
+    "title": "Microsoft · App-based access",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/app-based-policies"
+  },
+  "intune-microsoft-approval-for-graph": {
+    "title": "Microsoft · Approval for Graph",
+    "url": "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval-graph-api"
+  },
+  "intune-microsoft-approved-client-migration": {
+    "title": "Microsoft · Approved-client migration",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/migrate-approved-client-app"
+  },
+  "intune-microsoft-august-2025-release": {
+    "title": "Microsoft · August 2025 release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-august-2025/4445612"
+  },
+  "intune-microsoft-autopilot-profiles": {
+    "title": "Microsoft · Autopilot profiles",
+    "url": "https://learn.microsoft.com/en-us/autopilot/profiles"
+  },
+  "intune-microsoft-autopilot-releases": {
+    "title": "Microsoft · Autopilot releases",
+    "url": "https://learn.microsoft.com/en-us/autopilot/device-preparation/whats-new"
+  },
+  "intune-microsoft-baseline-updates": {
+    "title": "Microsoft · Baseline updates",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/configure-baselines"
+  },
+  "intune-microsoft-bitlocker-recovery": {
+    "title": "Microsoft · BitLocker recovery",
+    "url": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/using-bitlocker-recovery-keys-with-microsoft-endpoint-manager---microsoft-intune/2255517"
+  },
+  "intune-microsoft-conditional-access": {
+    "title": "Microsoft · Conditional Access",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance"
+  },
+  "intune-microsoft-corporate-identifiers": {
+    "title": "Microsoft · Corporate identifiers",
+    "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/add-corporate-identifiers"
+  },
+  "intune-microsoft-default-and-assigned-enrollment-rules": {
+    "title": "Microsoft · Default and assigned enrollment rules",
+    "url": "https://learn.microsoft.com/intune/device-enrollment/create-platform-restrictions"
+  },
+  "intune-microsoft-delegated-partner-roles": {
+    "title": "Microsoft · Delegated partner roles",
+    "url": "https://learn.microsoft.com/en-us/partner-center/customers/gdap-supported-workloads"
+  },
+  "intune-microsoft-delete-behavior-by-platform": {
+    "title": "Microsoft · Delete behavior by platform",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/delete"
+  },
+  "intune-microsoft-device-compliance": {
+    "title": "Microsoft · Device compliance",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/overview"
+  },
+  "intune-microsoft-device-filters-preview": {
+    "title": "Microsoft · Device filters preview",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftintuneblog/use-microsoft-endpoint-manager-filters-to-target-apps-and-policies-to-specific-d/2333342"
+  },
+  "intune-microsoft-device-preparation-policy": {
+    "title": "Microsoft · Device preparation policy",
+    "url": "https://learn.microsoft.com/en-us/autopilot/device-preparation/tutorial/user-driven/entra-join-autopilot-policy"
+  },
+  "intune-microsoft-endpoint-analytics-release": {
+    "title": "Microsoft · Endpoint Analytics release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftintuneblog/endpoint-analytics-is-now-generally-available-in-microsoft-endpoint-manager/1681068"
+  },
+  "intune-microsoft-enrollment-restrictions": {
+    "title": "Microsoft · Enrollment restrictions",
+    "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/restrictions"
+  },
+  "intune-microsoft-entra-join-and-mfa-defaults": {
+    "title": "Microsoft · Entra join and MFA defaults",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities"
+  },
+  "intune-microsoft-errors-and-access-decisions": {
+    "title": "Microsoft · Errors and access decisions",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/monitor-policy"
+  },
+  "intune-microsoft-february-2023-release": {
+    "title": "Microsoft · February 2023 release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune---2302-february-edition/3749170"
+  },
+  "intune-microsoft-filter-rollout": {
+    "title": "Microsoft · Filter rollout",
+    "url": "https://techcommunity.microsoft.com/blog/intunecustomersuccess/filters-public-preview---overview-and-known-issues/2346835"
+  },
+  "intune-microsoft-group-policy-enrollment": {
+    "title": "Microsoft · Group Policy enrollment",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/troubleshoot-windows-auto-enrollment"
+  },
+  "intune-microsoft-intune-release-notes": {
+    "title": "Microsoft Intune release notes",
+    "url": "https://learn.microsoft.com/en-us/intune/whats-new/"
+  },
+  "intune-microsoft-july-2025-release": {
+    "title": "Microsoft · July 2025 release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-july-2025/4435146"
+  },
+  "intune-microsoft-local-administrators-at-join": {
+    "title": "Microsoft · Local administrators at join",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/devices/assign-local-admin"
+  },
+  "intune-microsoft-may-2025-release": {
+    "title": "Microsoft · May 2025 release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-may-2025/4415748"
+  },
+  "intune-microsoft-mdm-enrollment": {
+    "title": "Microsoft · MDM enrollment",
+    "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/windows/enable-automatic-mdm"
+  },
+  "intune-microsoft-multi-admin-approval": {
+    "title": "Microsoft · Multi Admin Approval",
+    "url": "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval"
+  },
+  "intune-microsoft-noncompliance-actions": {
+    "title": "Microsoft · Noncompliance actions",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/configure-noncompliance-actions"
+  },
+  "intune-microsoft-platform-script-defaults": {
+    "title": "Microsoft · Platform script defaults",
+    "url": "https://learn.microsoft.com/en-us/intune/intune-service/apps/powershell-scripts"
+  },
+  "intune-microsoft-retire-a-device": {
+    "title": "Microsoft · Retire a device",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/retire"
+  },
+  "intune-microsoft-role-and-scope-behavior": {
+    "title": "Microsoft · Role and scope behavior",
+    "url": "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/scope-tags"
+  },
+  "intune-microsoft-selective-wipe-of-corporate-data": {
+    "title": "Microsoft · Selective wipe of corporate data",
+    "url": "https://learn.microsoft.com/en-us/mem/intune/apps/apps-selective-wipe"
+  },
+  "intune-microsoft-september-2026-release": {
+    "title": "Microsoft · September 2026 release",
+    "url": "https://learn.microsoft.com/en-us/intune/whats-new/#week-of-september-14-2026"
+  },
+  "intune-microsoft-settings-after-profile-removal": {
+    "title": "Microsoft · Settings after profile removal",
+    "url": "https://learn.microsoft.com/intune/device-configuration/troubleshoot-device-profiles"
+  },
+  "intune-microsoft-stale-device-cleanup": {
+    "title": "Microsoft · Stale device cleanup",
+    "url": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/device-cleanup-rules"
+  },
+  "intune-microsoft-troubleshooting-device-actions": {
+    "title": "Microsoft · Troubleshooting device actions",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-management/troubleshoot-device-actions"
+  },
+  "intune-microsoft-windows-baseline-release": {
+    "title": "Microsoft · Windows baseline release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftintuneblog/microsoft-intune-announces-general-availability-of-security-baselines/737427"
+  },
+  "intune-microsoft-windows-remediations": {
+    "title": "Microsoft · Windows Remediations",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations"
+  },
+  "intune-microsoft-windows-scripts": {
+    "title": "Microsoft · Windows scripts",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows"
+  },
+  "intune-microsoft-wipe-a-device": {
+    "title": "Microsoft · Wipe a device",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/wipe"
+  },
+  "jamf-10-42-authentication": {
+    "title": "Jamf · 10.42 authentication",
+    "url": "https://developer.jamf.com/jamf-pro/v11.4.0/docs/classic-api-authentication-changes"
+  },
+  "jamf-10-42-release": {
+    "title": "Jamf · 10.42 release",
+    "url": "https://www.jamf.com/blog/jamf-pro-1042-release-continued-apple-support-app-installers-and-more/"
+  },
+  "jamf-apns-trust-change": {
+    "title": "Jamf · APNs trust change",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-release-notes-11.14.0/Changes_to_the_Apple_Push_Notification_Service_Certificate_Authority"
+  },
+  "jamf-apple-enrollment-behavior": {
+    "title": "Apple enrollment behavior",
+    "url": "https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57/1/web"
+  },
+  "jamf-classic-api-changes": {
+    "title": "Classic API changes",
+    "url": "https://developer.jamf.com/jamf-pro/docs/classic-api-authentication-changes"
+  },
+  "jamf-classic-api-overview": {
+    "title": "Classic API overview",
+    "url": "https://developer.jamf.com/jamf-pro/docs/getting-started-2"
+  },
+  "jamf-client-credentials": {
+    "title": "Jamf · client credentials",
+    "url": "https://developer.jamf.com/jamf-pro/docs/client-credentials"
+  },
+  "jamf-enrollment-history": {
+    "title": "Jamf enrollment history",
+    "url": "https://community.jamf.com/tech-thoughts-180/laps-enhancements-and-changes-to-the-uie-management-account-53417"
+  },
+  "jamf-escrow-reporting": {
+    "title": "Jamf escrow reporting",
+    "url": "https://support.jamf.com/en/articles/11016684-enabling-filevault-via-configuration-profile-with-jamf-pro"
+  },
+  "jamf-group-membership": {
+    "title": "Jamf group membership",
+    "url": "https://learn.jamf.com/r/en-US/jamf-100-course-current/Lesson_8"
+  },
+  "jamf-how-to-securely-manage-local-admin-passwords-with-jamf-p": {
+    "title": "Release date",
+    "url": "https://community.jamf.com/tech-thoughts-180/how-to-securely-manage-local-admin-passwords-with-jamf-pro-and-laps-53403"
+  },
+  "jamf-inventory-guidance": {
+    "title": "Jamf inventory guidance",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Jamf-Recommended_Advanced_Computer_Searches"
+  },
+  "jamf-key-access-privileges": {
+    "title": "Key access privileges",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-11.34.0/Viewing_the_FileVault_Recovery_Key_for_a_Computer"
+  },
+  "jamf-laps-account-types": {
+    "title": "Jamf LAPS account types",
+    "url": "https://learn.jamf.com/r/en-US/technical-paper-laps-current/Types_of_LAPS"
+  },
+  "jamf-management-guidance": {
+    "title": "Jamf management guidance",
+    "url": "https://concepts.jamf.com/en/guides/resource-access-control/protecting-your-mdm-management-plane/"
+  },
+  "jamf-prestage-scope": {
+    "title": "Jamf PreStage scope",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-11.28.0/Configuring_a_Computer_PreStage_Enrollment"
+  },
+  "jamf-pro-11-1-release": {
+    "title": "Jamf Pro 11.1 release",
+    "url": "https://community.jamf.com/release-announcements-177/jamf-pro-11-1-now-available-53802"
+  },
+  "jamf-pro-11-17-now-available-53882": {
+    "title": "Release date",
+    "url": "https://community.jamf.com/release-announcements-177/jamf-pro-11-17-now-available-53882"
+  },
+  "jamf-pro-11-5-now-available-53830": {
+    "title": "Release date",
+    "url": "https://community.jamf.com/release-announcements-177/jamf-pro-11-5-now-available-53830"
+  },
+  "jamf-pro-release-history": {
+    "title": "Jamf Pro release history",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-release-notes-11.21.0/Deprecations_and_Removals"
+  },
+  "jamf-push-certificates": {
+    "title": "Jamf · push certificates",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Push_Certificates"
+  },
+  "jamf-release-announcement": {
+    "title": "Jamf release announcement",
+    "url": "https://community.jamf.com/release-announcements-177/jamf-pro-10-49-now-available-53823"
+  },
+  "jamf-release-announcement-2": {
+    "title": "Release announcement",
+    "url": "https://community.jamf.com/release-announcements-177/jamf-pro-11-13-now-available-53867"
+  },
+  "jamf-release-notes": {
+    "title": "Jamf release notes",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-release-notes-11.13.0/Jamf_SSO"
+  },
+  "jamf-removing-computer-management": {
+    "title": "Jamf · Removing computer management",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Unmanaging_Computers"
+  },
+  "jamf-renewal-procedure": {
+    "title": "Jamf · renewal procedure",
+    "url": "https://support.jamf.com/en/articles/11016634-renew-your-mdm-push-notification-certificate-in-jamf-pro"
+  },
+  "jamf-requirements": {
+    "title": "Jamf requirements",
+    "url": "https://learn.jamf.com/r/en-US/technical-paper-laps-current/General_Requirements"
+  },
+  "jamf-session-requirements": {
+    "title": "Jamf session requirements",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Starting_a_Jamf_Remote_Assist_Session"
+  },
+  "jamf-settings-guide": {
+    "title": "Jamf settings guide",
+    "url": "https://support.jamf.com/en/articles/11024472-utilize-the-api-and-gui-to-see-if-mdm-laps-is-enabled-for-a-jamf-pro-instance"
+  },
+  "jamf-sign-in-options": {
+    "title": "Jamf sign-in options",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-security-overview/Single_Sign-on_Authentication"
+  },
+  "jamf-teamviewer-integration": {
+    "title": "TeamViewer integration",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/TeamViewer_Integration"
+  },
+  "jamf-what-s-new-in-the-jamf-pro-10-35-release-26357": {
+    "title": "Release date",
+    "url": "https://community.jamf.com/general-discussions-2/what-s-new-in-the-jamf-pro-10-35-release-26357"
+  },
+  "jira-anonymous-access-rules": {
+    "title": "Anonymous access rules",
+    "url": "https://support.atlassian.com/security-and-access-policies/docs/prevent-anonymous-access/"
+  },
+  "jira-app-policy-coverage": {
+    "title": "App policy coverage",
+    "url": "https://support.atlassian.com/security-and-access-policies/docs/block-app-access/"
+  },
+  "jira-atlassian-app-access-coverage": {
+    "title": "Atlassian · app access coverage",
+    "url": "https://support.atlassian.com/security-and-access-policies/docs/app-access-rule-coverage-summary-for-jira-cloud/"
+  },
+  "jira-atlassian-automation-launch": {
+    "title": "Atlassian automation launch",
+    "url": "https://www.atlassian.com/blog/jira/introducing-automation-in-jira"
+  },
+  "jira-atlassian-availability-update": {
+    "title": "Atlassian availability update",
+    "url": "https://community.atlassian.com/forums/discussion/2575254/early-access-limit-3rd-party-app-access-to-content-in-selected-jira-projects"
+  },
+  "jira-atlassian-december-2024-announcement": {
+    "title": "Atlassian · December 2024 announcement",
+    "url": "https://confluence.atlassian.com/cloud/blog/2024/12/atlassian-cloud-changes-dec-2-to-dec-9-2024"
+  },
+  "jira-atlassian-export-coverage": {
+    "title": "Atlassian · Export coverage",
+    "url": "https://support.atlassian.com/jira-cloud-administration/docs/audit-activities-in-jira-applications/"
+  },
+  "jira-atlassian-external-user-policy": {
+    "title": "Atlassian · external user policy",
+    "url": "https://support.atlassian.com/security-and-access-policies/docs/set-api-token-access/"
+  },
+  "jira-atlassian-former-owners-filters": {
+    "title": "Atlassian · Former owners’ filters",
+    "url": "https://support.atlassian.com/jira/kb/cannot-change-or-delete-filters-owned-by-deactivated-or-deleted-users-in-jira-cloud/"
+  },
+  "jira-atlassian-issue-restrictions": {
+    "title": "Atlassian · issue restrictions",
+    "url": "https://community.atlassian.com/forums/discussion/1430115/announcement-control-access-to-your-issues-on-next-gen-using-issue-restrictions"
+  },
+  "jira-atlassian-item-recovery": {
+    "title": "Atlassian item recovery",
+    "url": "https://support.atlassian.com/jira/kb/restore-deleted-work-items-in-jira-cloud-using-local-backup-files/"
+  },
+  "jira-atlassian-member-authentication-policies": {
+    "title": "Atlassian · member authentication policies",
+    "url": "https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/"
+  },
+  "jira-atlassian-migration-warning": {
+    "title": "Atlassian migration warning",
+    "url": "https://support.atlassian.com/migration/kb/public-dashboard-and-filter-warnings-in-jira-pre-flight-checks/"
+  },
+  "jira-atlassian-notice": {
+    "title": "Atlassian notice",
+    "url": "https://community.developer.atlassian.com/t/announcement-deprecation-of-basic-authentication-with-passwords-and-cookie-based-authentication-in-jira-cloud-rest-apis/15687"
+  },
+  "jira-atlassian-permissions": {
+    "title": "Atlassian permissions",
+    "url": "https://support.atlassian.com/jira-software-cloud/docs/manage-and-administer-team-managed-projects/"
+  },
+  "jira-atlassian-removing-customers": {
+    "title": "Atlassian · Removing customers",
+    "url": "https://support.atlassian.com/jira-service-management-cloud/docs/remove-a-customer-from-an-organization/"
+  },
+  "jira-atlassian-rest-authentication": {
+    "title": "Atlassian · REST authentication",
+    "url": "https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/"
+  },
+  "jira-atlassian-rollout": {
+    "title": "Atlassian rollout",
+    "url": "https://confluence.atlassian.com/cloud/blog/2024/06/atlassian-cloud-changes-jun-17-to-jun-24-2024"
+  },
+  "jira-atlassian-rule-actor-and-owner": {
+    "title": "Atlassian · Rule actor and owner",
+    "url": "https://support.atlassian.com/automation/kb/automation-rule-actor-vs-automation-rule-owner/"
+  },
+  "jira-atlassian-shared-schemes": {
+    "title": "Atlassian · shared schemes",
+    "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-permission-schemes-in-jira/"
+  },
+  "jira-atlassian-sharing-default": {
+    "title": "Atlassian sharing default",
+    "url": "https://support.atlassian.com/jira/kb/requests-automatically-shared-with-organization/"
+  },
+  "jira-atlassian-space-permissions": {
+    "title": "Atlassian · space permissions",
+    "url": "https://support.atlassian.com/jira-cloud-administration/docs/permissions-for-company-managed-projects/"
+  },
+  "jira-atlassian-token-policy": {
+    "title": "Atlassian token policy",
+    "url": "https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/"
+  },
+  "jira-atlassian-work-item-security": {
+    "title": "Atlassian · work item security",
+    "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-are-work-item-security-schemes/"
+  },
+  "jira-automation-access-checks": {
+    "title": "Automation access checks",
+    "url": "https://support.atlassian.com/jira/kb/automation-error-actor-does-not-have-permission-to-view/"
+  },
+  "jira-cloud-rollout": {
+    "title": "Jira Cloud rollout",
+    "url": "https://confluence.atlassian.com/cloud/blog/2020/06/atlassian-cloud-changes-jun-1-to-jun-8-2020"
+  },
+  "jira-developer-announcement": {
+    "title": "Developer announcement",
+    "url": "https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-basic-auth-and-cookie-based-auth/"
+  },
+  "jira-existing-public-shares": {
+    "title": "Existing public shares",
+    "url": "https://support.atlassian.com/jira-cloud-administration/docs/allow-dashboards-and-filters-in-your-site-to-be-shared-publicly/"
+  },
+  "jira-flow-actor-permissions": {
+    "title": "Flow actor permissions",
+    "url": "https://support.atlassian.com/cloud-automation/docs/what-is-a-rule-actor/"
+  },
+  "jira-free-plan": {
+    "title": "Jira Free plan",
+    "url": "https://support.atlassian.com/jira-cloud-administration/docs/what-is-the-free-jira-cloud-plan"
+  },
+  "jira-portal-visibility": {
+    "title": "Portal visibility",
+    "url": "https://support.atlassian.com/jira/kb/understand-share-options-in-jira-service-management-cloud-portal/"
+  },
+  "jira-release-scope": {
+    "title": "Release scope",
+    "url": "https://community.atlassian.com/forums/discussion/2712247/control-app-access-to-content-in-jira-and-confluence-with-a-new-app-access-rule"
+  },
+  "jira-request-participants": {
+    "title": "Request participants",
+    "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-are-request-participants/"
+  },
+  "jira-service-project-rollout": {
+    "title": "Service project rollout",
+    "url": "https://confluence.atlassian.com/cloud/blog/2021/08/atlassian-cloud-changes-aug-9-to-aug-16-2021"
+  },
+  "jira-space-recovery-limits": {
+    "title": "Space recovery limits",
+    "url": "https://support.atlassian.com/jira-cloud-administration/docs/trash-for-jira-cloud-projects/"
+  },
+  "linux-16-04-release-notes": {
+    "title": "16.04 release notes",
+    "url": "https://documentation.ubuntu.com/release-notes/16.04/"
+  },
+  "linux-aws-deleting-ec2-key-pairs": {
+    "title": "AWS · Deleting EC2 key pairs",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/delete-key-pair.html"
+  },
+  "linux-canonical-autoinstall": {
+    "title": "Canonical autoinstall",
+    "url": "https://canonical-subiquity.readthedocs-hosted.com/en/latest/reference/autoinstall-reference.html#ssh"
+  },
+  "linux-canonical-cloud-init-default-account": {
+    "title": "Canonical · Cloud-init default account",
+    "url": "https://github.com/canonical/cloud-init/blob/main/config/cloud.cfg.tmpl"
+  },
+  "linux-canonical-locking-accounts-and-ssh-access": {
+    "title": "Canonical · Locking accounts and SSH access",
+    "url": "https://ubuntu.com/server/docs/how-to/security/user-management/"
+  },
+  "linux-canonical-third-party-archives-during-upgrades": {
+    "title": "Canonical · Third-party archives during upgrades",
+    "url": "https://ubuntu.com/os/docs/latest/how-to/system-management/releases-and-support/upgrade-ubuntu-desktop/"
+  },
+  "linux-canonical-ubuntu-26-04-lts-security-changes": {
+    "title": "Canonical · Ubuntu 26.04 LTS security changes",
+    "url": "https://ubuntu.com/blog/ubuntu-26-04-lts-security-updates"
+  },
+  "linux-cloud-init-key-handling": {
+    "title": "Cloud-init key handling",
+    "url": "https://docs.cloud-init.io/en/latest/reference/modules.html#ssh"
+  },
+  "linux-docker-default-port-publishing": {
+    "title": "Docker · Default port publishing",
+    "url": "https://docs.docker.com/engine/network/port-publishing/"
+  },
+  "linux-docker-interaction-with-ufw": {
+    "title": "Docker · Interaction with UFW",
+    "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+  },
+  "linux-docker-local-group-privileges": {
+    "title": "Docker · Local group privileges",
+    "url": "https://docs.docker.com/engine/install/linux-postinstall/"
+  },
+  "linux-lxd-2-0-snapshots": {
+    "title": "LXD 2.0 snapshots",
+    "url": "https://ubuntu.com/blog/lxd-2-0-introduction-to-lxd"
+  },
+  "linux-lxd-backup-limits": {
+    "title": "LXD backup limits",
+    "url": "https://canonical.com/lxd/docs/latest/howto/instances_backup/"
+  },
+  "linux-lxd-installation-history": {
+    "title": "LXD installation history",
+    "url": "https://ubuntu.com/blog/installing-lxd-and-the-command-line-tool"
+  },
+  "linux-lxd-local-access": {
+    "title": "LXD local access",
+    "url": "https://canonical.com/lxd/docs/v5.21/explanation/security/"
+  },
+  "linux-ubuntu-16-04-release": {
+    "title": "Ubuntu 16.04 release",
+    "url": "https://ubuntu.com/blog/canonical-unveils-6th-lts-release-of-ubuntu-with-16-04"
+  },
+  "linux-ubuntu-23-10-change": {
+    "title": "Ubuntu 23.10 change",
+    "url": "https://discourse.ubuntu.com/t/improvements-to-ppa-management-in-23-10/35783"
+  },
+  "linux-ubuntu-24-04-lts-release-notes": {
+    "title": "Ubuntu · 24.04 LTS release notes",
+    "url": "https://documentation.ubuntu.com/release-notes/24.04/"
+  },
+  "linux-ubuntu-26-04-overview": {
+    "title": "Ubuntu 26.04 overview",
+    "url": "https://ubuntu.com/server/docs/reference/security-architecture/"
+  },
+  "linux-ubuntu-active-directory-enrollment-with-realmd": {
+    "title": "Ubuntu · Active Directory enrollment with realmd",
+    "url": "https://ubuntu.com/server/docs/how-to/sssd/with-active-directory/"
+  },
+  "linux-ubuntu-apparmor-restrictions": {
+    "title": "Ubuntu · AppArmor restrictions",
+    "url": "https://documentation.ubuntu.com/security/security-features/privilege-restriction/apparmor/"
+  },
+  "linux-ubuntu-automatic-updates": {
+    "title": "Ubuntu · Automatic updates",
+    "url": "https://ubuntu.com/security/cves/about"
+  },
+  "linux-ubuntu-automatic-updates-2": {
+    "title": "Ubuntu automatic updates",
+    "url": "https://ubuntu.com/server/docs/how-to/software/automatic-updates/"
+  },
+  "linux-ubuntu-common-infrastructure": {
+    "title": "Ubuntu · Common infrastructure",
+    "url": "https://wiki.ubuntu.com/Ubuntu_Studio/12.04"
+  },
+  "linux-ubuntu-expanded-security-maintenance": {
+    "title": "Ubuntu · Expanded security maintenance",
+    "url": "https://ubuntu.com/pro-client/docs/en/v30/explanations/about_esm/"
+  },
+  "linux-ubuntu-experimental-disk-encryption-in-23-10": {
+    "title": "Ubuntu · Experimental disk encryption in 23.10",
+    "url": "https://documentation.ubuntu.com/release-notes/23.10/"
+  },
+  "linux-ubuntu-hardware-backed-encryption-at-installation": {
+    "title": "Ubuntu · Hardware-backed encryption at installation",
+    "url": "https://ubuntu.com/os/docs/latest/how-to/installation/disk-encryption/encrypt-your-disk-with-tpm/"
+  },
+  "linux-ubuntu-image-provisioning": {
+    "title": "Ubuntu image provisioning",
+    "url": "https://documentation.ubuntu.com/vmware/vmware-how-to/configure-your-vm/"
+  },
+  "linux-ubuntu-installer": {
+    "title": "Ubuntu installer",
+    "url": "https://documentation.ubuntu.com/security/security-features/storage/encrypted-lvm/"
+  },
+  "linux-ubuntu-installer-announcement": {
+    "title": "Ubuntu installer announcement",
+    "url": "https://discourse.ubuntu.com/t/massive-server-install-update-landing-in-disco-today/10324"
+  },
+  "linux-ubuntu-no-open-ports-policy": {
+    "title": "Ubuntu · No open ports policy",
+    "url": "https://documentation.ubuntu.com/security/security-features/network/open-ports/"
+  },
+  "linux-ubuntu-pro-launch": {
+    "title": "Ubuntu · Pro launch",
+    "url": "https://ubuntu.com/blog/ubuntu-pro-enters-ga"
+  },
+  "linux-ubuntu-recovery-key-replacement": {
+    "title": "Ubuntu · Recovery key replacement",
+    "url": "https://ubuntu.com/os/docs/latest/how-to/installation/disk-encryption/configure-hardware-backed-disk-encryption/"
+  },
+  "linux-ubuntu-release-cycle": {
+    "title": "Ubuntu · Release cycle",
+    "url": "https://ubuntu.com/about/release-cycle"
+  },
+  "linux-ubuntu-repository-trust": {
+    "title": "Ubuntu repository trust",
+    "url": "https://ubuntu.com/server/docs/explanation/software/third-party-repository-usage/"
+  },
+  "linux-ubuntu-restore-testing": {
+    "title": "Ubuntu restore testing",
+    "url": "https://ubuntu.com/server/docs/reference/backups/"
+  },
+  "linux-ubuntu-security-defaults-by-release": {
+    "title": "Ubuntu · Security defaults by release",
+    "url": "https://documentation.ubuntu.com/security/security-features/security-features-overview/"
+  },
+  "linux-ubuntu-security-faq": {
+    "title": "Ubuntu security FAQ",
+    "url": "https://wiki.ubuntu.com/Security/FAQ"
+  },
+  "linux-ubuntu-security-updates": {
+    "title": "Ubuntu · Security updates",
+    "url": "https://documentation.ubuntu.com/security/security-updates/"
+  },
+  "linux-ubuntu-server-16-04": {
+    "title": "Ubuntu Server 16.04",
+    "url": "https://ubuntu.com/tutorials/setting-up-lxd-1604"
+  },
+  "linux-ubuntu-server-guide-p-17": {
+    "title": "Ubuntu Server guide, p. 17",
+    "url": "https://assets.ubuntu.com/v1/b906891b-ubuntu-server-guide-2022-12-05.pdf#page=17"
+  },
+  "linux-ubuntu-server-independent-backup-and-recovery": {
+    "title": "Ubuntu Server · Independent backup and recovery",
+    "url": "https://ubuntu.com/server/docs/how-to/backups/"
+  },
+  "linux-ubuntu-server-release": {
+    "title": "Ubuntu Server release",
+    "url": "https://ubuntu.com/blog/ubuntu-7-10-server-edition-released"
+  },
+  "linux-ubuntu-service-restarts-in-24-04": {
+    "title": "Ubuntu · Service restarts in 24.04",
+    "url": "https://discourse.ubuntu.com/t/needrestart-changes-in-ubuntu-24-04-service-restarts/44671"
+  },
+  "linux-ubuntu-sssd-credential-caching-and-offline-expiry": {
+    "title": "Ubuntu · SSSD credential caching and offline expiry",
+    "url": "https://manpages.ubuntu.com/manpages/noble/man5/sssd.conf.5.html"
+  },
+  "linux-ubuntu-system-utilities": {
+    "title": "Ubuntu · System utilities",
+    "url": "https://ubuntu.com/os/docs/latest/reference/system-utilities/sudo-rs/"
+  },
+  "linux-ubuntu-unattended-updates-and-reboots": {
+    "title": "Ubuntu · Unattended updates and reboots",
+    "url": "https://ubuntu.com/os/docs/latest/how-to/software/updates/automatic-updates/"
+  },
+  "linux-ubuntu-user-management": {
+    "title": "Ubuntu · User management",
+    "url": "https://ubuntu.com/os/docs/latest/how-to/security/user-management/"
+  },
+  "linux-ubuntu-wiki": {
+    "title": "Ubuntu Wiki",
+    "url": "https://wiki.ubuntu.com/UncomplicatedFirewall"
+  },
+  "mac-102882": {
+    "title": "Release date",
+    "url": "https://support.apple.com/en-us/102882"
+  },
+  "mac-103018": {
+    "title": "Release date",
+    "url": "https://support.apple.com/en-us/103018"
+  },
+  "mac-126794": {
+    "title": "Release date",
+    "url": "https://support.apple.com/en-us/126794"
+  },
+  "mac-25mountain-lion-available-today-from-the-mac-app-store": {
+    "title": "Release date",
+    "url": "https://www.apple.com/newsroom/2012/07/25Mountain-Lion-Available-Today-From-the-Mac-App-Store/"
+  },
+  "mac-acsc-account-guidance": {
+    "title": "ACSC account guidance",
+    "url": "https://www.cyber.gov.au/guidance/learn-about-ransomware"
+  },
+  "mac-apple-account-recovery": {
+    "title": "Apple account recovery",
+    "url": "https://support.apple.com/en-us/102633"
+  },
+  "mac-apple-activation-lock-and-prior-enrollment": {
+    "title": "Apple · Activation Lock and prior enrollment",
+    "url": "https://support.apple.com/guide/deployment/depf4ab94ef1/web"
+  },
+  "mac-apple-activation-lock-requirements-for-mac": {
+    "title": "Apple · Activation Lock requirements for Mac",
+    "url": "https://support.apple.com/en-us/102541"
+  },
+  "mac-apple-app-access": {
+    "title": "Apple · App access",
+    "url": "https://support.apple.com/guide/security/controlling-app-access-to-files-secddd1d86a6/web"
+  },
+  "mac-apple-app-security-exceptions": {
+    "title": "Apple · App security exceptions",
+    "url": "https://support.apple.com/en-us/102445"
+  },
+  "mac-apple-background-security-and-data-updates": {
+    "title": "Apple · Background security and data updates",
+    "url": "https://support.apple.com/en-us/101591"
+  },
+  "mac-apple-catalina-release": {
+    "title": "Apple · Catalina release",
+    "url": "https://www.apple.com/newsroom/2019/10/macos-catalina-is-available-today/"
+  },
+  "mac-apple-configuration-enrollment-and-profile-removal": {
+    "title": "Apple · Configuration, enrollment and profile removal",
+    "url": "https://support.apple.com/guide/deployment/depc0aadd3fe/web"
+  },
+  "mac-apple-deployment-guide": {
+    "title": "Apple deployment guide",
+    "url": "https://support.apple.com/guide/deployment/install-and-enforce-software-updates-depd30715cbb/web"
+  },
+  "mac-apple-developer": {
+    "title": "Apple Developer",
+    "url": "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution"
+  },
+  "mac-apple-device-enrollment": {
+    "title": "Apple Device Enrollment",
+    "url": "https://support.apple.com/guide/deployment/device-enrollment-and-device-management-depd1c27dfe6/web"
+  },
+  "mac-apple-device-enrollment-and-profile-removal": {
+    "title": "Apple · Device Enrollment and profile removal",
+    "url": "https://support.apple.com/guide/deployment/device-enrollment-and-device-management-depd1c27dfe6/1/web/1.0"
+  },
+  "mac-apple-downloaded-and-emailed-profiles": {
+    "title": "Apple · Downloaded and emailed profiles",
+    "url": "https://support.apple.com/guide/mac-help/configuration-profiles-standardize-settings-mh35561/mac"
+  },
+  "mac-apple-downloaded-profiles-in-big-sur": {
+    "title": "Apple · Downloaded Profiles in Big Sur",
+    "url": "https://developer.apple.com/videos/play/wwdc2020/10639/"
+  },
+  "mac-apple-el-capitan-release": {
+    "title": "Apple · El Capitan release",
+    "url": "https://www.apple.com/newsroom/2015/09/29OS-X-El-Capitan-Available-as-a-Free-Update-Tomorrow/"
+  },
+  "mac-apple-encrypted-storage-with-filevault-off": {
+    "title": "Apple · Encrypted storage with FileVault off",
+    "url": "https://support.apple.com/guide/security/volume-encryption-with-filevault-sec4c6dc1b6e/1/web/1"
+  },
+  "mac-apple-filevault-default": {
+    "title": "Apple · FileVault default",
+    "url": "https://support.apple.com/guide/security/data-protection-overview-secf6276da8a/web"
+  },
+  "mac-apple-filevault-management": {
+    "title": "Apple FileVault management",
+    "url": "https://support.apple.com/guide/deployment/manage-filevault-with-device-management-dep0a2cb7686/web"
+  },
+  "mac-apple-find-my-and-supervision": {
+    "title": "Apple · Find My and supervision",
+    "url": "https://support.apple.com/guide/security/sec0f8dfd030/web"
+  },
+  "mac-apple-firewall-guide": {
+    "title": "Apple firewall guide",
+    "url": "https://support.apple.com/guide/mac-help/mh34041/mac"
+  },
+  "mac-apple-gatekeeper": {
+    "title": "Apple · Gatekeeper",
+    "url": "https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web"
+  },
+  "mac-apple-interactive-installation-default-and-supported-enro": {
+    "title": "Apple · Interactive installation default and supported enrollment types",
+    "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.applicationaccess.yaml"
+  },
+  "mac-apple-introducing-platform-sso": {
+    "title": "Apple · Introducing Platform SSO",
+    "url": "https://developer.apple.com/videos/play/wwdc2022/10045/"
+  },
+  "mac-apple-local-copies-after-sign-out": {
+    "title": "Apple · Local copies after sign-out",
+    "url": "https://support.apple.com/guide/mac-help/sign-appleaccount-settings-mac-mh36825/mac"
+  },
+  "mac-apple-lockdown-mode-and-existing-management": {
+    "title": "Apple · Lockdown Mode and existing management",
+    "url": "https://support.apple.com/en-us/105120"
+  },
+  "mac-apple-macos-12-3": {
+    "title": "Apple · macOS 12.3",
+    "url": "https://developer.apple.com/documentation/macos-release-notes/macos-12_3-release-notes/"
+  },
+  "mac-apple-managed-app-updates": {
+    "title": "Apple managed app updates",
+    "url": "https://support.apple.com/guide/deployment/distribute-managed-apps-dep575bfed86/web"
+  },
+  "mac-apple-managed-packages": {
+    "title": "Apple managed packages",
+    "url": "https://support.apple.com/guide/deployment/distribute-packages-to-mac-computers-dep873c25ac4/web"
+  },
+  "mac-apple-management-changes-in-ventura": {
+    "title": "Apple · Management changes in Ventura",
+    "url": "https://support.apple.com/en-us/101570"
+  },
+  "mac-apple-platform-sso-in-macos-27": {
+    "title": "Apple · Platform SSO in macOS 27",
+    "url": "https://support.apple.com/en-us/148830"
+  },
+  "mac-apple-platform-sso-requirements-and-offline-login": {
+    "title": "Apple · Platform SSO requirements and offline login",
+    "url": "https://support.apple.com/guide/deployment/platform-sso-for-mac-dep7bbb05313/web"
+  },
+  "mac-apple-privacy-profiles": {
+    "title": "Apple · Privacy profiles",
+    "url": "https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web"
+  },
+  "mac-apple-protecting-time-machine-backup-disks": {
+    "title": "Apple · Protecting Time Machine backup disks",
+    "url": "https://support.apple.com/en-nz/guide/mac-help/mh21241/27/mac/27"
+  },
+  "mac-apple-release-dates": {
+    "title": "Apple release dates",
+    "url": "https://support.apple.com/en-us/100100"
+  },
+  "mac-apple-release-notes": {
+    "title": "Apple release notes",
+    "url": "https://developer.apple.com/documentation/macos-release-notes/macos-catalina-10_15-release-notes"
+  },
+  "mac-apple-schema": {
+    "title": "Apple schema",
+    "url": "https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.TCC.configuration-profile-policy.yaml"
+  },
+  "mac-apple-security-fixes-on-earlier-os-releases": {
+    "title": "Apple · Security fixes on earlier OS releases",
+    "url": "https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a/web"
+  },
+  "mac-apple-security-overview": {
+    "title": "Apple security overview",
+    "url": "https://support.apple.com/en-us/102651"
+  },
+  "mac-apple-sequoia-overrides": {
+    "title": "Apple · Sequoia overrides",
+    "url": "https://developer.apple.com/news/?id=saqachfa"
+  },
+  "mac-apple-sequoia-release": {
+    "title": "Apple · Sequoia release",
+    "url": "https://www.apple.com/ca/newsroom/2024/09/macos-sequoia-is-available-today/"
+  },
+  "mac-apple-signed-system-volume": {
+    "title": "Apple · Signed system volume",
+    "url": "https://support.apple.com/guide/security/signed-system-volume-security-secd698747c9/web"
+  },
+  "mac-apple-sip": {
+    "title": "Apple · SIP",
+    "url": "https://support.apple.com/guide/security/system-integrity-protection-secb7ea06b49/web"
+  },
+  "mac-apple-software-update-settings": {
+    "title": "Apple · Software Update settings",
+    "url": "https://support.apple.com/guide/mac-help/mchla7037245/mac"
+  },
+  "mac-apple-update-requirements": {
+    "title": "Apple update requirements",
+    "url": "https://support.apple.com/guide/deployment/software-update-declarative-configuration-depca14ecd4d/web"
+  },
+  "mac-apple-user-accounts": {
+    "title": "Apple user accounts",
+    "url": "https://support.apple.com/guide/mac-help/add-a-user-or-group-mchl3e281fc9/mac"
+  },
+  "mac-apple-ventura-release-date": {
+    "title": "Apple · Ventura release date",
+    "url": "https://support.apple.com/en-us/102853"
+  },
+  "mac-apple-wwdc": {
+    "title": "Apple WWDC",
+    "url": "https://developer.apple.com/videos/play/wwdc2019/701/"
+  },
+  "mac-apple-xprotect": {
+    "title": "Apple · XProtect",
+    "url": "https://support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web"
+  },
+  "mac-cis-benchmarks": {
+    "title": "CIS Benchmarks",
+    "url": "https://www.cisecurity.org/cis-benchmarks"
+  },
+  "mac-eligibility-and-recovery": {
+    "title": "Eligibility and recovery",
+    "url": "https://support.apple.com/en-us/108756"
+  },
+  "mac-evolution-of-macos-security": {
+    "title": "Evolution of macOS Security",
+    "url": "https://downloads.lib.utah.edu/media_streaming_presentation_documents/pdf/mac_mgrs/2026.05.20_mm/2026.05.20_mac_admins-evolution_of_macos_security-csaba_fitzl.pdf#page=21"
+  },
+  "mac-filevault-and-enrollment": {
+    "title": "FileVault and enrollment",
+    "url": "https://support.apple.com/guide/deployment/dep0a2cb7686/web"
+  },
+  "mac-fitzl-slides": {
+    "title": "Fitzl, slides",
+    "url": "https://downloads.lib.utah.edu/media_streaming_presentation_documents/pdf/mac_mgrs/2026.05.20_mm/2026.05.20_mac_admins-evolution_of_macos_security-csaba_fitzl.pdf#page=8"
+  },
+  "mac-jamf-administrator-and-enrollment-credentials": {
+    "title": "Jamf · Administrator and enrollment credentials",
+    "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-11.25.0/User-Initiated_Enrollment_Experience_for_Computers"
+  },
+  "mac-jamf-threat-research-p-11": {
+    "title": "Jamf threat research, p. 11",
+    "url": "https://media.jamf.com/documents/white_papers/security-360-2025-Mac-devices.pdf#page=11"
+  },
+  "mac-kolide-default-check": {
+    "title": "Kolide default check",
+    "url": "https://help.kolide.com/features/checks/mac-firewall"
+  },
+  "mac-macos-big-sur-is-here": {
+    "title": "Release date",
+    "url": "https://www.apple.com/newsroom/2020/11/macos-big-sur-is-here/"
+  },
+  "mac-macos-mojave-is-available-today": {
+    "title": "Release date",
+    "url": "https://www.apple.com/newsroom/2018/09/macos-mojave-is-available-today/"
+  },
+  "mac-managed-setup": {
+    "title": "Managed setup",
+    "url": "https://support.apple.com/guide/deployment/set-up-local-macos-accounts-depca092ad96/web"
+  },
+  "mac-management-restrictions": {
+    "title": "Mac management restrictions",
+    "url": "https://support.apple.com/guide/deployment/restrictions-for-mac-depba790e53/web"
+  },
+  "mac-new-macos-vulnerability-powerdir-could-lead-to-unauthoriz": {
+    "title": "Microsoft",
+    "url": "https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/"
+  },
+  "mac-nsa-and-cisa-misconfiguration-guidance": {
+    "title": "NSA and CISA misconfiguration guidance",
+    "url": "https://media.defense.gov/2023/Oct/05/2003314578/-1/-1/0/JOINT_CSA_TOP_TEN_MISCONFIGURATIONS_TLP-CLEAR.PDF"
+  },
+  "mac-python-on-macos": {
+    "title": "Python on macOS",
+    "url": "https://docs.python.org/3.10/using/mac.html"
+  },
+  "mac-python-support-dates": {
+    "title": "Python support dates",
+    "url": "https://www.python.org/doc/sunset-python-2/"
+  },
+  "mac-sonoma-release": {
+    "title": "Sonoma release",
+    "url": "https://www.apple.com/newsroom/2023/09/macos-sonoma-is-available-today/"
+  },
+  "mac-system-updates": {
+    "title": "Mac system updates",
+    "url": "https://eclecticlight.co/system-updates/"
+  },
+  "mac-time-machine-snapshots": {
+    "title": "Time Machine snapshots",
+    "url": "https://support.apple.com/guide/mac-help/about-time-machine-local-snapshots-mh35933/mac"
+  },
+  "mac-web": {
+    "title": "Apple",
+    "url": "https://support.apple.com/guide/security/app-code-signing-process-sec3ad8e6e53/web"
+  },
+  "office-anti-phishing-coverage": {
+    "title": "Anti-phishing coverage",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about"
+  },
+  "office-backup-activation": {
+    "title": "Backup activation",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-setup"
+  },
+  "office-backup-policies": {
+    "title": "Backup policies",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-view-edit-policies"
+  },
+  "office-backup-pricing": {
+    "title": "Backup pricing",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-pricing"
+  },
+  "office-current-requirements": {
+    "title": "Current requirements",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-documents-in-e5-plus-security-about"
+  },
+  "office-december-service-update": {
+    "title": "December service update",
+    "url": "https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078"
+  },
+  "office-ews-transition": {
+    "title": "Microsoft · EWS tenant defaults and shutdown",
+    "url": "https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361"
+  },
+  "office-exchange-announcement": {
+    "title": "Exchange announcement",
+    "url": "https://techcommunity.microsoft.com/blog/exchange/basic-authentication-deprecation-in-exchange-online-%E2%80%93-september-2022-update/3609437"
+  },
+  "office-exchange-application-permissions": {
+    "title": "Exchange application permissions",
+    "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac"
+  },
+  "office-exchange-permissions": {
+    "title": "Exchange permissions",
+    "url": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-permissions-for-recipients"
+  },
+  "office-exchange-team-preview": {
+    "title": "Exchange Team preview",
+    "url": "https://techcommunity.microsoft.com/blog/exchange/announcing-public-preview-of-role-based-access-control-for-applications-in-excha/3688228"
+  },
+  "office-macro-policy": {
+    "title": "Office macro policy",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked"
+  },
+  "office-mailbox-auditing": {
+    "title": "Mailbox auditing",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-mailboxes"
+  },
+  "office-microsoft-365-backup-release": {
+    "title": "Microsoft 365 Backup release",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft_365blog/microsoft-announces-general-availability-of-microsoft-365-backup-and-microsoft-3/4205300"
+  },
+  "office-microsoft-ending-delegated-access": {
+    "title": "Microsoft · Ending delegated access",
+    "url": "https://learn.microsoft.com/en-us/partner-center/gdap-partner-terminate"
+  },
+  "office-microsoft-external-chat-and-meetings": {
+    "title": "Microsoft · external chat and meetings",
+    "url": "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+  },
+  "office-microsoft-forwarding-policy": {
+    "title": "Microsoft forwarding policy",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding"
+  },
+  "office-microsoft-guest-and-external-access": {
+    "title": "Microsoft · guest and external access",
+    "url": "https://learn.microsoft.com/en-us/microsoftteams/communicate-with-users-from-other-organizations"
+  },
+  "office-microsoft-incident-analysis": {
+    "title": "Microsoft incident analysis",
+    "url": "https://www.microsoft.com/en-us/security/blog/2021/06/14/behind-the-scenes-of-business-email-compromise-using-cross-domain-threat-data-to-disrupt-a-large-bec-infrastructure/"
+  },
+  "office-microsoft-launch": {
+    "title": "Microsoft launch",
+    "url": "https://www.microsoft.com/en-us/copilot/blog/2020/06/25/whats-new-microsoft-365-june/"
+  },
+  "office-microsoft-link-types": {
+    "title": "Microsoft link types",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-on-documents"
+  },
+  "office-microsoft-personal-teams-accounts": {
+    "title": "Microsoft · personal Teams accounts",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/microsoft-teams-users-can-now-chat-with-any-teams-user-outside-their-organizatio/3070832"
+  },
+  "office-microsoft-re-enabling-external-sharing": {
+    "title": "Microsoft · Re-enabling external sharing",
+    "url": "https://learn.microsoft.com/en-ca/sharepoint/turn-external-sharing-on-or-off"
+  },
+  "office-microsoft-rollout": {
+    "title": "Microsoft rollout",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/exchange-online-mailbox-auditing-enabled-by-default/361324"
+  },
+  "office-microsoft-service-timeline": {
+    "title": "Microsoft service timeline",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/microsoft-365-services-connectivity"
+  },
+  "office-microsoft-setting-reference": {
+    "title": "Microsoft setting reference",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-atppolicyforo365#-enablesafedocs"
+  },
+  "office-microsoft-shared-mailbox-defaults": {
+    "title": "Microsoft · Shared mailbox defaults",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/email/remove-license-from-shared-mailbox"
+  },
+  "office-microsoft-trusted-locations": {
+    "title": "Microsoft Trusted Locations",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/security/trusted-locations"
+  },
+  "office-partner-access-defaults": {
+    "title": "Partner access defaults",
+    "url": "https://learn.microsoft.com/en-us/partner-center/customers/gdap-faq"
+  },
+  "office-partner-renewals": {
+    "title": "Partner renewals",
+    "url": "https://learn.microsoft.com/en-us/partner-center/customers/expiring-gdap-relationships-and-auto-extend-gdap"
+  },
+  "office-protocol-scope": {
+    "title": "Protocol scope",
+    "url": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online/"
+  },
+  "office-publisher-retirement": {
+    "title": "Publisher retirement",
+    "url": "https://support.microsoft.com/en-us/publisher/microsoft-publisher-will-no-longer-be-supported-after-october-2026"
+  },
+  "office-separate-ews-schedule": {
+    "title": "Separate EWS schedule",
+    "url": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online"
+  },
+  "office-shared-conversion": {
+    "title": "Microsoft · Converting an existing mailbox",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox"
+  },
+  "office-sharepoint-and-onedrive": {
+    "title": "SharePoint and OneDrive",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview"
+  },
+  "office-smtp-auth-settings": {
+    "title": "SMTP AUTH settings",
+    "url": "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission"
+  },
+  "office-standard-audit-retention": {
+    "title": "Standard audit retention",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview"
+  },
+  "okta-account-management-rules": {
+    "title": "Okta · Account management rules",
+    "url": "https://help.okta.com/oie/en-us/Content/topics/identity-engine/policies/oamp.htm"
+  },
+  "okta-admin-role-boundaries": {
+    "title": "Admin role boundaries",
+    "url": "https://help.okta.com/oie/en-us/content/topics/security/administrators-learn-about-admins.htm"
+  },
+  "okta-admin-session-timeline": {
+    "title": "Admin session timeline",
+    "url": "https://sec.okta.com/articles/protectingadminsessions/"
+  },
+  "okta-api-token-lifecycle": {
+    "title": "Okta API token lifecycle",
+    "url": "https://help.okta.com/oie/en-us/Content/topics/security/api.htm"
+  },
+  "okta-api-token-lifecycle-2": {
+    "title": "Okta · API token lifecycle",
+    "url": "https://developer.okta.com/docs/guides/create-an-api-token/main/"
+  },
+  "okta-app-sign-in-rules": {
+    "title": "Okta · app sign-in rules",
+    "url": "https://help.okta.com/oie/en-us/Content/topics/identity-engine/policies/about-app-sign-on-policies.htm"
+  },
+  "okta-august-release": {
+    "title": "Okta August release",
+    "url": "https://help.okta.com/oie/en-us/content/topics/releasenotes/archive/oie-relnotes-2025.htm"
+  },
+  "okta-console-mfa": {
+    "title": "Okta · console MFA",
+    "url": "https://help.okta.com/oie/en-us/content/topics/security/mfa/mfa-enable-admins.htm"
+  },
+  "okta-deactivation": {
+    "title": "Okta · deactivation",
+    "url": "https://help.okta.com/oie/en-us/Content/topics/users-groups-profiles/usgp-deactivate-user-account.htm"
+  },
+  "okta-enforcement-history": {
+    "title": "Okta enforcement history",
+    "url": "https://www.okta.com/blog/industry-insights/making-mfa-mandatory-for-securing-the-admin-console-front-door/"
+  },
+  "okta-full-and-partial-universal-logout": {
+    "title": "Okta · Full and partial Universal Logout",
+    "url": "https://help.okta.com/oie/en-us/Content/Topics/apps/oiw/universal-logout-settings.htm"
+  },
+  "okta-help-desk-incidents": {
+    "title": "Okta help desk incidents",
+    "url": "https://sec.okta.com/articles/2023/08/cross-tenant-impersonation-prevention-and-detection/"
+  },
+  "okta-help-desk-permissions": {
+    "title": "Help Desk permissions",
+    "url": "https://help.okta.com/oie/en-us/Content/Topics/security/administrators-help-desk-admin.htm"
+  },
+  "okta-identity-engine-2026-05-0": {
+    "title": "Okta · Identity Engine 2026.05.0",
+    "url": "https://help.okta.com/OIE/en-us/content/topics/releasenotes/archive/oie-relnotes-2026.htm"
+  },
+  "okta-inbound-federation": {
+    "title": "Okta inbound federation",
+    "url": "https://help.okta.com/oie/en-us/content/topics/security/idp-inbound-saml-reference.htm"
+  },
+  "okta-launch-coverage": {
+    "title": "Okta · launch coverage",
+    "url": "https://www.okta.com/en-sg/blog/ai/identity-threat-protection-with-okta-ai/"
+  },
+  "okta-legacy-recovery-methods": {
+    "title": "Okta · Legacy recovery methods",
+    "url": "https://help.okta.com/oie/en-us/Content/topics/identity-engine/policies/oamp-edit.htm"
+  },
+  "okta-notification-settings": {
+    "title": "Okta notification settings",
+    "url": "https://help.okta.com/oie/en-us/content/topics/security/security_general.htm"
+  },
+  "okta-passkey-enrollment-and-verification": {
+    "title": "Okta · Passkey enrollment and verification",
+    "url": "https://help.okta.com/oie/en-us/Content/topics/identity-engine/authenticators/passkeys-access-controls.htm"
+  },
+  "okta-product-release": {
+    "title": "Okta · product release",
+    "url": "https://www.okta.com/blog/ai/identity-threat-protection-with-okta-ai-is-generally-available/"
+  },
+  "okta-protected-actions": {
+    "title": "Okta · protected actions",
+    "url": "https://help.okta.com/oie/en-us/content/topics/security/admin-console-protected-actions.htm"
+  },
+  "okta-security-timeline": {
+    "title": "Okta security timeline",
+    "url": "https://sec.okta.com/articles/2025/05/oktas-secure-by-design-pledge-one-year-on/"
+  },
+  "okta-service-app-permissions": {
+    "title": "Service app permissions",
+    "url": "https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/"
+  },
+  "okta-support-incident": {
+    "title": "Okta support incident",
+    "url": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/"
+  },
+  "okta-support-roles": {
+    "title": "Okta support roles",
+    "url": "https://sec.okta.com/articles/2023/09/go-secure-default-custom-admin-roles-it-support-staff/"
+  },
+  "okta-universal-logout": {
+    "title": "Okta · Universal Logout",
+    "url": "https://help.okta.com/oie/en-us/content/topics/itp/universal-logout.htm"
+  },
+  "openai-api-data-controls": {
+    "title": "OpenAI · API data controls",
+    "url": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  "openai-api-project-roles-and-keys": {
+    "title": "OpenAI · API project roles and keys",
+    "url": "https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform"
+  },
+  "openai-api-projects-launch": {
+    "title": "OpenAI · API projects launch",
+    "url": "https://openai.com/index/more-enterprise-grade-features-for-api-customers/"
+  },
+  "openai-app-permissions": {
+    "title": "OpenAI · App permissions",
+    "url": "https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt"
+  },
+  "openai-business-membership": {
+    "title": "OpenAI · Business membership",
+    "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq"
+  },
+  "openai-business-release-notes": {
+    "title": "OpenAI · Business release notes",
+    "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
+  },
+  "openai-business-sso-exemptions": {
+    "title": "OpenAI · Business SSO exemptions",
+    "url": "https://help.openai.com/en/articles/11489188-setting-up-single-sign-on-sso-for-chatgpt-business"
+  },
+  "openai-chat-deletion-and-archival": {
+    "title": "OpenAI · Chat deletion and archival",
+    "url": "https://help.openai.com/en/articles/8809935-how-chat-retention-works-in-chatgpt"
+  },
+  "openai-chatgpt-release-notes": {
+    "title": "OpenAI · ChatGPT release notes",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  "openai-chatgpt-tools-and-codex": {
+    "title": "OpenAI · ChatGPT tools and Codex",
+    "url": "https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt"
+  },
+  "openai-connected-accounts": {
+    "title": "OpenAI · Connected accounts",
+    "url": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt"
+  },
+  "openai-connected-apps": {
+    "title": "OpenAI · Connected apps",
+    "url": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt"
+  },
+  "openai-enterprise-launch": {
+    "title": "OpenAI · Enterprise launch",
+    "url": "https://openai.com/index/introducing-chatgpt-enterprise/"
+  },
+  "openai-enterprise-privacy": {
+    "title": "OpenAI · Enterprise privacy",
+    "url": "https://openai.com/enterprise-privacy/"
+  },
+  "openai-enterprise-release-notes": {
+    "title": "OpenAI · Enterprise release notes",
+    "url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes"
+  },
+  "openai-enterprise-roles": {
+    "title": "OpenAI · Enterprise roles",
+    "url": "https://help.openai.com/en/articles/8266401-managing-members-workspace-roles-and-seats-in-chatgpt-enterprise-and-edu"
+  },
+  "openai-history-control-launch": {
+    "title": "OpenAI · History control launch",
+    "url": "https://openai.com/index/new-ways-to-manage-your-data-in-chatgpt/"
+  },
+  "openai-local-access-and-workspace-roles": {
+    "title": "OpenAI · Local access and workspace roles",
+    "url": "https://learn.chatgpt.com/docs/enterprise/cloud-local-access"
+  },
+  "openai-mcp-support": {
+    "title": "OpenAI · MCP support",
+    "url": "https://openai.com/index/new-tools-and-features-in-the-responses-api/"
+  },
+  "openai-member-removal": {
+    "title": "OpenAI · Member removal",
+    "url": "https://help.openai.com/en/articles/8266418-data-retention-when-a-member-is-removed-from-a-workspace"
+  },
+  "openai-memory-and-prior-chats": {
+    "title": "OpenAI · Memory and prior chats",
+    "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt"
+  },
+  "openai-memory-in-business": {
+    "title": "OpenAI · Memory in Business",
+    "url": "https://help.openai.com/en/articles/9295112-memory-faq-business-version"
+  },
+  "openai-memory-rollout": {
+    "title": "OpenAI · Memory rollout",
+    "url": "https://openai.com/index/memory-and-new-controls-for-chatgpt/"
+  },
+  "openai-model-improvement-terms": {
+    "title": "OpenAI · Model improvement terms",
+    "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  "openai-personal-data-controls": {
+    "title": "OpenAI · Personal data controls",
+    "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+  },
+  "openai-product-sign-in-policies": {
+    "title": "OpenAI · Product sign-in policies",
+    "url": "https://help.openai.com/en/articles/9534785-single-sign-on-sso-setup-for-openai-products"
+  },
+  "openai-project-sharing": {
+    "title": "OpenAI · Project sharing",
+    "url": "https://help.openai.com/en/articles/10169521"
+  },
+  "openai-remote-mcp-approvals": {
+    "title": "OpenAI · Remote MCP approvals",
+    "url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+  },
+  "openai-responses-api-launch": {
+    "title": "OpenAI · Responses API launch",
+    "url": "https://openai.com/index/new-tools-for-building-agents/"
+  },
+  "openai-sandbox-and-action-approval": {
+    "title": "OpenAI · Sandbox and action approval",
+    "url": "https://learn.chatgpt.com/docs/sandboxing"
+  },
+  "openai-shared-links": {
+    "title": "OpenAI · Shared links",
+    "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt"
+  },
+  "openai-team-launch": {
+    "title": "OpenAI · Team launch",
+    "url": "https://openai.com/index/introducing-chatgpt-team/"
+  },
+  "openai-workspace-app-defaults": {
+    "title": "OpenAI · Workspace app defaults",
+    "url": "https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps"
+  },
+  "openai-workspace-wide-sharing-controls": {
+    "title": "OpenAI · Workspace-wide sharing controls",
+    "url": "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business"
+  },
+  "win-cis-18-6-2": {
+    "title": "CIS §18.6.2",
+    "url": "https://www.cisecurity.org/-/jssmedia/Project/cisecurity/cisecurity/data/media/files/uploads/2017/04/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v220.pdf#page=444"
+  },
+  "win-credential-guard-requirements": {
+    "title": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-requirements"
+  },
+  "win-microsoft-22h2-eligibility-auditing-and-verification": {
+    "title": "Microsoft · 22H2 eligibility, auditing and verification",
+    "url": "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"
+  },
+  "win-microsoft-antivirus-modes": {
+    "title": "Microsoft · Antivirus modes",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility"
+  },
+  "win-microsoft-app-control": {
+    "title": "Microsoft App Control",
+    "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol-and-applocker-overview"
+  },
+  "win-microsoft-asr-deployment": {
+    "title": "Microsoft · ASR deployment",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-deployment"
+  },
+  "win-microsoft-asr-reference": {
+    "title": "Microsoft · ASR reference",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference"
+  },
+  "win-microsoft-bitlocker-self-service-and-tenant-restrictions": {
+    "title": "Microsoft · BitLocker self-service and tenant restrictions",
+    "url": "https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows"
+  },
+  "win-microsoft-cached-domain-sign-in": {
+    "title": "Microsoft · Cached domain sign-in",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/cached-domain-logon-information"
+  },
+  "win-microsoft-credential-guard": {
+    "title": "Microsoft · Credential Guard",
+    "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/"
+  },
+  "win-microsoft-credential-guard-and-uefi-lock": {
+    "title": "Microsoft · Credential Guard and UEFI lock",
+    "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure?tabs=intune"
+  },
+  "win-microsoft-credential-protection": {
+    "title": "Microsoft · Credential protection",
+    "url": "https://support.microsoft.com/en-us/security/microsoft-security-advisory-update-to-improve-credentials-protection-and-management-may-13-2014"
+  },
+  "win-microsoft-defender": {
+    "title": "Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview"
+  },
+  "win-microsoft-defender-history": {
+    "title": "Microsoft · Defender history",
+    "url": "https://www.microsoft.com/en-us/security/blog/2013/11/14/windows-defender-and-microsoft-security-essentials-which-one-do-i-need/"
+  },
+  "win-microsoft-defender-policy": {
+    "title": "Microsoft · Defender policy",
+    "url": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender#attacksurfacereductionrules"
+  },
+  "win-microsoft-device-encryption": {
+    "title": "Microsoft device encryption",
+    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/"
+  },
+  "win-microsoft-device-security-and-lsa-activation": {
+    "title": "Microsoft · Device security and LSA activation",
+    "url": "https://support.microsoft.com/en-us/windows/security/windows-security/device-security-in-the-windows-security-app"
+  },
+  "win-microsoft-enforcement-modes": {
+    "title": "Microsoft enforcement modes",
+    "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create"
+  },
+  "win-microsoft-entra-device-and-user-disablement": {
+    "title": "Microsoft · Entra device and user disablement",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/devices/faq"
+  },
+  "win-microsoft-existing-devices-and-effective-hvci-status": {
+    "title": "Microsoft · Existing devices and effective HVCI status",
+    "url": "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity"
+  },
+  "win-microsoft-help-desk-process": {
+    "title": "Microsoft help desk process",
+    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process"
+  },
+  "win-microsoft-hvci-rollout-and-earlier-settings": {
+    "title": "Microsoft · HVCI rollout and earlier settings",
+    "url": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/expanding-memory-integrity-protection-across-windows-devices/4551984"
+  },
+  "win-microsoft-lan-manager-policy": {
+    "title": "Microsoft LAN Manager policy",
+    "url": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-LocalPoliciesSecurityOptions"
+  },
+  "win-microsoft-laps-migration": {
+    "title": "Microsoft · LAPS migration",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-migration"
+  },
+  "win-microsoft-laps-support": {
+    "title": "Microsoft · LAPS support",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+  },
+  "win-microsoft-legacy-emulation": {
+    "title": "Microsoft · Legacy emulation",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-legacy"
+  },
+  "win-microsoft-lsa-protection-and-uefi-lock": {
+    "title": "Microsoft · LSA protection and UEFI lock",
+    "url": "https://learn.microsoft.com/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"
+  },
+  "win-microsoft-lsa-protection-on-windows-11": {
+    "title": "Microsoft · LSA protection on Windows 11",
+    "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/lsa-protection"
+  },
+  "win-microsoft-managed-installer-tracking": {
+    "title": "Microsoft · Managed installer tracking",
+    "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/configure-authorized-apps-deployed-with-a-managed-installer"
+  },
+  "win-microsoft-managed-installer-trust": {
+    "title": "Microsoft · Managed installer trust",
+    "url": "https://learn.microsoft.com/windows/security/application-security/application-control/app-control-for-business/design/configure-authorized-apps-deployed-with-a-managed-installer"
+  },
+  "win-microsoft-managing-windows-laps-with-intune": {
+    "title": "Microsoft · Managing Windows LAPS with Intune",
+    "url": "https://learn.microsoft.com/intune/intune-service/protect/windows-laps-policy"
+  },
+  "win-microsoft-memory-integrity-on-clean-installs": {
+    "title": "Microsoft · Memory integrity on clean installs",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-hvci-enablement"
+  },
+  "win-microsoft-ntlm-guidance": {
+    "title": "Microsoft NTLM guidance",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/audit-domain-controller-ntlmv1"
+  },
+  "win-microsoft-ntlmv1-derived-credentials-and-october-enforcem": {
+    "title": "Microsoft · NTLMv1-derived credentials and October enforcement",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/08/upcoming-changes-to-ntlmv1-in-windows-11-version-24h2-and-windows-server-2025"
+  },
+  "win-microsoft-october-28-rollout-confirmation": {
+    "title": "Microsoft · October 28 rollout confirmation",
+    "url": "https://techcommunity.microsoft.com/blog/winhec-online-blog/driver-quality-initiative-end-of-year-update/4584202"
+  },
+  "win-microsoft-on-lateral-movement": {
+    "title": "Microsoft on lateral movement",
+    "url": "https://www.microsoft.com/en-us/security/blog/2022/10/26/how-to-prevent-lateral-movement-attacks-using-microsoft-365-defender/"
+  },
+  "win-microsoft-policy-defaults": {
+    "title": "Microsoft policy defaults",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings"
+  },
+  "win-microsoft-policy-reference": {
+    "title": "Microsoft policy reference",
+    "url": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-defender#enablecontrolledfolderaccess"
+  },
+  "win-microsoft-recovery-key-guide": {
+    "title": "Microsoft recovery key guide",
+    "url": "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key"
+  },
+  "win-microsoft-recovery-planning": {
+    "title": "Microsoft recovery planning",
+    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"
+  },
+  "win-microsoft-removed-features": {
+    "title": "Microsoft · Removed features",
+    "url": "https://learn.microsoft.com/en-us/windows/whats-new/removed-features"
+  },
+  "win-microsoft-smb-signing": {
+    "title": "Microsoft · SMB signing",
+    "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing"
+  },
+  "win-microsoft-support-impersonation": {
+    "title": "Microsoft · support impersonation",
+    "url": "https://www.microsoft.com/en-us/security/blog/2024/05/15/threat-actors-misusing-quick-assist-in-social-engineering-attacks-leading-to-ransomware/"
+  },
+  "win-microsoft-tamper-protection": {
+    "title": "Microsoft · Tamper protection",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-windows-configure"
+  },
+  "win-microsoft-tamper-protection-rollout": {
+    "title": "Microsoft · Tamper protection rollout",
+    "url": "https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/tamper-protection-in-microsoft-defender-atp/389571"
+  },
+  "win-microsoft-windows-10-versions": {
+    "title": "Microsoft · Windows 10 versions",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education"
+  },
+  "win-microsoft-windows-11-release-dates": {
+    "title": "Microsoft · Windows 11 release dates",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education"
+  },
+  "win-microsoft-windows-8-lifecycle": {
+    "title": "Microsoft · Windows 8 lifecycle",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-8"
+  },
+  "win-powershell-team": {
+    "title": "PowerShell team",
+    "url": "https://devblogs.microsoft.com/powershell/windows-powershell-2-0-deprecation/"
+  },
+  "win-quick-assist-access": {
+    "title": "Quick Assist access",
+    "url": "https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist"
+  },
+  "win-quick-assist-rollout": {
+    "title": "Quick Assist rollout",
+    "url": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/try-an-improved-quick-assist-experience/3696459"
+  },
+  "win-remote-desktop-permissions": {
+    "title": "Remote Desktop permissions",
+    "url": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access"
+  },
+  "win-windows-10-overview": {
+    "title": "Windows 10 overview",
+    "url": "https://learn.microsoft.com/en-us/shows/taste-of-premier/windows-10-credential-guard"
+  },
+  "win-windows-11-version-comparison": {
+    "title": "Windows 11 version comparison",
+    "url": "https://safeguard.sh/resources/blog/windows-11-version-history-21h2-to-25h2-security-changes-in-every-release"
+  },
+  "win-windows-8-1-now-available": {
+    "title": "Release date",
+    "url": "https://blogs.windows.com/windowsexperience/2013/10/17/windows-8-1-now-available/"
+  },
+  "win-windows-and-active-directory": {
+    "title": "Windows and Active Directory",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows/2024/02/latest-windows-hardening-guidance-and-key-dates"
+  },
+  "win-windows-server-release-info": {
+    "title": "Release date",
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
+  },
+  "workspace-google-access-checker": {
+    "title": "Google · Access Checker",
+    "url": "https://workspaceupdates.googleblog.com/2018/04/smarter-sharing-of-files-with-updated.html"
+  },
+  "workspace-google-admin-2sv-announcement": {
+    "title": "Google · admin 2SV announcement",
+    "url": "https://workspaceupdates.googleblog.com/2023/12/release-notes-12-15-2023.html"
+  },
+  "workspace-google-admin-enforcement": {
+    "title": "Google · admin enforcement",
+    "url": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins"
+  },
+  "workspace-google-administrator-routing": {
+    "title": "Google · administrator routing",
+    "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/redirect-or-forward-gmail-messages-to-another-user"
+  },
+  "workspace-google-app-access-and-revocation": {
+    "title": "Google · app access and revocation",
+    "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data"
+  },
+  "workspace-google-app-access-controls": {
+    "title": "Google · app access controls",
+    "url": "https://workspaceupdates.googleblog.com/2019/11/manage-app-access-gsuite-data.html"
+  },
+  "workspace-google-automatic-forwarding": {
+    "title": "Google · automatic forwarding",
+    "url": "https://knowledge.workspace.google.com/admin/gmail/let-users-automatically-forward-their-own-gmail-emails"
+  },
+  "workspace-google-delegation-approvals": {
+    "title": "Google · delegation approvals",
+    "url": "https://workspaceupdates.googleblog.com/2024/08/multi-party-approvals-for-domain-wide-delegation-actions.html"
+  },
+  "workspace-google-delegation-safeguards": {
+    "title": "Google · delegation safeguards",
+    "url": "https://knowledge.workspace.google.com/admin/apps/domain-wide-delegation-best-practices"
+  },
+  "workspace-google-domain-wide-delegation": {
+    "title": "Google · domain-wide delegation",
+    "url": "https://knowledge.workspace.google.com/admin/apps/control-api-access-with-domain-wide-delegation"
+  },
+  "workspace-google-drive-migration": {
+    "title": "Google · Drive migration",
+    "url": "https://workspaceupdates.googleblog.com/2026/04/migration-update-on-restricted-access-items.html"
+  },
+  "workspace-google-existing-group-membership": {
+    "title": "Google · existing group membership",
+    "url": "https://knowledge.workspace.google.com/admin/groups/changes-to-internal-and-external-classifications-in-google-groups"
+  },
+  "workspace-google-external-sharing": {
+    "title": "Google · external sharing",
+    "url": "https://knowledge.workspace.google.com/admin/drive/manage-external-sharing-for-your-organization"
+  },
+  "workspace-google-folder-inheritance": {
+    "title": "Google · folder inheritance",
+    "url": "https://support.google.com/drive/answer/7166529?hl=en"
+  },
+  "workspace-google-folder-sharing-rollout": {
+    "title": "Google · folder sharing rollout",
+    "url": "https://workspaceupdates.googleblog.com/2023/02/allow-disallow-content-managers-share-folders-default-setting.html"
+  },
+  "workspace-google-forwarding-controls": {
+    "title": "Google · forwarding controls",
+    "url": "https://workspaceupdates.googleblog.com/2012/04/new-control-panel-feature.html"
+  },
+  "workspace-google-general-access-defaults": {
+    "title": "Google · general access defaults",
+    "url": "https://knowledge.workspace.google.com/admin/drive/set-general-access-sharing-options-for-your-organization"
+  },
+  "workspace-google-gmail-identity-checks": {
+    "title": "Google · Gmail identity checks",
+    "url": "https://workspaceupdates.googleblog.com/2023/08/stronger-protections-for-sensitive-gmail-actions.html"
+  },
+  "workspace-google-groups-rollout-and-api-changes": {
+    "title": "Google · Groups rollout and API changes",
+    "url": "https://workspaceupdates.googleblog.com/2026/06/stricter-classifications-for-google-groups-to-enhance-data-security-and-privacy.html"
+  },
+  "workspace-google-legacy-app-controls": {
+    "title": "Google · legacy app controls",
+    "url": "https://workspaceupdates.googleblog.com/2015/09/block-access-to-less-secure_15.html"
+  },
+  "workspace-google-multi-party-approval": {
+    "title": "Google · multi-party approval",
+    "url": "https://knowledge.workspace.google.com/admin/security/multi-party-approval-for-sensitive-actions"
+  },
+  "workspace-google-multiple-sso-profiles": {
+    "title": "Google · multiple SSO profiles",
+    "url": "https://workspaceupdates.googleblog.com/2022/05/sso-profiles-for-multiple-3p-identity-providers.html"
+  },
+  "workspace-google-new-customer-defaults": {
+    "title": "Google · new customer defaults",
+    "url": "https://knowledge.workspace.google.com/reseller/workspace/customers/add-a-customer"
+  },
+  "workspace-google-password-only-access": {
+    "title": "Google · password-only access",
+    "url": "https://knowledge.workspace.google.com/admin/apps/control-access-to-less-secure-apps"
+  },
+  "workspace-google-post-sso-verification": {
+    "title": "Google · post-SSO verification",
+    "url": "https://knowledge.workspace.google.com/admin/security/protect-google-workspace-accounts-with-security-challenges"
+  },
+  "workspace-google-preserving-departing-users-data": {
+    "title": "Google · preserving departing users’ data",
+    "url": "https://knowledge.workspace.google.com/admin/vault/preserve-data-for-users-who-leave-your-organization"
+  },
+  "workspace-google-recovery-rollout": {
+    "title": "Google · recovery rollout",
+    "url": "https://workspaceupdates.googleblog.com/2020/01/password-recovery-for-gsuite-super-admins.html"
+  },
+  "workspace-google-reseller-access-and-revocation": {
+    "title": "Google · reseller access and revocation",
+    "url": "https://knowledge.workspace.google.com/admin/billing/change-a-resellers-access-to-your-admin-console"
+  },
+  "workspace-google-restoring-drive-files": {
+    "title": "Google · restoring Drive files",
+    "url": "https://knowledge.workspace.google.com/admin/drive/recover-deleted-files-and-folders-for-drive-users"
+  },
+  "workspace-google-retention-rules-and-holds": {
+    "title": "Google · retention rules and holds",
+    "url": "https://knowledge.workspace.google.com/vault/retention/how-retention-works"
+  },
+  "workspace-google-revised-cutoff": {
+    "title": "Google · revised cutoff",
+    "url": "https://workspaceupdates.googleblog.com/2023/09/winding-down-google-sync-and-less-secure-apps-support.html"
+  },
+  "workspace-google-revoking-app-passwords": {
+    "title": "Google · Revoking app passwords",
+    "url": "https://support.google.com/accounts/answer/185833"
+  },
+  "workspace-google-saml-verification-launch": {
+    "title": "Google · SAML verification launch",
+    "url": "https://workspaceupdates.googleblog.com/2019/09/use-google-2-step-verification-with-3rd-party-identity.html"
+  },
+  "workspace-google-session-limits-and-exceptions": {
+    "title": "Google · session limits and exceptions",
+    "url": "https://knowledge.workspace.google.com/admin/security/set-session-length-for-google-services"
+  },
+  "workspace-google-setting-up-vault": {
+    "title": "Google · setting up Vault",
+    "url": "https://knowledge.workspace.google.com/admin/vault/set-up-vault-for-your-organization"
+  },
+  "workspace-google-shared-drive-controls": {
+    "title": "Google · shared drive controls",
+    "url": "https://knowledge.workspace.google.com/admin/drive/manage-shared-drives-as-an-admin"
+  },
+  "workspace-google-sign-in-cookie-reset": {
+    "title": "Google · sign-in cookie reset",
+    "url": "https://knowledge.workspace.google.com/admin/security/manage-a-users-security-settings"
+  },
+  "workspace-google-super-admin-recovery": {
+    "title": "Google · super admin recovery",
+    "url": "https://knowledge.workspace.google.com/admin/users/allow-super-administrators-to-recover-their-password"
+  },
+  "workspace-google-trash-retention": {
+    "title": "Google · trash retention",
+    "url": "https://workspaceupdates.googleblog.com/2020/09/drive-trash-auto-delete-30-days.html"
+  },
+  "workspace-google-vault-retention-rules": {
+    "title": "Google · Vault retention rules",
+    "url": "https://workspaceupdates.googleblog.com/2018/06/google-vault-hangouts-meet-drive-trash.html"
+  },
+  "workspace-google-web-session-controls": {
+    "title": "Google · web session controls",
+    "url": "https://workspaceupdates.googleblog.com/2018/03/control-session-length.html"
+  }
+}

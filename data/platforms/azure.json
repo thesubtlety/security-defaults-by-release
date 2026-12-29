@@ -1,0 +1,822 @@
+{
+  "name": "Azure & Entra",
+  "reviewed": "2026-12-23",
+  "scope": "Entra sign-in defaults follow the tenant and its policies. Azure resource defaults can depend on the portal or deployment API used at creation. A version date identifies the API contract and can precede its release.",
+  "current_label": "Default set by",
+  "initial": "azure-1-3",
+  "periods": {
+    "2017-02-01": {
+      "release": "Azure AD",
+      "context": "Guest access"
+    },
+    "2017-06": {
+      "release": "Storage",
+      "context": "Feature launch"
+    },
+    "2018-07": {
+      "release": "Azure RBAC",
+      "context": "Role inheritance"
+    },
+    "2018-10-19": {
+      "release": "Azure AD",
+      "context": "Log Analytics"
+    },
+    "2019-04": {
+      "release": "2019-04-01",
+      "context": "API version"
+    },
+    "2019-07": {
+      "release": "Lighthouse",
+      "context": "Delegated access"
+    },
+    "2019-08": {
+      "release": "Azure Backup",
+      "context": "VM recovery"
+    },
+    "2019-10": {
+      "release": "Entra ID",
+      "context": "New tenants"
+    },
+    "2020-05-05": {
+      "release": "Azure AD",
+      "context": "Policy testing"
+    },
+    "2020-10-07": {
+      "release": "Azure AD",
+      "context": "Consent policies"
+    },
+    "2021-02": {
+      "release": "Key Vault",
+      "context": "Data permissions"
+    },
+    "2022-01-10": {
+      "release": "Azure AD",
+      "context": "Session checks"
+    },
+    "2023-09": {
+      "release": "Storage",
+      "context": "Azure portal"
+    },
+    "2023-11": {
+      "release": "Storage",
+      "context": "API and tools"
+    },
+    "2023-11-06": {
+      "release": "Entra ID",
+      "context": "Managed policies"
+    },
+    "2023-11-16": {
+      "release": "Azure VNet",
+      "context": "Private subnets"
+    },
+    "2024-07-29": {
+      "release": "Entra ID",
+      "context": "MFA registration"
+    },
+    "2024-10": {
+      "release": "Entra ID",
+      "context": "Phase 1"
+    },
+    "2025-10-01": {
+      "release": "Entra ID",
+      "context": "Phase 2"
+    },
+    "2026-03": {
+      "release": "Key Vault",
+      "context": "Creation default"
+    },
+    "2026-04-01": {
+      "release": "Azure VNet",
+      "context": "Outbound default"
+    },
+    "2026-07-01": {
+      "release": "Entra ID",
+      "context": "Device sign-in"
+    }
+  },
+  "controls": [
+    {
+      "name": "Security defaults",
+      "subtitle": "Microsoft Entra ID",
+      "history": [
+        {
+          "id": "azure-1-0",
+          "when": "2019-10",
+          "kind": "Rollout",
+          "note": "New tenants",
+          "effect": "info",
+          "scope": "New tenants from October 22, 2019 · phased rollout",
+          "what": "Microsoft began rolling out security defaults for tenants created from October 22, 2019. Current defaults include MFA registration and blocking legacy authentication.",
+          "verify": "Check tenant settings directly. An older tenant may use Conditional Access or may have received a later rollout.",
+          "sources": [
+            {
+              "id": "azure-entra-security-defaults",
+              "title": "Microsoft"
+            }
+          ]
+        },
+        {
+          "id": "azure-1-1",
+          "when": "2024-07-29",
+          "kind": "Removed",
+          "note": "14-day grace",
+          "effect": "gain",
+          "scope": "New and existing tenants using security defaults",
+          "what": "Microsoft removed the 14-day window for users to defer MFA registration under security defaults. This change covered both new and existing tenants.",
+          "verify": "Check registration coverage for users who signed in before the change.",
+          "sources": [
+            "azure-entra-security-defaults"
+          ]
+        },
+        {
+          "id": "azure-1-2",
+          "when": "2026-07-01",
+          "kind": "Blocked",
+          "note": "Device code flow",
+          "effect": "gain",
+          "scope": "New tenants using security defaults",
+          "what": "Security defaults began blocking device code flow in all newly created tenants. Existing tenants can have different enforcement dates.",
+          "verify": "Confirm the effective policy for devices and tools that rely on device code sign-in.",
+          "sources": [
+            "azure-entra-security-defaults"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-1-3",
+        "kind": "Default on",
+        "note": "New tenants after 24h",
+        "effect": "gain",
+        "scope": "tenant creation date and the tenant’s active sign-in policies",
+        "what": "New tenants start with security defaults enabled and a 24-hour setup period. Existing tenants can use security defaults, custom Conditional Access or neither.",
+        "change": "Users no longer have a 14-day MFA registration deferral. New tenants using security defaults block device code flow from July 1, 2026. Check older tenants separately.",
+        "revoke": "Existing sign-ins can outlast activation. Revoke sessions so previously authenticated users must sign in and register.",
+        "verify": "Check the active tenant setting and confirm which policies require MFA and block legacy authentication.",
+        "sources": [
+          "azure-entra-security-defaults"
+        ]
+      }
+    },
+    {
+      "name": "Conditional Access",
+      "subtitle": "Coverage and exclusions",
+      "history": [
+        {
+          "id": "azure-10-0",
+          "when": "2020-05-05",
+          "kind": "Available",
+          "note": "Report-only",
+          "effect": "info",
+          "scope": "Conditional Access · policy simulation",
+          "what": "Microsoft made report-only mode generally available for Conditional Access. Administrators could inspect the effect of a proposed policy in sign-in logs before enforcing it.",
+          "verify": "Compare the policy’s report-only results with the controls enforced at sign-in.",
+          "sources": [
+            "azure-microsoft-report-only-release"
+          ]
+        },
+        {
+          "id": "azure-10-2",
+          "when": "2023-11-06",
+          "kind": "Announced",
+          "note": "Managed rules",
+          "effect": "info",
+          "scope": "Eligible tenants · First rollout of Microsoft-managed Conditional Access",
+          "what": "Microsoft announced policies that would start in report-only mode and later turn on automatically. The initial rollout allowed 90 days for review.",
+          "verify": "Check the current activation notice for your tenant. Later policies can have a shorter review window.",
+          "sources": [
+            "azure-microsoft-initial-managed-policy-rollout",
+            "azure-microsoft-microsoft-managed-policies-and-enforcement"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-10-1",
+        "kind": "By policy",
+        "note": "Managed rules can turn on",
+        "effect": "check",
+        "scope": "policy owner, rollout schedule and assignments in eligible Entra tenants",
+        "what": "Custom report-only policies record results without enforcing them. In eligible tenants, Microsoft-managed policies can start in report-only and turn on automatically.",
+        "change": "Microsoft normally enables these policies after at least 30 days, sometimes sooner. Check the tenant notice and any exclusions, which override inclusion within a policy.",
+        "revoke": "An application can keep its own session after Entra access ends. Check application sign-out separately.",
+        "verify": "Check policy owner, mode, exclusions and effective dates. For device requirements, verify Intune assignments. Devices without a compliance policy can count as compliant.",
+        "sources": [
+          "azure-entra-identity-assignments",
+          "azure-entra-report-only-mode",
+          "azure-entra-security-defaults",
+          "azure-intune-compliance-defaults",
+          "ad-microsoft-session-revocation",
+          "azure-microsoft-microsoft-managed-policies-and-enforcement"
+        ]
+      }
+    },
+    {
+      "name": "Session revocation",
+      "subtitle": "Tokens and app sessions",
+      "history": [
+        {
+          "id": "azure-cae-ga",
+          "when": "2022-01-10",
+          "kind": "Available",
+          "note": "Early revocation",
+          "effect": "info",
+          "what": "Microsoft announced general availability of continuous access evaluation (CAE). Supported services could reject a token before expiry after a critical event such as account disablement.",
+          "verify": "Check both the client and the resource for CAE support.",
+          "sources": [
+            "azure-cae-release",
+            "azure-cae"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-session-current",
+        "kind": "By client",
+        "note": "Revocation coverage",
+        "effect": "check",
+        "scope": "tenant policy, client and resource support, and who issued the session",
+        "what": "Continuous access evaluation (CAE) starts on for new tenants. Supported services can reject tokens after account disablement or refresh token revocation. Critical events can take up to 15 minutes to propagate.",
+        "change": "Tenants that limited or disabled CAE during preview can retain exclusions. Clients without coverage can keep using issued access tokens until expiry.",
+        "revoke": "Entra cannot directly end a session cookie issued by an application. Check the app’s own sign-out and deprovisioning behavior.",
+        "verify": "Check the Is CAE Token filter in sign-in logs for each client and resource. Confirm that existing application sessions actually end.",
+        "sources": [
+          "azure-cae",
+          "ad-microsoft-session-revocation",
+          "azure-cae-logs"
+        ]
+      }
+    },
+    {
+      "name": "Management MFA",
+      "subtitle": "Azure management access",
+      "history": [
+        {
+          "id": "azure-5-0",
+          "when": "2024-10",
+          "kind": "Rollout",
+          "note": "Admin portals",
+          "effect": "gain",
+          "what": "Microsoft began phasing in MFA for users of the Azure portal and the Entra and Intune admin centers, including read operations.",
+          "verify": "Check the actual management applications and tenant rollout separately from tenant security defaults.",
+          "sources": [
+            "azure-microsoft-mfa-rollout"
+          ]
+        },
+        {
+          "id": "azure-5-1",
+          "when": "2025-10-01",
+          "kind": "Expanded",
+          "note": "Management writes",
+          "effect": "gain",
+          "what": "Microsoft began extending MFA to user accounts performing creates, updates or deletions through Azure command-line tools, automation tools, mobile and REST interfaces. Phase 2 excludes reads.",
+          "verify": "Identify automation still relying on human user accounts and which operations require MFA.",
+          "sources": [
+            "azure-microsoft-mfa-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-5-2",
+        "kind": "Check setup",
+        "note": "Workloads excluded",
+        "effect": "check",
+        "scope": "the sign-in identity, management interface and operation",
+        "what": "Azure management MFA covers human users. Portal enforcement includes reads. The second phase covers writes through tools such as Azure CLI and REST. Managed identities and service principals use separate credentials.",
+        "change": "When portal or command-line MFA enforcement expands, separately inventory automation using certificates, secrets or managed identities.",
+        "revoke": "Deactivating an app registration prevents new tokens. Existing tokens remain valid until expiry, and permissions are preserved.",
+        "verify": "Identify automation still using a human identity and review grants and credentials for application identities.",
+        "sources": [
+          "azure-microsoft-mfa-rollout",
+          "azure-microsoft-app-deactivation",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    },
+    {
+      "name": "App assignment",
+      "subtitle": "Who can sign in",
+      "history": [],
+      "current": {
+        "id": "azure-13-0",
+        "kind": "Open to tenant",
+        "note": "Assignment optional",
+        "effect": "risk",
+        "scope": "whether the enterprise application requires user assignment",
+        "what": "By default, any authenticated tenant user can sign in to the application. Consent and the application’s own permissions still determine which data they can use.",
+        "change": "Requiring assignment can interrupt existing users who relied on broad access. Review prior user and group assignments.",
+        "revoke": "Removing a direct assignment can leave access through a group. Check application sessions and local sign-in separately.",
+        "verify": "Use an unassigned test user. Check both sign-in and actual access inside the application, including any local account.",
+        "sources": [
+          "azure-microsoft-restrict-sign-in-by-assignment"
+        ]
+      }
+    },
+    {
+      "name": "OAuth app consent",
+      "subtitle": "Enterprise applications",
+      "history": [
+        {
+          "id": "azure-6-0",
+          "when": "2020-10-07",
+          "kind": "Available",
+          "note": "Publisher checks",
+          "effect": "info",
+          "what": "Microsoft made publisher verification and app consent policies generally available. Administrators could restrict user consent by publisher and requested permissions.",
+          "verify": "Check who can grant an application access and which permissions require administrator review.",
+          "sources": [
+            "azure-microsoft-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-6-1",
+        "kind": "Check setup",
+        "note": "Prior grants persist",
+        "effect": "check",
+        "scope": "the tenant’s user consent policy when an app requests access",
+        "what": "New tenants use Microsoft’s managed consent policy. It restricts user approval for sensitive permissions such as reading mail or all files, with a separate default exception for selected mail clients.",
+        "change": "Policy changes affect future consent requests. Earlier permissions granted by users or administrators remain in place.",
+        "revoke": "When an app owner leaves, review organization-wide permissions and revoke unused grants on the enterprise application.",
+        "verify": "Check which consent policies apply and compare sensitive permissions with each integration’s business purpose.",
+        "sources": [
+          "azure-microsoft-consent-changes",
+          "azure-microsoft-grant-review",
+          "azure-microsoft-consent-policy-exceptions"
+        ]
+      }
+    },
+    {
+      "name": "Guest invitations",
+      "subtitle": "Entra B2B collaboration",
+      "history": [
+        {
+          "id": "azure-12-0",
+          "when": "2017-02-01",
+          "kind": "Expanded",
+          "note": "Self-service",
+          "effect": "info",
+          "scope": "Azure AD B2B preview · Managed groups and apps",
+          "what": "Microsoft added self-service invitations for users managing eligible groups and applications. Invitations could originate outside the directory administration team.",
+          "verify": "Identify app and group owners who can invite external collaborators.",
+          "sources": [
+            "azure-microsoft-b2b-invitation-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-12-1",
+        "kind": "Allowed",
+        "note": "Guests can invite guests",
+        "effect": "risk",
+        "scope": "the tenant’s guest invitation policy and domain restrictions",
+        "what": "All users, including B2B guests, can invite external users by default. Actual access depends on the resources shared with each guest.",
+        "change": "A blocked domain prevents redemption of pending invitations. Guests who already accepted are outside that invitation rule.",
+        "revoke": "Remove existing guest access and check active sessions in partner-facing applications after the contract ends.",
+        "verify": "Check who can invite guests, which domains are allowed and what a newly invited guest can access.",
+        "sources": [
+          "azure-microsoft-external-collaboration-settings",
+          "azure-microsoft-b2b-collaboration",
+          "azure-microsoft-domain-restrictions",
+          "ad-microsoft-session-revocation"
+        ]
+      }
+    },
+    {
+      "name": "Partner delegation",
+      "subtitle": "Provider management",
+      "history": [
+        {
+          "id": "azure-8-0",
+          "when": "2019-07",
+          "kind": "Introduced",
+          "note": "Provider roles",
+          "effect": "info",
+          "what": "Azure Lighthouse introduced cross-tenant management. Customers can assign service providers roles over selected subscriptions or resource groups.",
+          "verify": "Confirm the provider tenant, resource scope and authority the agreement actually requires.",
+          "sources": [
+            "azure-lighthouse-launch",
+            "azure-removing-provider-access"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-8-1",
+        "kind": "Check setup",
+        "note": "Provider exits",
+        "effect": "check",
+        "scope": "Azure Lighthouse roles and delegated subscriptions or resource groups",
+        "what": "Azure Lighthouse lets a provider administer delegated scopes using identities from its own tenant. The assigned roles and scope determine its access.",
+        "change": "When a provider changes its delegation, compare previous subscriptions and resource groups with those in the replacement agreement.",
+        "revoke": "Removing the Lighthouse delegation ends that grant. Review independent partner relationships, guest accounts and application identities.",
+        "verify": "Identify each external provider and confirm the business owner, authorized roles and resource scope.",
+        "sources": [
+          "azure-removing-provider-access",
+          "azure-microsoft-provider-trust-review",
+          "azure-microsoft-delegated-provider-access"
+        ]
+      }
+    },
+    {
+      "name": "Privileged roles",
+      "subtitle": "Inheritance and elevation",
+      "history": [
+        {
+          "id": "azure-7-0",
+          "when": "2018-07",
+          "kind": "Available",
+          "note": "Inherited roles",
+          "effect": "info",
+          "what": "Azure management groups became generally available. A role assigned to a management group can give access across the subscriptions below it.",
+          "verify": "Check what authority a subscription inherits when it joins or changes management groups.",
+          "sources": [
+            "azure-management-groups-launch",
+            "azure-role-inheritance"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-7-1",
+        "kind": "By scope",
+        "note": "Elevation can persist",
+        "effect": "check",
+        "scope": "role scope, inheritance and any explicit elevation to the Azure root",
+        "what": "Entra Global Administrator alone grants no Azure resource role. Explicit elevation grants User Access Administrator at root scope, allowing role assignments across subscriptions.",
+        "change": "Making one role eligible for temporary activation leaves separate group grants and inherited roles in place.",
+        "revoke": "Deactivating Global Administrator in Privileged Identity Management (PIM) leaves the separate root assignment in place. Remove elevation before deactivating.",
+        "verify": "Review root and parent assignments alongside subscription roles. Confirm the elevated assignment is gone after a recovery or support task.",
+        "sources": [
+          "azure-role-inheritance",
+          "azure-microsoft-role-guidance",
+          "azure-microsoft-removing-inherited-access",
+          "azure-microsoft-global-administrator-elevation-and-removal"
+        ]
+      }
+    },
+    {
+      "name": "Key Vault access",
+      "subtitle": "Secrets, keys and certificates",
+      "history": [
+        {
+          "id": "azure-15-0",
+          "when": "2021-02",
+          "kind": "Available",
+          "note": "Vault RBAC",
+          "effect": "info",
+          "scope": "Key Vault · Access to stored data",
+          "what": "Azure role-based access control (RBAC) became generally available for keys, certificates and secrets. Vaults using access policies could continue to use them.",
+          "verify": "Check the permission model on the vault itself. The ability to manage a vault and the ability to read a secret are separate.",
+          "sources": [
+            "azure-microsoft-key-vault-release-history",
+            "azure-microsoft-contributor-rights-under-access-policies"
+          ]
+        },
+        {
+          "id": "azure-15-1",
+          "when": "2026-03",
+          "kind": "New default",
+          "note": "RBAC on create",
+          "effect": "gain",
+          "scope": "Key Vault management API 2026-02-01 and later · Creation only",
+          "what": "Microsoft documented a new default for vaults created with API 2026-02-01 and later. Like the portal, it selects RBAC when the caller omits the access model.",
+          "verify": "Check the API version in each template. Updating a vault through a newer API leaves the existing permission model in place.",
+          "sources": [
+            "azure-microsoft-key-vault-release-history",
+            "azure-microsoft-default-access-model-by-api-version",
+            "azure-microsoft-earlier-api-defaults"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-15-2",
+        "kind": "By API",
+        "note": "Older vaults can differ",
+        "effect": "check",
+        "scope": "the vault’s creation method, API version and saved permission model",
+        "what": "The portal and API 2026-02-01 or later default new vaults to RBAC. Older templates can default to access policies, which let Contributors grant themselves access to secrets.",
+        "change": "Updates preserve the existing model. Switching to RBAC invalidates access policy permissions. Assign equivalent roles first to avoid breaking workloads.",
+        "revoke": "Removing one grant can leave inherited access. Under access policies, someone who can edit the vault can restore their own access.",
+        "verify": "Check the saved model on old and new vaults. Compare who can change permissions with who can read secrets.",
+        "sources": [
+          "azure-microsoft-default-access-model-by-api-version",
+          "azure-microsoft-earlier-api-defaults",
+          "azure-microsoft-contributor-rights-under-access-policies",
+          "azure-microsoft-changing-the-permission-model"
+        ]
+      }
+    },
+    {
+      "name": "Backup recovery",
+      "subtitle": "Azure Backup vaults",
+      "history": [
+        {
+          "id": "azure-9-0",
+          "when": "2019-08",
+          "kind": "Available",
+          "note": "Soft delete",
+          "effect": "gain",
+          "what": "Azure Backup introduced a 14-day recovery window for deleted virtual machine backups. This protected backup data after deletion.",
+          "verify": "Check which virtual machines have a usable recovery point.",
+          "sources": [
+            "azure-vm-backup-launch",
+            "azure-vm-backup-recovery"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-9-1",
+        "kind": "Enforced",
+        "note": "14 days by default",
+        "effect": "gain",
+        "scope": "the vault’s region and retention policy when the backup is deleted",
+        "what": "Azure Backup enforces soft delete on Recovery Services vaults and Backup vaults in public regions. The default recovery window is 14 days for protected data.",
+        "change": "The soft-delete period in force at deletion governs that item, even after the vault setting changes.",
+        "revoke": "After removing a backup operator, confirm another authorized identity can recover deleted items before their deadline.",
+        "verify": "Confirm the workload has recent restore points and test a restore within the retention window.",
+        "sources": [
+          "azure-backup-defaults",
+          "azure-vm-backup-recovery",
+          "azure-microsoft-soft-delete-retention"
+        ]
+      }
+    },
+    {
+      "name": "Outbound access",
+      "subtitle": "VM internet connectivity",
+      "history": [
+        {
+          "id": "azure-16-0",
+          "when": "2023-11-16",
+          "kind": "Preview",
+          "note": "Private subnet",
+          "effect": "info",
+          "scope": "Azure virtual networks · Optional private subnets",
+          "what": "Azure previewed private subnets. A VM in a regular subnet could otherwise receive an implicit outbound IP without a public IP assigned directly to it.",
+          "verify": "Check the actual outbound path. A VM with only a private address can still have internet access.",
+          "sources": [
+            "azure-microsoft-private-subnet-preview",
+            "azure-microsoft-default-outbound-access-for-new-and-existing"
+          ]
+        },
+        {
+          "id": "azure-16-1",
+          "when": "2026-04-01",
+          "kind": "New default",
+          "note": "Private subnets",
+          "effect": "gain",
+          "scope": "New virtual networks · Portal and updated Network API",
+          "what": "The portal began creating private subnets by default for new virtual networks. Network API 2025-07-01, released after March 31, 2026, introduced the same default.",
+          "verify": "Compare the Network API version with the actual subnet setting. The date in the API name precedes its release.",
+          "sources": [
+            "azure-microsoft-portal-rollout-and-network-api-version",
+            "azure-microsoft-default-outbound-access-for-new-and-existing"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-16-2",
+        "kind": "By network",
+        "note": "New VMs can inherit egress",
+        "effect": "check",
+        "scope": "the subnet setting and the API used to create the virtual network",
+        "what": "New virtual networks created in the portal or with Network API 2025-07-01 or later default to private subnets. Internet access requires an explicit outbound path.",
+        "change": "Older templates can retain implicit outbound access. Even a new VM in an existing nonprivate subnet can receive it.",
+        "revoke": "Removing a NAT gateway can restore implicit egress on a nonprivate subnet. Private subnets can still use explicitly configured routes.",
+        "verify": "Check the effective outbound path. Changing subnet privacy takes effect on existing VMs after they are stopped and deallocated. Plan for the interruption.",
+        "sources": [
+          "azure-microsoft-default-outbound-access-for-new-and-existing",
+          "azure-microsoft-portal-rollout-and-network-api-version"
+        ]
+      }
+    },
+    {
+      "name": "Secure transfer",
+      "subtitle": "Storage REST API",
+      "history": [
+        {
+          "id": "azure-0-0",
+          "when": "2017-06",
+          "until": "2019-04",
+          "kind": "Default off",
+          "note": "Opt-in at launch",
+          "effect": "risk",
+          "scope": "At launch · secure transfer was opt-in",
+          "what": "Azure introduced the option to require HTTPS for Azure Storage and initially left it off.",
+          "verify": "Check the account setting. For Azure Files, examine the relevant SMB or NFS settings separately.",
+          "sources": [
+            "azure-microsoft-launch"
+          ]
+        },
+        {
+          "id": "azure-0-1",
+          "when": "2019-04",
+          "kind": "Default on",
+          "note": "HTTPS required",
+          "effect": "gain",
+          "scope": "New accounts · Storage API 2019-04-01 onward",
+          "what": "Starting with Storage API version 2019-04-01, the secure transfer property defaults to true. The storage REST API then rejects plain HTTP requests.",
+          "verify": "Check the account setting. For Azure Files, examine the relevant SMB or NFS settings separately.",
+          "sources": [
+            "azure-storage-require-secure-transfer",
+            "azure-api-reference"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-0-2",
+        "kind": "Default on",
+        "note": "New accounts · older vary",
+        "effect": "gain",
+        "scope": "the Storage API version and the account’s secure transfer policy",
+        "what": "Storage API 2019-04-01 and later default new accounts to HTTPS for REST requests. Older accounts and deployments with an explicit override can allow HTTP.",
+        "change": "Turning on secure transfer rejects HTTP requests from older REST clients. Update their endpoints before enforcement.",
+        "revoke": "When retiring a client, review its credentials separately. Requiring HTTPS still allows authenticated requests over HTTPS.",
+        "verify": "Check the effective secure transfer requirement on deployed accounts, especially those created from older templates.",
+        "sources": [
+          "azure-microsoft-https-requirement",
+          "azure-storage-require-secure-transfer",
+          "azure-api-reference"
+        ]
+      }
+    },
+    {
+      "name": "Storage keys",
+      "subtitle": "Shared Key and signed URLs",
+      "history": [],
+      "current": {
+        "id": "azure-14-0",
+        "kind": "Allowed",
+        "note": "Unset permits key access",
+        "effect": "risk",
+        "scope": "the storage account’s Shared Key policy and the request’s credentials",
+        "what": "An unset Shared Key policy accepts account keys. Entra Conditional Access cannot govern requests authorized with those keys.",
+        "change": "Disabling Shared Key blocks account and service shared access signatures (SAS). User delegation SAS for blobs remains supported.",
+        "revoke": "Removing a user’s role leaves copied account keys and key-signed access URLs to address independently.",
+        "verify": "Check actual request authorization methods. Identify workloads that depend on keys or key-signed URLs before blocking them.",
+        "sources": [
+          "azure-microsoft-shared-key-sas-and-conditional-access"
+        ]
+      }
+    },
+    {
+      "name": "Anonymous reads",
+      "subtitle": "Blob account permission",
+      "history": [
+        {
+          "id": "azure-2-0",
+          "when": "2023-09",
+          "kind": "Default off",
+          "note": "Portal accounts",
+          "effect": "gain",
+          "scope": "New accounts created in the Azure portal",
+          "what": "From September 2023 the portal began disabling the account-level option for anonymous blob access on new accounts. Containers already required explicit action to allow anonymous reads.",
+          "verify": "Check both the account permission and each container’s access level. Allowing the option alone does not publish content.",
+          "sources": [
+            "azure-anonymous-read-access-overview",
+            "azure-microsoft-rollout"
+          ]
+        },
+        {
+          "id": "azure-2-1",
+          "when": "2023-11",
+          "kind": "Default off",
+          "note": "API and tools",
+          "effect": "gain",
+          "scope": "New accounts · existing account settings retained",
+          "what": "From November 2023 the same new-account default extended to REST, CLI, PowerShell, SDKs and templates. Existing accounts retained their settings.",
+          "verify": "Check both the account permission and each container’s access level. Allowing the option alone does not publish content.",
+          "sources": [
+            "azure-anonymous-read-access-overview",
+            "azure-microsoft-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-2-2",
+        "kind": "Default off",
+        "note": "New accounts · older vary",
+        "effect": "gain",
+        "scope": "account creation method and date, then account and container settings",
+        "what": "Anonymous blob access defaults off for accounts created in the portal from September 2023 and through other tools from November 2023. Older accounts kept their settings.",
+        "change": "Anonymous reads require permission at both the account and container. Reopening the account can expose containers that still allow public reads.",
+        "revoke": "Removing a user’s credentials cannot close an anonymous read path. Restrict the container or account.",
+        "verify": "Review container access levels in any account that permits anonymous access, including older accounts.",
+        "sources": [
+          "azure-anonymous-read-access-overview",
+          "azure-microsoft-rollout",
+          "azure-microsoft-container-overrides"
+        ]
+      }
+    },
+    {
+      "name": "Entra log retention",
+      "subtitle": "Audit and sign-in logs",
+      "history": [
+        {
+          "id": "azure-11-0",
+          "when": "2018-10-19",
+          "kind": "Available",
+          "note": "Log forwarding",
+          "effect": "info",
+          "scope": "Tenants with log forwarding configured",
+          "what": "Microsoft announced forwarding of Azure AD activity logs to Azure Log Analytics. This gave administrators a separate destination for investigating identity events.",
+          "verify": "Confirm that the workspace actually receives audit and sign-in events.",
+          "sources": [
+            "azure-microsoft-activity-log-forwarding"
+          ]
+        }
+      ],
+      "current": {
+        "id": "azure-11-1",
+        "kind": "Retention",
+        "note": "7 or 30 days by license",
+        "effect": "info",
+        "scope": "the Entra license and whether logs were exported",
+        "what": "Entra retains audit and sign-in logs for seven days on Free and 30 days on P1 or P2. Azure Activity Log records different events.",
+        "change": "Upgrading retains only records still available on the old license. Already expired events cannot be recovered.",
+        "revoke": "When an investigator leaves, check their separate access to exported sign-in records and archived audit data.",
+        "verify": "Find the oldest sign-in and audit record in the tenant and verify exports for any longer investigation window.",
+        "sources": [
+          "azure-microsoft-license-changes",
+          "azure-activity-log"
+        ]
+      }
+    },
+    {
+      "name": "Activity Log",
+      "subtitle": "Control plane",
+      "history": [],
+      "current": {
+        "id": "azure-3-0",
+        "kind": "Default on",
+        "note": "90 days per subscription",
+        "effect": "gain",
+        "scope": "the event category and subscription where a change occurred",
+        "what": "Azure records control-plane changes automatically and retains these events for 90 days.",
+        "change": "Before moving subscriptions or centralizing exports, compare the earliest exported event with the built-in history.",
+        "revoke": "Deleting a diagnostic setting leaves existing storage exports under their destination retention policy.",
+        "verify": "Check export settings if you need longer retention. This log typically omits reads and data-plane activity.",
+        "sources": [
+          {
+            "id": "azure-activity-log",
+            "title": "Microsoft"
+          },
+          "azure-microsoft-diagnostic-retention"
+        ]
+      }
+    },
+    {
+      "name": "Resource logs",
+      "subtitle": "Data plane",
+      "history": [],
+      "current": {
+        "id": "azure-4-0",
+        "kind": "Default off",
+        "note": "Opt-in collection",
+        "effect": "risk",
+        "scope": "the service and diagnostic settings on each resource",
+        "what": "Azure does not collect resource logs by default. These logs can include data operations such as reading a Key Vault secret.",
+        "change": "A recreated resource can inherit an old diagnostic setting and resume sending logs to the previous destination.",
+        "revoke": "Removing a diagnostic setting leaves existing storage logs in place. Check destination access and deletion rules.",
+        "verify": "Review diagnostic settings, categories and destinations on each resource that needs logging.",
+        "sources": [
+          {
+            "id": "azure-activity-log",
+            "title": "Microsoft"
+          },
+          "azure-microsoft-recreated-resources",
+          "azure-microsoft-diagnostic-retention"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "Microsoft traced the Midnight Blizzard incident from a test account without MFA to a legacy OAuth app with elevated permissions.",
+      "sources": [
+        "azure-microsoft-incident-analysis"
+      ]
+    },
+    {
+      "text": "Microsoft documented NOBELIUM targeting delegated administrator privileges at service providers. Customers can retain these grants long after the original work ends.",
+      "sources": [
+        {
+          "id": "azure-microsoft-provider-investigation",
+          "title": "Microsoft incident report"
+        },
+        "azure-microsoft-provider-trust-review"
+      ]
+    },
+    {
+      "text": "Microsoft documented stolen session cookies in a business email compromise campaign. Recovery included revoking sessions and checking for changes to MFA methods.",
+      "sources": [
+        "azure-session-incident"
+      ]
+    }
+  ],
+  "further_reading": [
+    "azure-service-baselines",
+    "aws-azure-and-google-cloud",
+    "aws-history-of-cloud-defaults",
+    "mac-cis-benchmarks",
+    "azure-api-token-controls-vendor-comparison",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

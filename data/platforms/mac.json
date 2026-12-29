@@ -1,0 +1,892 @@
+{
+  "name": "macOS",
+  "reviewed": "2026-12-23",
+  "scope": "A fresh Mac, an upgraded Mac and a newly enrolled Mac can have different local accounts, profiles and Activation Lock states. Device Enrollment grants ongoing management authority. An ordinary configuration profile changes specific settings. Compare offline unlock, disk recovery and device reassignment separately.",
+  "current_label": "Applies to",
+  "initial": "mac-0-3",
+  "periods": {
+    "2012-07": {
+      "release": "10.8",
+      "context": "Mountain Lion"
+    },
+    "2015-09": {
+      "release": "10.11",
+      "context": "El Capitan"
+    },
+    "2018-09": {
+      "release": "10.14",
+      "context": "Mojave"
+    },
+    "2019-05": {
+      "release": "10.14.5",
+      "context": "Mojave"
+    },
+    "2019-10": {
+      "release": "10.15",
+      "context": "Catalina"
+    },
+    "2020-11": {
+      "release": "11",
+      "context": "Big Sur"
+    },
+    "2022-03": {
+      "release": "12.3",
+      "context": "Monterey"
+    },
+    "2022-10": {
+      "release": "13",
+      "context": "Ventura"
+    },
+    "2023-09": {
+      "release": "14",
+      "context": "Sonoma"
+    },
+    "2024-09": {
+      "release": "15",
+      "context": "Sequoia"
+    },
+    "2025-09": {
+      "release": "26",
+      "context": "Tahoe"
+    },
+    "2026-03": {
+      "release": "26.4",
+      "context": "Tahoe"
+    },
+    "2026-09": {
+      "release": "27",
+      "context": "Golden Gate"
+    }
+  },
+  "controls": [
+    {
+      "name": "TCC",
+      "subtitle": "App permissions",
+      "history": [
+        {
+          "id": "mac-0-0",
+          "when": "2012-07",
+          "kind": "Introduced",
+          "note": "Privacy controls",
+          "effect": "gain",
+          "what": "Apple introduced Transparency, Consent, and Control (TCC) to govern app access to private data.",
+          "verify": "Identify the data category before assigning a minimum OS version. The set of protected resources grew over time.",
+          "sources": [
+            {
+              "id": "mac-evolution-of-macos-security",
+              "title": "Fitzl, slides"
+            },
+            "mac-new-macos-vulnerability-powerdir-could-lead-to-unauthoriz",
+            "mac-25mountain-lion-available-today-from-the-mac-app-store"
+          ]
+        },
+        {
+          "id": "mac-0-1",
+          "when": "2018-09",
+          "kind": "Expanded",
+          "note": "Camera & mic",
+          "effect": "gain",
+          "what": "Mojave added camera and microphone consent. It also introduced the Privacy Preferences Policy Control (PPPC) profile for managed Macs.",
+          "verify": "Check the device management (MDM) profile and the minimum OS for each permission. The profile appeared six years after TCC.",
+          "sources": [
+            {
+              "id": "mac-evolution-of-macos-security",
+              "title": "Fitzl, slides"
+            },
+            "mac-apple-schema",
+            "mac-apple-wwdc",
+            "mac-macos-mojave-is-available-today"
+          ]
+        },
+        {
+          "id": "mac-0-2",
+          "when": "2019-10",
+          "kind": "Expanded",
+          "note": "Files & screen",
+          "effect": "gain",
+          "what": "Catalina extended consent to screen recording and to access to Desktop, Documents, Downloads, iCloud Drive and network volumes.",
+          "verify": "Review Files and Folders permissions and any managed privacy policies that apply to the app.",
+          "sources": [
+            {
+              "id": "mac-apple-app-access",
+              "title": "Apple"
+            },
+            "mac-apple-wwdc",
+            {
+              "id": "mac-apple-catalina-release",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-0-3",
+        "kind": "Built in",
+        "note": "Per app and data type",
+        "effect": "gain",
+        "scope": "New and upgraded Macs · per app and data category",
+        "what": "macOS restricts app access to protected data and sensors through TCC. Device management can set some permissions, while others still require user approval.",
+        "change": "Compare an upgraded user’s earlier app approvals with the prompts a new account receives.",
+        "revoke": "Withdrawing a grant cannot recall contacts or files the app already copied elsewhere.",
+        "verify": "Compare user grants for sensitive apps with the privacy profiles on the Mac.",
+        "sources": [
+          "mac-apple-app-access",
+          "mac-apple-privacy-profiles"
+        ]
+      }
+    },
+    {
+      "name": "Gatekeeper",
+      "subtitle": "Downloaded software",
+      "history": [
+        {
+          "id": "mac-1-0",
+          "when": "2012-07",
+          "kind": "Introduced",
+          "note": "Origin checks",
+          "effect": "gain",
+          "what": "Gatekeeper gave macOS a built-in check on the origin of downloaded applications.",
+          "verify": "Check the OS version before applying today’s signing and notarization rules to an older Mac.",
+          "sources": [
+            "mac-fitzl-slides",
+            "mac-25mountain-lion-available-today-from-the-mac-app-store"
+          ]
+        },
+        {
+          "id": "mac-1-1",
+          "when": "2019-05",
+          "kind": "Expanded",
+          "note": "New Developer IDs",
+          "effect": "gain",
+          "what": "Apple began requiring notarization for software signed with new Developer ID certificates and for new or updated kernel extensions.",
+          "verify": "Check the signing certificate and distribution date before applying this rule.",
+          "sources": [
+            "mac-apple-developer",
+            "mac-103018"
+          ]
+        },
+        {
+          "id": "mac-1-2",
+          "when": "2019-10",
+          "kind": "Default on",
+          "note": "Notarization",
+          "effect": "gain",
+          "what": "Under the default Gatekeeper policy, Developer ID software built after June 1, 2019 needed notarization. The Mac App Store had its own review process.",
+          "verify": "Review the software’s distribution channel and the Mac’s effective Gatekeeper policy.",
+          "sources": [
+            "mac-web",
+            "mac-apple-developer",
+            {
+              "id": "mac-apple-catalina-release",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "mac-1-3",
+          "when": "2024-09",
+          "kind": "Restricted",
+          "note": "Override moved",
+          "effect": "gain",
+          "scope": "macOS 15 · new installs and upgrades",
+          "what": "Sequoia removed the Control-click shortcut for opening improperly signed or unnotarized software. An override can still be available in Privacy & Security.",
+          "verify": "Review which users can still approve exceptions.",
+          "sources": [
+            "mac-apple-sequoia-overrides",
+            "mac-apple-sequoia-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-1-4",
+        "kind": "Default on",
+        "note": "User exceptions possible",
+        "effect": "gain",
+        "scope": "Standard policy · managed Macs may restrict exceptions",
+        "what": "Gatekeeper checks downloaded software for an approved source and notarization where required. Users can still grant exceptions unless device management restricts them.",
+        "change": "An app a user explicitly opened as an exception can open again without the original warning.",
+        "revoke": "After withdrawing approval, check for installed helpers or login items that still run independently.",
+        "verify": "Check the effective Gatekeeper policy and whether users can override it.",
+        "sources": [
+          "mac-apple-gatekeeper",
+          "mac-apple-sequoia-overrides",
+          "mac-apple-app-security-exceptions"
+        ]
+      }
+    },
+    {
+      "name": "XProtect",
+      "subtitle": "Malware detection",
+      "history": [
+        {
+          "id": "mac-13-0",
+          "when": "2019-10",
+          "kind": "Checks",
+          "note": "App changes",
+          "effect": "gain",
+          "scope": "macOS 10.15+ · scan triggers",
+          "what": "From Catalina, Apple documents malware checks at first launch, when an app changes and when XProtect signatures update.",
+          "verify": "Distinguish XProtect detection from Gatekeeper’s signing checks.",
+          "sources": [
+            "mac-apple-xprotect",
+            "mac-apple-catalina-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-13-1",
+        "kind": "Default on",
+        "note": "Daily update checks",
+        "effect": "gain",
+        "scope": "Built into macOS · background updates matter",
+        "what": "XProtect blocks known malware and periodically checks for infections it can remove. By default, macOS checks daily for XProtect updates independently of OS releases.",
+        "change": "A restored Mac may have older malware definitions than a freshly updated Mac on the same OS release.",
+        "revoke": "If malware accessed an account, invalidate its sessions separately even after XProtect removes the infection.",
+        "verify": "Compare recent XProtect updates with the fleet’s system data update policy.",
+        "sources": [
+          "mac-apple-xprotect"
+        ]
+      }
+    },
+    {
+      "name": "System integrity",
+      "subtitle": "SIP · root restrictions",
+      "history": [
+        {
+          "id": "mac-14-0",
+          "when": "2015-09",
+          "kind": "Default on",
+          "note": "SIP introduced",
+          "effect": "gain",
+          "scope": "OS X 10.11 · includes upgrades",
+          "what": "System Integrity Protection (SIP) restricted changes to protected operating system components even for processes running as root.",
+          "verify": "Identify Macs with authorized exceptions to the standard protection.",
+          "sources": [
+            "mac-apple-sip",
+            "mac-apple-el-capitan-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-14-1",
+        "kind": "Default on",
+        "note": "Since OS X 10.11",
+        "effect": "gain",
+        "scope": "OS X 10.11+ · verify local security changes",
+        "what": "SIP limits what privileged software can change. Its status is separate from the integrity checks on the signed system volume.",
+        "change": "After maintenance that required disabling SIP, verify protection again on the next normal boot.",
+        "revoke": "Reinstating SIP leaves software installed outside protected locations for the next owner to inherit.",
+        "verify": "Check SIP status on the running Mac and review any exceptions.",
+        "sources": [
+          "mac-apple-sip",
+          "mac-apple-signed-system-volume"
+        ]
+      }
+    },
+    {
+      "name": "System volume",
+      "subtitle": "System file integrity",
+      "history": [
+        {
+          "id": "mac-3-0",
+          "when": "2019-10",
+          "kind": "Introduced",
+          "note": "Read-only volume",
+          "effect": "gain",
+          "what": "Apple separated system content onto a read-only volume.",
+          "verify": "Distinguish read-only storage from the integrity verification added with macOS 11.",
+          "sources": [
+            {
+              "id": "mac-apple-signed-system-volume",
+              "title": "Apple"
+            },
+            {
+              "id": "mac-apple-catalina-release",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "mac-3-1",
+          "when": "2020-11",
+          "kind": "Expanded",
+          "note": "Signed volume",
+          "effect": "gain",
+          "what": "The signed system volume (SSV) adds cryptographic verification of operating system content.",
+          "verify": "Check system integrity and FileVault separately. They protect against different risks.",
+          "sources": [
+            {
+              "id": "mac-apple-signed-system-volume",
+              "title": "Apple"
+            },
+            "mac-macos-big-sur-is-here"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-3-2",
+        "kind": "Default on",
+        "note": "New and upgraded Macs",
+        "effect": "gain",
+        "scope": "macOS 11+ · new installs and upgrades",
+        "what": "The signed system volume verifies the integrity of operating system files. FileVault separately protects user data at rest.",
+        "change": "Verify each startup volume separately. A Mac can still have an older bootable system on another volume.",
+        "revoke": "The system seal covers operating system files. Erase the data volume as part of device handover.",
+        "verify": "Verify authenticated system volume protection on each startup volume.",
+        "sources": [
+          "mac-apple-signed-system-volume",
+          {
+            "id": "mac-apple-encrypted-storage-with-filevault-off",
+            "title": "Apple · FileVault volume encryption"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Local admin rights",
+      "subtitle": "Everyday user accounts",
+      "history": [
+        {
+          "id": "mac-8-0",
+          "when": "2023-09",
+          "kind": "Available",
+          "note": "SSO group roles",
+          "effect": "info",
+          "what": "Platform Single Sign-on gained group management in macOS 14. Organizations can use identity provider groups to grant local administrator privileges.",
+          "verify": "Check which groups confer local admin rights and whether the identity provider supports this policy.",
+          "sources": [
+            {
+              "id": "mac-apple-platform-sso-requirements-and-offline-login",
+              "title": "Apple Platform SSO"
+            },
+            {
+              "id": "mac-sonoma-release",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-8-1",
+        "kind": "Admin rights",
+        "note": "First user at setup",
+        "effect": "risk",
+        "scope": "Ordinary first setup · managed enrollment can differ",
+        "what": "During ordinary setup, the first local user becomes an administrator. Automated Device Enrollment can create a standard user and a separate managed administrator instead.",
+        "change": "Changing enrollment settings for new Macs leaves earlier administrators in place. They may still be able to approve downloaded profiles.",
+        "revoke": "Disabling a work identity can leave separate local admins with full privileges. Test their access independently.",
+        "verify": "Compare everyday users with actual administrators on managed and manually configured Macs. Check who can authorize device enrollment.",
+        "sources": [
+          "mac-apple-user-accounts",
+          "mac-managed-setup",
+          "mac-jamf-administrator-and-enrollment-credentials"
+        ]
+      }
+    },
+    {
+      "name": "Offline sign-in",
+      "subtitle": "Platform SSO and unlock",
+      "history": [
+        {
+          "id": "mac-15-0",
+          "when": "2022-10",
+          "kind": "Introduced",
+          "note": "Platform SSO",
+          "effect": "info",
+          "scope": "Managed Macs · Compatible identity provider and single sign-on extension",
+          "what": "Ventura added Platform Single Sign-on (SSO). Deployment requires a compatible extension and registration with an identity provider.",
+          "verify": "Check which local accounts actually registered and which still use local sign-in alone.",
+          "sources": [
+            "mac-apple-platform-sso-requirements-and-offline-login",
+            "mac-apple-ventura-release-date",
+            "mac-apple-introducing-platform-sso"
+          ]
+        },
+        {
+          "id": "mac-15-1",
+          "when": "2024-09",
+          "kind": "Available",
+          "note": "Login policies",
+          "effect": "info",
+          "scope": "macOS 15 · Password-based Platform SSO",
+          "what": "Login policies let administrators request or require live authentication separately for FileVault unlock, the login window and the Lock Screen.",
+          "verify": "Compare what happens when the identity provider is available, unreachable or rejects the user.",
+          "sources": [
+            "mac-apple-platform-sso-requirements-and-offline-login"
+          ]
+        },
+        {
+          "id": "mac-15-2",
+          "when": "2026-09",
+          "kind": "Expanded",
+          "note": "Web sign-in",
+          "effect": "info",
+          "scope": "macOS 27 · Requires a supported identity provider and policy",
+          "what": "Apple added web-based OpenID authentication at FileVault unlock, the login window and the Lock Screen. This can support multifactor sign-in.",
+          "verify": "Confirm which users and prompts require live authentication after the upgrade. Check local fallback and the offline grace period.",
+          "sources": [
+            "mac-apple-platform-sso-requirements-and-offline-login",
+            "mac-apple-platform-sso-in-macos-27",
+            {
+              "id": "mac-apple-release-dates",
+              "title": "Apple · System release dates"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-15-3",
+        "kind": "Local password",
+        "note": "Offline access can remain",
+        "effect": "check",
+        "scope": "Managed Macs · Password-based Platform SSO, with separate rules for each unlock prompt",
+        "what": "With password-based Platform SSO, a matching local password works by default for FileVault, the login window and the Lock Screen. Live identity checks require policy.",
+        "change": "An upgrade can leave existing local accounts exempt. A policy that attempts online authentication still permits offline access. A policy that requires it can allow a grace period.",
+        "revoke": "Disabling the work identity can leave local sign-in available to a former user, even without administrator rights.",
+        "verify": "Use a test account to check all three prompts offline and after reconnection. Review exempt accounts and any grace period.",
+        "sources": [
+          "mac-apple-platform-sso-requirements-and-offline-login",
+          "mac-apple-platform-sso-in-macos-27"
+        ]
+      }
+    },
+    {
+      "name": "Profile installation",
+      "subtitle": "Email, web and approval",
+      "history": [
+        {
+          "id": "mac-16-0",
+          "when": "2020-11",
+          "kind": "Review step",
+          "note": "Downloads",
+          "effect": "gain",
+          "scope": "macOS Big Sur · Profiles opened from a website or an email",
+          "what": "Big Sur separated downloading a configuration profile from reviewing and approving it in System Preferences. Opening an attachment alone did not install it.",
+          "verify": "Confirm that a test profile appears for review before any settings change.",
+          "sources": [
+            "mac-apple-downloaded-profiles-in-big-sur",
+            "mac-macos-big-sur-is-here"
+          ]
+        },
+        {
+          "id": "mac-16-1",
+          "when": "2022-10",
+          "kind": "Optional block",
+          "note": "Manual installs",
+          "effect": "info",
+          "scope": "macOS Ventura · Device management restriction",
+          "what": "Ventura added an optional restriction on interactive profile and certificate installation. The default still allows manual installation. The restriction is unavailable with User Enrollment.",
+          "verify": "Check the restriction on each enrollment type. Inventory existing profiles separately.",
+          "sources": [
+            "mac-apple-interactive-installation-default-and-supported-enro",
+            "mac-apple-management-changes-in-ventura",
+            "mac-apple-ventura-release-date"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-16-2",
+        "kind": "Allowed",
+        "note": "User approval required",
+        "effect": "risk",
+        "scope": "Configuration profiles (.mobileconfig) · Email and web downloads on Macs without installation restrictions",
+        "what": "Manual installation is allowed by default. Opening a file only stages it for review. An ordinary profile can change settings such as VPN. MDM enrollment requires approval and local administrator credentials. The service may also require sign-in.",
+        "change": "Existing management alone does not block ordinary profiles. Since macOS 13, management can block manual installation. Lockdown Mode blocks new manual profiles and enrollment.",
+        "revoke": "Removing admin rights leaves installed profiles in place. Lockdown Mode also preserves existing management.",
+        "verify": "In System Settings → General → Device Management, check the issuer, requested changes and active MDM. Confirm whether policy blocks manual installs.",
+        "sources": [
+          "mac-apple-downloaded-and-emailed-profiles",
+          "mac-jamf-administrator-and-enrollment-credentials",
+          "mac-apple-interactive-installation-default-and-supported-enro",
+          "mac-apple-configuration-enrollment-and-profile-removal",
+          "mac-apple-lockdown-mode-and-existing-management"
+        ]
+      }
+    },
+    {
+      "name": "Device management",
+      "subtitle": "MDM enrollment and control",
+      "history": [
+        {
+          "id": "mac-11-0",
+          "when": "2020-11",
+          "kind": "Expanded",
+          "note": "Supervision",
+          "effect": "info",
+          "what": "Starting in macOS 11, enrolling a Mac through Device Enrollment also places it under supervision, even when a user enrolls it manually.",
+          "verify": "Distinguish full Device Enrollment from the more limited User Enrollment model.",
+          "sources": [
+            "mac-apple-device-enrollment",
+            "mac-macos-big-sur-is-here"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-11-1",
+        "kind": "By enrollment",
+        "note": "One MDM at a time",
+        "effect": "check",
+        "scope": "Mac Device Enrollment · Manual and automated enrollment, distinct from ordinary settings profiles",
+        "what": "Only one mobile device management (MDM) enrollment profile can be active. Device Enrollment lets the service send further profiles, install signed packages and erase the Mac.",
+        "change": "A downloaded profile cannot add a second MDM service. Automated Device Enrollment can prevent even local admins from removing the first.",
+        "revoke": "Unenrollment removes associated profiles and settings. Check separately for installed support tools, local accounts and access already granted.",
+        "verify": "Check the managing organization, who can send commands and whether users can remove management. Review ordinary profiles separately.",
+        "sources": [
+          "mac-apple-device-enrollment",
+          "mac-apple-managed-packages",
+          "mac-apple-device-enrollment-and-profile-removal",
+          "mac-apple-configuration-enrollment-and-profile-removal",
+          "mac-jamf-administrator-and-enrollment-credentials"
+        ]
+      }
+    },
+    {
+      "name": "FileVault",
+      "subtitle": "Password-bound storage",
+      "history": [
+        {
+          "id": "mac-5-0",
+          "when": "2026-03",
+          "kind": "Default on",
+          "note": "Opt-out at setup",
+          "effect": "gain",
+          "scope": "26.4+ default · existing FileVault state requires verification",
+          "what": "Starting with macOS 26.4, Apple documents FileVault as on by default with an option to opt out. A new setup default alone cannot establish the state of an upgraded Mac.",
+          "verify": "Check the actual FileVault state and recovery key escrow, especially on upgraded or managed Macs.",
+          "sources": [
+            {
+              "id": "mac-apple-filevault-default",
+              "title": "Apple Platform Security"
+            },
+            "mac-126794"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-5-1",
+        "kind": "Default on",
+        "note": "26.4+ · check upgrades",
+        "effect": "gain",
+        "scope": "macOS 26.4 and later · Setup choice, hardware and management policy matter",
+        "what": "FileVault starts on by default in macOS 26.4 and later, with an opt-out. On Apple silicon and T2 Macs, internal storage is encrypted even with FileVault off.",
+        "change": "An upgrade or an “encrypted” disk report alone cannot establish whether FileVault requires a user password at startup.",
+        "revoke": "Before reassignment, remove previous unlock rights and confirm backup disks have their own encryption protection.",
+        "verify": "Confirm FileVault is on, identify who can unlock the disk at startup and match the recovery key to this Mac.",
+        "sources": [
+          "mac-apple-filevault-default",
+          {
+            "id": "mac-apple-filevault-management",
+            "title": "Apple · Managed FileVault"
+          },
+          "mac-filevault-and-enrollment",
+          "mac-apple-protecting-time-machine-backup-disks",
+          "mac-apple-encrypted-storage-with-filevault-off"
+        ]
+      }
+    },
+    {
+      "name": "Recovery",
+      "subtitle": "FileVault keys and backups",
+      "history": [
+        {
+          "id": "mac-10-0",
+          "when": "2025-09",
+          "kind": "Available",
+          "note": "Passwords app",
+          "effect": "info",
+          "what": "Starting in macOS Tahoe 26, a personal FileVault recovery key may be available through the Passwords app on another device. Keys held by device management follow a separate path.",
+          "verify": "Confirm which recovery route applies to personal and organization-owned Macs.",
+          "sources": [
+            "mac-apple-account-recovery",
+            "mac-apple-filevault-management",
+            "mac-apple-release-dates"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-10-1",
+        "kind": "Check setup",
+        "note": "Key escrow and recovery",
+        "effect": "check",
+        "scope": "Existing FileVault keys · escrow and personal recovery differ",
+        "what": "If device management holds the FileVault key in escrow, the user’s iCloud Keychain does not store it. A recovery key can unlock an intact disk. Local Time Machine snapshots can be lost with that disk.",
+        "change": "When switching management services, prove the new service can recover a Mac encrypted before migration.",
+        "revoke": "Rotate keys known to former staff. A FileVault key cannot clear Activation Lock when a Mac changes hands.",
+        "verify": "Test authorized key retrieval on a managed Mac and restore a sample file from a backup that survives loss of the device.",
+        "sources": [
+          "mac-apple-filevault-management",
+          "mac-time-machine-snapshots",
+          "mac-apple-activation-lock-and-prior-enrollment"
+        ]
+      }
+    },
+    {
+      "name": "Activation Lock",
+      "subtitle": "Find My and reassignment",
+      "history": [
+        {
+          "id": "mac-17-0",
+          "when": "2019-10",
+          "kind": "Available",
+          "note": "Activation Lock",
+          "effect": "info",
+          "scope": "Compatible T2 Macs running Catalina · Find My and device supervision",
+          "what": "Catalina supported Activation Lock on eligible Macs. Device supervision and enrollment determine whether a user can enable it.",
+          "verify": "Identify who can clear an existing lock before the device is reassigned.",
+          "sources": [
+            "mac-apple-activation-lock-and-prior-enrollment",
+            "mac-apple-find-my-and-supervision",
+            "mac-apple-activation-lock-requirements-for-mac",
+            {
+              "id": "mac-apple-catalina-release",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "mac-17-1",
+          "when": "2020-11",
+          "kind": "Check timing",
+          "note": "Existing locks",
+          "effect": "check",
+          "scope": "macOS 11 and later · Macs supervised through Device Enrollment",
+          "what": "An eligible Mac can have a personal Activation Lock before it enrolls. In that case the new management service cannot turn off that earlier lock.",
+          "verify": "Check whether the lock predates supervision. Confirm a recovery path before erasing the Mac.",
+          "sources": [
+            "mac-apple-activation-lock-and-prior-enrollment",
+            {
+              "id": "mac-apple-device-enrollment",
+              "title": "Apple · Device Enrollment and supervision"
+            },
+            "mac-macos-big-sur-is-here"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-17-2",
+        "kind": "By supervision",
+        "note": "Prior locks can persist",
+        "effect": "check",
+        "scope": "Eligible Macs with Apple silicon or the T2 chip · User-linked Activation Lock",
+        "what": "On an unsupervised Mac, signing in with an Apple Account and enabling Find My turns on Activation Lock. Supervised Macs disallow it by default unless management permits it.",
+        "change": "A personal lock enabled before supervision can survive enrollment. The new MDM service cannot clear that earlier lock.",
+        "revoke": "Erasing a Mac can leave it locked to a former owner. A disk recovery key does not release the device.",
+        "verify": "Before wiping or releasing the Mac, verify a removal path. Check for an escrowed bypass code or eligible Apple Business or Apple School Manager records.",
+        "sources": [
+          "mac-apple-activation-lock-and-prior-enrollment",
+          "mac-apple-find-my-and-supervision"
+        ]
+      }
+    },
+    {
+      "name": "OS updates",
+      "subtitle": "Background fixes and OS",
+      "history": [
+        {
+          "id": "mac-9-0",
+          "when": "2023-09",
+          "kind": "Available",
+          "note": "MDM deadlines",
+          "effect": "info",
+          "what": "Starting in macOS 14, declarative device management can specify a required OS version and a local installation deadline.",
+          "verify": "Check which Mac groups receive a deadline and how the team tracks devices that miss it.",
+          "sources": [
+            "mac-apple-update-requirements",
+            {
+              "id": "mac-sonoma-release",
+              "title": "Release date"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-9-1",
+        "kind": "Automatic",
+        "note": "Background fixes",
+        "effect": "check",
+        "scope": "macOS · Background security updates, full OS releases and managed deadlines have separate controls",
+        "what": "Background security improvements, security configuration updates and system data files install automatically by default. Full OS updates have their own settings.",
+        "change": "An older major release can miss security fixes even when fully updated. Managed deferrals of up to 90 days can further delay updates.",
+        "revoke": "Before unenrolling a Mac, check which pending installations relied on managed deadlines and who will finish them.",
+        "verify": "Check actual OS versions, pending restarts and recent background updates. Compare deferrals with enforced deadlines, which can override them.",
+        "sources": [
+          "mac-apple-deployment-guide",
+          "mac-apple-background-security-and-data-updates",
+          "mac-apple-security-fixes-on-earlier-os-releases",
+          "mac-apple-software-update-settings"
+        ]
+      }
+    },
+    {
+      "name": "App updates",
+      "subtitle": "Third-party software",
+      "history": [
+        {
+          "id": "mac-12-0",
+          "when": "2025-09",
+          "kind": "Available",
+          "note": "Managed updates",
+          "effect": "info",
+          "what": "macOS 26 added declarative app management. Organizations can require a managed app and control which version the device installs.",
+          "verify": "Identify apps managed through the service and those still maintained by their vendor or the user.",
+          "sources": [
+            "mac-apple-managed-app-updates",
+            "mac-apple-release-dates"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-12-1",
+        "kind": "Check setup",
+        "note": "Pinned versions",
+        "effect": "check",
+        "scope": "Managed apps · version pinning depends on policy",
+        "what": "Pinning a version in declarative app management stops that app from updating automatically. A Mac running the latest operating system can still have older third-party software.",
+        "change": "After lifting a version pin, check that existing installations actually advanced to the approved release.",
+        "revoke": "When retiring a supplier, remove any independent updater and its access to private distribution channels.",
+        "verify": "Check who approves and deploys new versions, including apps that use a vendor updater or remain on a fixed version.",
+        "sources": [
+          "mac-apple-managed-app-updates",
+          "mac-apple-managed-packages"
+        ]
+      }
+    },
+    {
+      "name": "Application firewall",
+      "subtitle": "Inbound connections",
+      "history": [],
+      "current": {
+        "id": "mac-6-0",
+        "kind": "Default off",
+        "note": "Host filtering",
+        "effect": "risk",
+        "scope": "Standard installation · check existing and managed Macs",
+        "what": "The macOS application firewall starts off on a standard installation. This matters most when added applications or sharing services listen for inbound connections.",
+        "change": "Compare exceptions for previously approved apps with the rules on a newly enrolled Mac.",
+        "revoke": "After removing the management profile, retest inbound access to sharing services that remain enabled.",
+        "verify": "Review the managed firewall setting, allowed applications and sharing services. The firewall status alone cannot establish network exposure.",
+        "sources": [
+          "mac-kolide-default-check",
+          "mac-apple-firewall-guide",
+          "mac-apple-device-enrollment-and-profile-removal"
+        ]
+      }
+    },
+    {
+      "name": "Python 2.7",
+      "subtitle": "Bundled interpreter",
+      "history": [
+        {
+          "id": "mac-2-0",
+          "when": "2012-07",
+          "until": "2022-03",
+          "kind": "Bundled",
+          "note": "System copy",
+          "effect": "legacy",
+          "what": "OS X 10.8 shipped with Python 2.7. The shaded period tracks when Apple bundled the runtime. Python’s upstream support ended in January 2020, much later than the first release shown.",
+          "verify": "Review scripts that use the operating system’s copy of Python. A separately managed interpreter has its own support dates.",
+          "sources": [
+            "mac-python-on-macos",
+            "mac-python-support-dates",
+            "mac-25mountain-lion-available-today-from-the-mac-app-store"
+          ]
+        },
+        {
+          "id": "mac-2-1",
+          "when": "2019-10",
+          "kind": "Deprecated",
+          "note": "Still bundled",
+          "effect": "legacy",
+          "what": "Apple retained Python 2.7 for compatibility and warned that future releases would stop bundling it. The Python project ended upstream support in January 2020.",
+          "verify": "Look for software that expects macOS to supply Python 2.7.",
+          "sources": [
+            "mac-apple-release-notes",
+            "mac-python-support-dates",
+            {
+              "id": "mac-apple-catalina-release",
+              "title": "Release date"
+            }
+          ]
+        },
+        {
+          "id": "mac-2-2",
+          "when": "2022-03",
+          "kind": "Removed",
+          "note": "System copy",
+          "effect": "gain",
+          "what": "Apple stopped shipping its bundled Python 2.7 interpreter.",
+          "verify": "Identify scripts that assume the system interpreter exists. Separately installed copies have their own lifecycle.",
+          "sources": [
+            {
+              "id": "mac-apple-macos-12-3",
+              "title": "Apple"
+            },
+            "mac-102882"
+          ]
+        }
+      ],
+      "current": {
+        "id": "mac-2-3",
+        "kind": "Removed",
+        "note": "System copy · 12.3+",
+        "effect": "gain",
+        "scope": "macOS 12.3+ · Apple’s bundled interpreter only",
+        "what": "macOS no longer bundles Python 2.7. Third-party software may still include a private copy.",
+        "change": "Older deployment scripts may still reference Apple’s former interpreter path after the OS upgrade.",
+        "revoke": "When retiring a tool, check for scheduled jobs and bundled runtimes left in its installation directory.",
+        "verify": "Review installed runtimes and dependencies of older management tools.",
+        "sources": [
+          "mac-apple-macos-12-3",
+          {
+            "id": "mac-python-support-dates",
+            "title": "Python · End of support"
+          }
+        ]
+      }
+    },
+    {
+      "name": "iCloud protection",
+      "subtitle": "Advanced Data Protection",
+      "history": [],
+      "current": {
+        "id": "mac-7-0",
+        "kind": "Opt-in",
+        "note": "Personal accounts",
+        "effect": "check",
+        "scope": "Eligible personal iCloud accounts · opt-in by account",
+        "what": "Standard data protection is the iCloud default. Eligible personal accounts can extend end-to-end encryption to additional types of data with Advanced Data Protection.",
+        "change": "Before enabling expanded protection, review trusted devices and recovery contacts added under the earlier account settings.",
+        "revoke": "Signing out can leave local copies of iCloud data if the user chooses to keep them.",
+        "verify": "Check account and regional eligibility and recovery arrangements. Managed Apple Accounts and child accounts are excluded.",
+        "sources": [
+          "mac-apple-security-overview",
+          "mac-eligibility-and-recovery",
+          "mac-apple-local-copies-after-sign-out"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "Jamf documented fake downloads that asked Mac users for their login passwords. Check which everyday accounts also hold administrator rights.",
+      "sources": [
+        "mac-jamf-threat-research-p-11",
+        "mac-acsc-account-guidance"
+      ]
+    },
+    {
+      "text": "Apple distinguishes a recovery key held by device management from one available through a personal account. Local Time Machine snapshots also depend on the original disk.",
+      "sources": [
+        "mac-apple-filevault-management",
+        "mac-time-machine-snapshots"
+      ]
+    }
+  ],
+  "further_reading": [
+    "mac-evolution-of-macos-security",
+    "mac-management-restrictions",
+    "mac-system-updates",
+    "mac-cis-benchmarks",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

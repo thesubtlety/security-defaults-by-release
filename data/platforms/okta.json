@@ -1,0 +1,584 @@
+{
+  "name": "Okta",
+  "reviewed": "2026-12-23",
+  "scope": "Classic Engine and Identity Engine defaults differ. Check when the organization and each sign-in policy were created. Verify app enforcement, recovery, enrollment and logout independently.",
+  "current_label": "Applies to",
+  "initial": "okta-0-3",
+  "periods": {
+    "before": {
+      "release": "Admin MFA",
+      "context": "Before Aug 2024",
+      "label": "Before change"
+    },
+    "2023-09": {
+      "release": "Recovery",
+      "context": "Support roles"
+    },
+    "2023-10": {
+      "release": "Sessions",
+      "context": "Admin Console"
+    },
+    "2024-03": {
+      "release": "Admins",
+      "context": "Emergency access"
+    },
+    "2024-08": {
+      "release": "Identity",
+      "context": "MFA & sessions"
+    },
+    "2025-03": {
+      "release": "2025.03",
+      "context": "Sign-in & trust"
+    },
+    "2025-04": {
+      "release": "Step-up",
+      "context": "Policy defaults"
+    },
+    "2025-05": {
+      "release": "MFA",
+      "context": "Admin & app access"
+    },
+    "2025-08": {
+      "release": "2025.08",
+      "context": "Provisioning"
+    },
+    "2026-05": {
+      "release": "2026.05.0",
+      "context": "Passkey defaults"
+    }
+  },
+  "controls": [
+    {
+      "name": "Admin Console MFA",
+      "subtitle": "Admin sign-in",
+      "history": [
+        {
+          "id": "okta-0-0",
+          "when": "before",
+          "until": "2024-08",
+          "kind": "Adjustable",
+          "note": "Downgrade allowed",
+          "effect": "legacy",
+          "what": "The Admin Console originally required multifactor authentication by default, but administrators could weaken its policy to one factor.",
+          "verify": "Review the applicable admin access policy separately from app sign-in rules.",
+          "sources": [
+            {
+              "id": "okta-enforcement-history",
+              "title": "Okta admin MFA history"
+            }
+          ]
+        },
+        {
+          "id": "okta-0-1",
+          "when": "2024-08",
+          "kind": "Enforced",
+          "note": "New policies",
+          "effect": "gain",
+          "scope": "New Admin Console policies · existing policies migrated separately",
+          "what": "New Admin Console policies began requiring multifactor authentication. Okta worked separately with organizations using older policies.",
+          "verify": "Check existing application policies separately from the Admin Console policy.",
+          "sources": [
+            "okta-security-timeline"
+          ]
+        },
+        {
+          "id": "okta-0-2",
+          "when": "2025-05",
+          "kind": "Enforced",
+          "note": "Existing tenants",
+          "effect": "gain",
+          "scope": "Existing customers · enforcement confirmed by May 2025",
+          "what": "By May 2025, Okta reported mandatory MFA for Admin Console access across the existing customer base as well. This is a confirmation date.",
+          "verify": "Verify administrator enrollment and recovery paths. The Admin Console requirement does not establish the sign-in policy of other applications.",
+          "sources": [
+            "okta-security-timeline",
+            "okta-enforcement-history"
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-0-3",
+        "kind": "Enforced",
+        "note": "New and existing tenants",
+        "effect": "gain",
+        "scope": "New and existing tenants · Admin Console access",
+        "what": "Okta requires multifactor authentication for Admin Console access. The policy determines which authenticators meet that requirement.",
+        "change": "Older organizations came under MFA enforcement too. Earlier authenticator choices can still satisfy some rules.",
+        "revoke": "Removing a console role leaves other assignments, app sessions and recovery methods to review.",
+        "verify": "Try administrator sign-in and recovery with a test account. Check whether both require phishing-resistant proof.",
+        "sources": [
+          {
+            "id": "okta-security-timeline",
+            "title": "Okta · new tenant defaults"
+          },
+          "okta-console-mfa"
+        ]
+      }
+    },
+    {
+      "name": "Admin sessions",
+      "subtitle": "Session binding",
+      "history": [
+        {
+          "id": "okta-6-0",
+          "when": "2023-10",
+          "kind": "Default on",
+          "note": "Network binding",
+          "effect": "gain",
+          "what": "Okta began binding Admin Console sessions to the network operator’s autonomous system number (ASN). Changing networks could end a session.",
+          "verify": "Review session protection for administrators who change networks during their work.",
+          "sources": [
+            "okta-admin-session-timeline"
+          ]
+        },
+        {
+          "id": "okta-6-1",
+          "when": "2024-08",
+          "kind": "Default on",
+          "note": "IP binding",
+          "effect": "gain",
+          "scope": "New tenants · administrative sessions",
+          "what": "Okta lists IP binding as a default for new tenants from August 2024. This ties administrative sessions to the sign-in IP address.",
+          "verify": "Confirm the active binding policy in older organizations.",
+          "sources": [
+            {
+              "id": "okta-security-timeline",
+              "title": "Okta rollout record"
+            },
+            {
+              "id": "okta-notification-settings",
+              "title": "Identity Engine settings"
+            },
+            "okta-support-incident"
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-6-2",
+        "kind": "Check setup",
+        "note": "On for new · IP exceptions",
+        "effect": "check",
+        "scope": "New tenants default on · check older orgs and exempt addresses",
+        "what": "New tenants start with IP binding for Admin Console sessions. Changing IP normally ends a bound session, subject to configured exceptions.",
+        "change": "Older tenants can use network-based binding or other settings. Verify the organization’s effective configuration.",
+        "revoke": "An address change within an exempt zone may leave the session active. Explicitly end departing administrators’ sessions.",
+        "verify": "Review exempt addresses, session timeouts and the result of moving between trusted and untrusted networks.",
+        "sources": [
+          "okta-admin-session-timeline",
+          {
+            "id": "okta-notification-settings",
+            "title": "Identity Engine settings"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Admin policy edits",
+      "subtitle": "Protected Actions",
+      "history": [
+        {
+          "id": "okta-2-0",
+          "when": "2025-04",
+          "kind": "Default on",
+          "note": "Step-up checks",
+          "effect": "gain",
+          "scope": "New tenants · Identity Engine and Classic Engine",
+          "what": "Okta reported default step-up verification for protected administrative policy changes in new tenants.",
+          "verify": "Check the effective Protected Actions settings, especially in older organizations.",
+          "sources": [
+            "okta-security-timeline"
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-2-1",
+        "kind": "Check setup",
+        "note": "On for new tenants",
+        "effect": "check",
+        "scope": "New tenants default on · existing orgs can select protected actions",
+        "what": "New tenants start with extra verification for protected policy changes. The chosen actions and time since authentication determine whether a prompt appears.",
+        "change": "Existing organizations may have a different list of protected actions and a different prompt interval.",
+        "revoke": "Revoking the editor’s access leaves their previous policy changes in place. Review the change log.",
+        "verify": "Check which policy changes trigger a prompt for local and federated admins.",
+        "sources": [
+          {
+            "id": "okta-security-timeline",
+            "title": "Okta · new tenant defaults"
+          },
+          "okta-protected-actions"
+        ]
+      }
+    },
+    {
+      "name": "App sign-in",
+      "subtitle": "New authentication policies",
+      "history": [
+        {
+          "id": "okta-1-0",
+          "when": "2025-03",
+          "kind": "Default on",
+          "note": "Two factor types",
+          "effect": "gain",
+          "scope": "New Identity Engine policies · initial selection",
+          "what": "The default selection when creating a new Identity Engine authentication policy changed to require two factor types.",
+          "verify": "Inspect older policies, individual policy rules and the applications assigned to them.",
+          "sources": [
+            "okta-security-timeline"
+          ]
+        },
+        {
+          "id": "okta-1-1",
+          "when": "2025-04",
+          "kind": "Expanded",
+          "note": "Phishing resistance",
+          "effect": "gain",
+          "scope": "New Identity Engine policies · users with eligible enrollment",
+          "what": "New authentication and account management policies defaulted to phishing-resistant authentication for users already enrolled in a suitable authenticator.",
+          "verify": "Check eligible enrollment and existing policies. The enrollment condition limits who receives this protection.",
+          "sources": [
+            "okta-security-timeline"
+          ]
+        },
+        {
+          "id": "okta-1-2",
+          "when": "2025-05",
+          "kind": "Default on",
+          "note": "MFA if available",
+          "effect": "gain",
+          "scope": "Classic Engine · new app sign-on rules with factors available",
+          "what": "Okta enabled MFA by default for new Classic Engine app sign-on rules when users had MFA factors available.",
+          "verify": "Review older rules and users without an available factor.",
+          "sources": [
+            {
+              "id": "okta-security-timeline",
+              "title": "Okta · new tenant defaults"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-1-3",
+        "kind": "Check setup",
+        "note": "Existing app policies vary",
+        "effect": "check",
+        "scope": "Existing and new apps · engine, policy and enrollment matter",
+        "what": "New Identity Engine policies default to two factor types. The phishing-resistant requirement depends on eligible enrollment. Classic Engine uses different rules.",
+        "change": "Existing app assignments and older rules can differ from the defaults for newly created policies.",
+        "revoke": "Changing sign-in requirements leaves downstream sessions to review under the app’s own logout policy.",
+        "verify": "Test the same application with an enrolled user and one without phishing-resistant enrollment. Identify which rule each matches.",
+        "sources": [
+          {
+            "id": "okta-security-timeline",
+            "title": "Okta · new tenant defaults"
+          },
+          "okta-app-sign-in-rules"
+        ]
+      }
+    },
+    {
+      "name": "Passkey assurance",
+      "subtitle": "User verification and sync",
+      "history": [
+        {
+          "id": "okta-12-0",
+          "when": "2026-05",
+          "kind": "New defaults",
+          "note": "Verification",
+          "effect": "info",
+          "scope": "Identity Engine · WebAuthn configuration",
+          "what": "Okta documented Preferred user verification as the default across organizations and passkeys as the default configuration for new organizations. Users still need to enroll.",
+          "verify": "Check enrollment policy and configured verification requirements independently.",
+          "sources": [
+            "okta-identity-engine-2026-05-0"
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-12-1",
+        "kind": "Preferred",
+        "note": "Verification optional",
+        "effect": "check",
+        "scope": "Identity Engine · WebAuthn passkeys and security keys",
+        "what": "Preferred verification asks for a PIN or biometric where supported. A device without that capability can still enroll and sign in. New organizations default to passkeys.",
+        "change": "Blocking known syncable passkeys targets new enrollments. It does not attest hardware or establish the properties of earlier registrations.",
+        "revoke": "Retiring one device can leave a synced passkey usable elsewhere. Remove the affected registration in Okta.",
+        "verify": "Compare enrollment and sign-in rules. Check whether existing credentials meet both verification and device-binding requirements.",
+        "sources": [
+          "okta-passkey-enrollment-and-verification",
+          "okta-identity-engine-2026-05-0"
+        ]
+      }
+    },
+    {
+      "name": "Self-service recovery",
+      "subtitle": "Enrollment and replacement",
+      "history": [],
+      "current": {
+        "id": "okta-11-0",
+        "kind": "By policy",
+        "note": "Recovery can differ",
+        "effect": "check",
+        "scope": "Okta Identity Engine · Account management, enrollment and password policies",
+        "what": "The account management policy’s catch-all rule uses two factors for profile edits. Separate rules can govern adding or removing authenticators, password recovery and unlock.",
+        "change": "A tenant can use account management for enrollment while keeping legacy password-policy recovery and unlock methods.",
+        "revoke": "Replacing one factor can leave alternate recovery paths. Review all enrolled factors and end suspect sessions.",
+        "verify": "Test losing the strongest factor. Identify the proof required to enroll its replacement, reset a password and unlock the account.",
+        "sources": [
+          "okta-account-management-rules",
+          "okta-legacy-recovery-methods"
+        ]
+      }
+    },
+    {
+      "name": "Help desk resets",
+      "subtitle": "Delegated recovery",
+      "history": [
+        {
+          "id": "okta-5-0",
+          "when": "2023-09",
+          "kind": "Documented",
+          "note": "Scoped roles",
+          "effect": "info",
+          "what": "After attacks on help desks, Okta recommended limiting support staff to specific actions and user groups through custom admin roles. This date marks the guidance.",
+          "verify": "Check which support roles can reset authentication factors and which users those roles cover.",
+          "sources": [
+            "okta-support-roles",
+            "okta-help-desk-incidents"
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-5-1",
+        "kind": "Check setup",
+        "note": "Reset authority",
+        "effect": "check",
+        "scope": "Help desk roles · delegated user and group scope",
+        "what": "The Help Desk role can reset factors for the users it covers. Okta reserves management of users and groups with administrator privileges for super admins.",
+        "change": "Check whether older support groups gained a wider reset scope as teams or directory assignments changed.",
+        "revoke": "Removing the support role leaves previous resets in effect. Review replacement factors on affected accounts.",
+        "verify": "Check how support verifies the caller and which groups and factors the help desk can reset.",
+        "sources": [
+          "okta-help-desk-permissions",
+          "okta-admin-role-boundaries"
+        ]
+      }
+    },
+    {
+      "name": "Federation trust",
+      "subtitle": "External sign-in providers",
+      "history": [
+        {
+          "id": "okta-7-0",
+          "when": "2025-03",
+          "kind": "Available",
+          "note": "Link exclusions",
+          "effect": "info",
+          "what": "Okta Identity Engine added generally available exclusions for administrators and selected users when linking accounts from SAML and OpenID Connect providers.",
+          "verify": "Confirm which groups and privileged users each external provider is authorized to identify.",
+          "sources": [
+            {
+              "id": "okta-august-release",
+              "title": "Okta March release"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-7-1",
+        "kind": "Check setup",
+        "note": "Account linking",
+        "effect": "check",
+        "scope": "Inbound federation · per-provider matching rules",
+        "what": "An inbound provider can authenticate users to Okta. Depending on policy, Okta may link external identities to existing accounts or create users at sign-in.",
+        "change": "When tightening matching rules, review existing account links and users created through just-in-time provisioning.",
+        "revoke": "Removing an upstream assignment can leave an Okta account with other sign-in methods.",
+        "verify": "Check who can authenticate through each provider, how identities match and whether administrators are excluded from linking.",
+        "sources": [
+          "okta-inbound-federation",
+          {
+            "id": "okta-help-desk-incidents",
+            "title": "Cross-tenant incidents"
+          }
+        ]
+      }
+    },
+    {
+      "name": "App offboarding",
+      "subtitle": "Sessions and accounts",
+      "history": [
+        {
+          "id": "okta-10-0",
+          "when": "2024-08",
+          "kind": "Available",
+          "note": "Universal Logout",
+          "effect": "info",
+          "scope": "Identity Threat Protection · supported integrations",
+          "what": "Okta announced Universal Logout for supported integrations with the general release of Identity Threat Protection. It can revoke app sessions in response to risk.",
+          "verify": "Identify which integrations support session or token revocation.",
+          "sources": [
+            "okta-product-release",
+            "okta-launch-coverage"
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-10-1",
+        "kind": "Check setup",
+        "note": "Downstream sessions",
+        "effect": "check",
+        "scope": "Per app · provisioning and logout support vary",
+        "what": "Deactivation blocks access through Okta. Downstream account removal and session termination each depend on the integration and its configuration.",
+        "change": "Adding provisioning or logout support to an app warrants checking accounts created before the integration.",
+        "revoke": "Partial Universal Logout revokes refresh tokens. App sessions can last until access tokens expire or the user signs out.",
+        "verify": "Use a test leaver to check sign-in, app membership and an already-open session. Confirm full or partial logout support.",
+        "sources": [
+          "okta-deactivation",
+          "okta-universal-logout",
+          "okta-full-and-partial-universal-logout"
+        ]
+      }
+    },
+    {
+      "name": "Integration access",
+      "subtitle": "API tokens and apps",
+      "history": [
+        {
+          "id": "okta-8-0",
+          "when": "2025-08",
+          "kind": "Available",
+          "note": "OAuth rotation",
+          "effect": "info",
+          "what": "Okta added Admin Console support for automatic credential rotation with scoped OAuth provisioning between Okta organizations.",
+          "verify": "Review the authority delegated to each connected organization, especially for user and group changes.",
+          "sources": [
+            "okta-august-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-8-1",
+        "kind": "Check setup",
+        "note": "30 days since last use",
+        "effect": "check",
+        "scope": "User API tokens and OAuth service apps · separate lifecycles",
+        "what": "A standard Okta API token inherits its creator’s permissions. OAuth service apps use their own scopes and assigned admin roles.",
+        "change": "Each use resets a standard token’s 30-day lifetime. Old integrations can keep tokens active indefinitely.",
+        "revoke": "Deactivating the creator also deactivates their tokens. Separately revoke grants and keys for independent OAuth service apps.",
+        "verify": "Map active tokens and service apps to their owners. Check effective permissions and recent use before removing a vendor.",
+        "sources": [
+          "okta-api-token-lifecycle",
+          "okta-service-app-permissions",
+          "okta-api-token-lifecycle-2",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    },
+    {
+      "name": "Emergency access",
+      "subtitle": "Administrator recovery",
+      "history": [
+        {
+          "id": "okta-9-0",
+          "when": "2024-03",
+          "kind": "Documented",
+          "note": "Recovery plan",
+          "effect": "info",
+          "what": "Okta published guidance on protecting emergency administrator access if the normal administrative network or privileged access system is unavailable.",
+          "verify": "Identify dependencies shared by routine and emergency sign-in.",
+          "sources": [
+            {
+              "id": "okta-admin-session-timeline",
+              "title": "Okta recovery guidance"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "okta-9-1",
+        "kind": "Check setup",
+        "note": "Admin lockout",
+        "effect": "check",
+        "scope": "All tenants · independent recovery access requires planning",
+        "what": "Independent emergency access requires planning. An account that relies on the usual identity provider or network can fail during the same outage.",
+        "change": "Check whether changes to federation or network restrictions also cut off the recovery account.",
+        "revoke": "After a custodian leaves, replace shared recovery material and verify who can still retrieve it.",
+        "verify": "Test emergency access during a simulated outage, including independent MFA, restricted custody and monitoring of any use.",
+        "sources": [
+          {
+            "id": "okta-admin-session-timeline",
+            "title": "Okta emergency access"
+          }
+        ]
+      }
+    },
+    {
+      "name": "New sign-in alert",
+      "subtitle": "Email notification",
+      "history": [],
+      "current": {
+        "id": "okta-3-0",
+        "kind": "Default off",
+        "note": "New organizations",
+        "effect": "risk",
+        "scope": "New organizations · inspect older notification settings",
+        "what": "New organizations start with email alerts for sign-ins from new or unrecognized clients turned off.",
+        "change": "Enabling the alert covers future recognized events. Use the System Log to investigate earlier sign-ins.",
+        "revoke": "A notification cannot close an unexpected session. Check active sessions and end any unauthorized ones.",
+        "verify": "Check the active brand and delivery address. Test a genuinely new browser with a representative user.",
+        "sources": [
+          "okta-notification-settings"
+        ]
+      }
+    },
+    {
+      "name": "Enrollment alert",
+      "subtitle": "Email notification",
+      "history": [],
+      "current": {
+        "id": "okta-4-0",
+        "kind": "Default on",
+        "note": "New organizations",
+        "effect": "gain",
+        "scope": "New organizations · inspect older notification settings",
+        "what": "New organizations start with email confirmation of authenticator enrollment enabled. This is separate from new sign-in alerts.",
+        "change": "Earlier enrollments remain valid when the alert changes. Confirm existing notification settings in older organizations.",
+        "revoke": "Review and remove unexpected authenticators separately. Check whether they were already used to sign in.",
+        "verify": "Confirm notification delivery for user and administrator enrollment events.",
+        "sources": [
+          "okta-notification-settings"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "In 2023, Okta reported attackers tricking support staff into resetting privileged users’ factors. A separate support incident exposed sessions at five customers.",
+      "sources": [
+        "okta-help-desk-incidents",
+        "okta-support-incident"
+      ]
+    },
+    {
+      "text": "Okta observed unauthorized external identity providers being added to compromised tenants, allowing access under other users’ identities.",
+      "sources": [
+        {
+          "id": "okta-help-desk-incidents",
+          "title": "Okta incident report"
+        }
+      ]
+    }
+  ],
+  "further_reading": [
+    {
+      "id": "okta-security-timeline",
+      "title": "Okta secure-by-design milestones"
+    },
+    {
+      "id": "okta-notification-settings",
+      "title": "General security settings"
+    },
+    "mac-cis-benchmarks",
+    "azure-api-token-controls-vendor-comparison",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

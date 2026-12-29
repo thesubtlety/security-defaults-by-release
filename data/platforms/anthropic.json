@@ -1,0 +1,591 @@
+{
+  "name": "Anthropic",
+  "reviewed": "2026-12-23",
+  "scope": "Compare personal Claude accounts with Team and Enterprise organizations. Verify which account a Claude or Claude Code session uses. The developer Console and API have separate memberships, workspace keys and retention rules.",
+  "current_label": "Applies to",
+  "initial": "anthropic-0-2",
+  "periods": {
+    "2024-06-25": {
+      "release": "Projects",
+      "context": "Chat storage"
+    },
+    "2024-09-10": {
+      "release": "Anthropic",
+      "context": "Enterprise and API"
+    },
+    "2025-05-01": {
+      "release": "Integrations",
+      "context": "Remote MCP"
+    },
+    "2025-05-22": {
+      "release": "Files API",
+      "context": "Beta"
+    },
+    "2025-08-28": {
+      "release": "Personal",
+      "context": "Terms rollout"
+    },
+    "2025-09-11": {
+      "release": "Claude",
+      "context": "Incognito chats"
+    },
+    "2026-04-09": {
+      "release": "Cowork",
+      "context": "General release"
+    },
+    "2026-07-08": {
+      "release": "Console",
+      "context": "Key creation"
+    },
+    "2026-08-14": {
+      "release": "Claude Code",
+      "context": "New sessions"
+    },
+    "2026-08-27": {
+      "release": "Console",
+      "context": "Linked accounts"
+    },
+    "2026-10-31": {
+      "release": "Team + Ent.",
+      "context": "New organizations"
+    },
+    "2026-11-05": {
+      "release": "Enterprise",
+      "context": "Admin API beta"
+    },
+    "2026-12-08": {
+      "release": "Team + Ent.",
+      "context": "New organizations"
+    }
+  },
+  "controls": [
+    {
+      "name": "Model training",
+      "subtitle": "Consent and feedback",
+      "history": [
+        {
+          "id": "anthropic-0-0",
+          "when": "2024-09-10",
+          "kind": "Protected",
+          "note": "Training excluded",
+          "effect": "gain",
+          "scope": "Claude Enterprise · Conversations and content",
+          "what": "Anthropic documented that it would exclude Enterprise conversations and content from model training.",
+          "verify": "Confirm which account was active when the work was done.",
+          "sources": [
+            "anthropic-enterprise-protections"
+          ]
+        },
+        {
+          "id": "anthropic-0-1",
+          "when": "2025-08-28",
+          "kind": "Choice",
+          "note": "Training consent",
+          "effect": "check",
+          "scope": "Free, Pro and Max · Includes Claude Code with a personal account",
+          "what": "New users chose at signup. Existing users were prompted to choose for new or resumed sessions, with up to five years of training retention if allowed.",
+          "verify": "Include older chats that users reopened after opting in.",
+          "sources": [
+            "anthropic-consumer-terms-update"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-0-2",
+        "kind": "By plan",
+        "note": "Feedback can be used",
+        "effect": "check",
+        "scope": "Claude and Claude Code · The signed-in account determines the terms",
+        "what": "Personal users choose whether to contribute chats and coding sessions. The commercial default excludes these, but submitted feedback can include an entire conversation and be used for training.",
+        "change": "Joining a work organization can leave the personal account selectable with its own training preference.",
+        "revoke": "Opting out excludes stored chats from future training runs but cannot reverse training already underway or completed.",
+        "verify": "Check the active account, its training choice and whether members can submit conversation feedback.",
+        "plans": {
+          "personal": "Opt-in for ordinary use. Separate rules cover feedback and safety reviews.",
+          "team": "Training excluded by default. Owners can disable feedback submissions.",
+          "enterprise": "Same commercial exclusion. Check whether owners permit members to submit feedback."
+        },
+        "sources": [
+          "anthropic-consumer-training-choices",
+          "anthropic-changing-training-consent",
+          "anthropic-commercial-model-training",
+          "anthropic-existing-accounts-and-sso"
+        ]
+      }
+    },
+    {
+      "name": "Chat retention",
+      "subtitle": "History and projects",
+      "history": [
+        {
+          "id": "anthropic-1-0",
+          "when": "2024-06-25",
+          "kind": "Introduced",
+          "note": "Project chats",
+          "effect": "info",
+          "scope": "Claude Pro and Team",
+          "what": "Projects grouped conversations with shared reference material, creating a separate place to check for stored work.",
+          "verify": "Include projects in reviews of saved conversations.",
+          "sources": [
+            "anthropic-project-sharing-launch"
+          ]
+        },
+        {
+          "id": "anthropic-1-1",
+          "when": "2025-09-11",
+          "kind": "Introduced",
+          "note": "No history entry",
+          "effect": "gain",
+          "scope": "All chat plans",
+          "what": "Incognito chats launched without a visible history entry or saved memory. Safety retention still applies.",
+          "verify": "Distinguish the user’s history from organizational retention.",
+          "sources": [
+            "anthropic-memory-launch",
+            "anthropic-incognito-chats"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-1-2",
+        "kind": "Indefinite",
+        "note": "Enterprise project chats",
+        "effect": "risk",
+        "scope": "Saved conversations · Custom retention available on Enterprise",
+        "what": "Saved chats generally stay until deleted. Enterprise projects default to indefinite retention, so setting a chat expiry alone leaves conversations inside projects untouched.",
+        "change": "Shortening an Enterprise period immediately schedules older qualifying data for deletion. Opening an ordinary chat restarts its inactivity period.",
+        "revoke": "Removing a member leaves organization data in place. Even Incognito chats can appear in Enterprise compliance exports.",
+        "verify": "Compare a project conversation and a standalone chat against the actual retention periods for each.",
+        "plans": {
+          "personal": "Deleting a chat removes it from history. Backend deletion normally takes up to 30 days.",
+          "team": "Saved history persists. Incognito chats still have a safety retention period.",
+          "enterprise": "Set project expiry separately. Check whether an all-data rule also applies."
+        },
+        "sources": [
+          "anthropic-commercial-data-retention",
+          "anthropic-personal-data-retention",
+          "anthropic-enterprise-retention-rules",
+          "anthropic-former-members-data",
+          "anthropic-incognito-chats"
+        ]
+      }
+    },
+    {
+      "name": "Memory and search",
+      "subtitle": "Reuse of earlier chats",
+      "history": [
+        {
+          "id": "anthropic-2-0",
+          "when": "2025-09-11",
+          "kind": "Introduced",
+          "note": "Memory rollout",
+          "effect": "info",
+          "scope": "Team and Enterprise · Initial release",
+          "what": "Claude began rolling out optional memory across conversations. Enterprise administrators could disable it.",
+          "verify": "Check both organization availability and each member’s choice.",
+          "sources": [
+            "anthropic-memory-launch"
+          ]
+        },
+        {
+          "id": "anthropic-2-1",
+          "when": "2026-10-31",
+          "kind": "Default on",
+          "note": "Member memory",
+          "effect": "risk",
+          "scope": "Most Team and Enterprise organizations created from this date · Pacific time",
+          "what": "Memory started on for members of new organizations unless the same account had already opted out. Older organizations kept member opt-in.",
+          "verify": "Use the original organization creation date even after upgrading.",
+          "sources": [
+            "anthropic-memory-defaults-by-creation-date"
+          ]
+        },
+        {
+          "id": "anthropic-2-2",
+          "when": "2026-12-08",
+          "kind": "Default on",
+          "note": "Chat search",
+          "effect": "risk",
+          "scope": "Most Team and Enterprise organizations created from this date · Pacific time",
+          "what": "Claude began enabling search of previous conversations by default in newly created organizations, separately from saved memory.",
+          "verify": "Check search and memory independently on a representative account.",
+          "sources": [
+            "anthropic-memory-defaults-by-creation-date"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-2-3",
+        "kind": "Varies",
+        "note": "By org creation date",
+        "effect": "check",
+        "scope": "Claude · Organization creation dates in Pacific Time, subject to eligibility",
+        "what": "In most Team and Enterprise organizations, the creation date determines what starts on. Memory defaults on from October 31, 2026 and prior-chat search from December 8, 2026.",
+        "change": "Upgrading keeps the original creation date. Member memory starts off in older organizations. Earlier opt-outs carry over.",
+        "revoke": "Turning memory off can preserve entries. Enterprise custom retention does not cover memories of removed members.",
+        "verify": "Inspect both settings as a member and check project memory before handling material intended to stay in one project.",
+        "plans": {
+          "personal": "Memory starts on. Sensitive topics require a separate choice.",
+          "team": "Owners can disable memory. The member default depends on organization creation date.",
+          "enterprise": "Check creation date, custom roles and eligibility. HIPAA-enabled organizations start with memory off."
+        },
+        "sources": [
+          "anthropic-memory-defaults-by-creation-date",
+          {
+            "id": "anthropic-former-members-data",
+            "title": "Anthropic · Former members’ memories"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SSO enforcement",
+      "subtitle": "Domain and account access",
+      "history": [
+        {
+          "id": "anthropic-3-0",
+          "when": "2024-09-10",
+          "kind": "Available",
+          "note": "Domain capture",
+          "effect": "info",
+          "scope": "Enterprise · Corporate identity",
+          "what": "Enterprise documentation described SSO and domain capture. Automated directory synchronization was still forthcoming.",
+          "verify": "Check whether the identity provider was required for every covered domain.",
+          "sources": [
+            "anthropic-enterprise-protections"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-3-1",
+        "kind": "Check setup",
+        "note": "SSO can be optional",
+        "effect": "check",
+        "scope": "Verified domains · Claude and developer Console have separate enforcement settings",
+        "what": "Verifying a domain alone leaves sign-in unchanged. Owners can require SSO separately for Claude and Console, and provisioning starts invite-only.",
+        "change": "Assigned users can retain earlier personal accounts alongside work accounts. Enforcing SSO can lock out unassigned users on verified domains.",
+        "revoke": "If SSO remains optional, removing identity-provider access can leave email sign-in available for existing accounts.",
+        "verify": "Test both products with a verified-domain account and document how owners recover access if the SSO certificate expires.",
+        "plans": {
+          "personal": "An existing personal account on a work domain can be subject to enforced SSO.",
+          "team": "Owners can require SSO and choose invitation or just-in-time provisioning.",
+          "enterprise": "SSO enforcement and directory synchronization are separate choices. Check both."
+        },
+        "sources": [
+          "anthropic-sso-enforcement",
+          "anthropic-existing-accounts-and-sso",
+          "anthropic-jit-and-scim"
+        ]
+      }
+    },
+    {
+      "name": "Member removal",
+      "subtitle": "Sessions and stored work",
+      "history": [
+        {
+          "id": "anthropic-4-0",
+          "when": "2026-11-05",
+          "kind": "Available",
+          "note": "Sign out member",
+          "effect": "info",
+          "scope": "Enterprise · Session termination",
+          "what": "The Admin API added sign-out across Claude sessions. Membership stays active and the person can sign in again.",
+          "verify": "Ensure the departure process also removes the membership.",
+          "sources": [
+            "anthropic-claude-platform-releases"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-4-1",
+        "kind": "Check setup",
+        "note": "SSO can leave seats",
+        "effect": "check",
+        "scope": "Team and Enterprise · Invitation, just-in-time provisioning or SCIM",
+        "what": "With invitations or ordinary just-in-time (JIT) provisioning, removal is manual. Unassigning someone at the identity provider blocks SSO but leaves the seat occupied.",
+        "change": "With JIT group mapping, still-assigned members who lose all mapped groups can be removed at next SSO. The Primary Owner is excepted.",
+        "revoke": "Removal immediately ends organization access. Adding the same email again restores account history, and organization content remains after removal.",
+        "verify": "Test access and seat removal. Reconcile directory assignments and transfer Primary Owner responsibilities before departure.",
+        "plans": {
+          "personal": "Separate personal data can survive work membership removal. Permanent account deletion can reach it.",
+          "team": "Remove the member directly, including accounts originally added through just-in-time provisioning.",
+          "enterprise": "SCIM can automate removal except for the Primary Owner. Signing out leaves membership intact."
+        },
+        "sources": [
+          "anthropic-jit-and-scim",
+          "anthropic-member-removal-and-return",
+          "anthropic-former-members-data",
+          "anthropic-claude-platform-releases"
+        ]
+      }
+    },
+    {
+      "name": "Chat sharing",
+      "subtitle": "Snapshot audience",
+      "history": [
+        {
+          "id": "anthropic-5-0",
+          "when": "2024-06-25",
+          "kind": "Introduced",
+          "note": "Shared snapshots",
+          "effect": "info",
+          "scope": "Team · Shared project activity",
+          "what": "Team members could publish snapshots of selected conversations to a project’s activity feed.",
+          "verify": "Check the intended audience before sharing project conversations.",
+          "sources": [
+            "anthropic-project-sharing-launch"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-5-1",
+        "kind": "Private",
+        "note": "Org links available",
+        "effect": "gain",
+        "scope": "Chat snapshots · Personal public links and organization invitations",
+        "what": "Chats start private. Team and Enterprise allow organization-wide sharing by default, with public links unavailable and named external invitations off by default.",
+        "change": "New messages stay private until shared again. Restricting organization-wide links preserves specific invitations and can be reversed.",
+        "revoke": "Disabling external sharing removes outside access. Turning it back on requires fresh invitations.",
+        "verify": "Review shared snapshots, including older links and artifacts, from both a colleague’s and an external recipient’s perspective.",
+        "plans": {
+          "personal": "Anyone with a public link can view the snapshot without signing in.",
+          "team": "Sharing starts inside the team. Owners can permit named external recipients.",
+          "enterprise": "Same internal default. External invitations are unavailable with HIPAA-ready or customer-managed encryption configurations."
+        },
+        "sources": [
+          "anthropic-chat-snapshots",
+          "anthropic-external-invitations",
+          "anthropic-public-chat-links"
+        ]
+      }
+    },
+    {
+      "name": "Connectors and MCP",
+      "subtitle": "Third-party credentials",
+      "history": [
+        {
+          "id": "anthropic-6-0",
+          "when": "2025-05-01",
+          "kind": "Introduced",
+          "note": "Remote tools",
+          "effect": "info",
+          "scope": "Claude on web and desktop · Initial rollout",
+          "what": "Remote MCP integrations expanded Claude’s reach beyond local desktop servers. Connected services could supply data and perform actions.",
+          "verify": "Identify the service, credential owner and permissions behind each connector.",
+          "sources": [
+            "anthropic-remote-integrations-launch"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-6-1",
+        "kind": "Check setup",
+        "note": "Shared key widens access",
+        "effect": "check",
+        "scope": "Remote MCP · Includes custom services outside Anthropic’s verification process",
+        "what": "Members normally connect their own accounts after a custom connector is added. A shared key instead gives everyone using that connector the key’s permissions.",
+        "change": "Adding a connector makes it available. Check existing shared credentials before expanding the group that can use it.",
+        "revoke": "Disconnecting leaves the outside account intact. Check grants at the provider and rotate shared credentials known to former members.",
+        "verify": "Compare the access of a limited member through the connector with that person’s permissions directly in the service.",
+        "plans": {
+          "personal": "Individuals can add custom connectors. Free accounts are limited to one.",
+          "team": "Owners add custom connectors. Members can request connectors by default.",
+          "enterprise": "Owners can delegate setup through custom roles. Member requests start off."
+        },
+        "sources": [
+          "anthropic-custom-mcp-connectors",
+          "anthropic-connecting-services"
+        ]
+      }
+    },
+    {
+      "name": "Agent approvals",
+      "subtitle": "Cowork and chat actions",
+      "history": [
+        {
+          "id": "anthropic-7-0",
+          "when": "2026-04-09",
+          "kind": "Available",
+          "note": "All paid plans",
+          "effect": "info",
+          "scope": "All paid plans · General availability",
+          "what": "Cowork became generally available on paid plans, bringing delegated tasks and connected services into routine work.",
+          "verify": "Check who can authorize tools that write to other services.",
+          "sources": [
+            "anthropic-cowork-general-availability"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-7-1",
+        "kind": "By plan",
+        "note": "Auto can approve actions",
+        "effect": "check",
+        "scope": "New Claude experience · Interactive tasks and scheduled runs",
+        "what": "Auto can run connector actions marked as needing approval after automated checks. Manual prompts for new tools, but saved permissions can still allow actions.",
+        "change": "A prior Manual choice can persist in that browser or app during the Auto rollout. Check each surface separately.",
+        "revoke": "Scheduled tasks can still use saved approvals when the organization blocks persistent write approvals for interactive Cowork tasks.",
+        "verify": "Review the mode and approval behavior of one interactive task and one scheduled task using the same connector.",
+        "plans": {
+          "personal": "Auto is rolling out as the default on Pro, Max and Ultra.",
+          "team": "Auto rollout applies to Team. Persistent Cowork write approvals start restricted.",
+          "enterprise": "Manual starts by default except in the Chrome Cowork side panel."
+        },
+        "sources": [
+          "anthropic-chat-and-cowork-actions",
+          "anthropic-cowork-permission-modes",
+          "anthropic-cowork-in-organizations"
+        ]
+      }
+    },
+    {
+      "name": "Claude Code",
+      "subtitle": "Repository permissions",
+      "history": [
+        {
+          "id": "anthropic-8-0",
+          "when": "2026-08-14",
+          "kind": "Rollout",
+          "note": "Auto reviews",
+          "effect": "check",
+          "scope": "Pro, Max and Team · Eligible sessions",
+          "what": "Claude Code began starting eligible sessions in Auto mode. A classifier reviewed actions that would otherwise have prompted a user.",
+          "verify": "Check whether a previously selected starting mode overrides this rollout.",
+          "sources": [
+            "anthropic-auto-mode-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-8-1",
+        "kind": "Auto mode",
+        "note": "Can push without asking",
+        "effect": "risk",
+        "scope": "Claude Code 2.1.283+ · Eligible interactive terminal and VS Code sessions",
+        "what": "Auto is the built-in starting mode. Where repository permissions permit it, Claude can push to the current repository’s default branch without asking the user.",
+        "change": "Explicit starting modes can persist after updates. Earlier versions vary by plan, platform and rollout eligibility.",
+        "revoke": "Changing approval mode cannot undo a push. Review repository history and separately revoke any credentials available to the session.",
+        "verify": "Check the active mode in a fresh session and whether branch protections require review before changes reach the default branch.",
+        "plans": {
+          "personal": "Eligible paid sessions can start in Auto unless the user chose another mode.",
+          "team": "Check managed rules and the actual starting mode for developers.",
+          "enterprise": "Interactive sessions now also default to Auto when eligible. Managed policy can disable it."
+        },
+        "sources": [
+          "anthropic-claude-code-starting-modes",
+          "anthropic-repository-permissions",
+          "anthropic-auto-mode-rollout"
+        ]
+      }
+    },
+    {
+      "name": "API key scope",
+      "subtitle": "People and workloads",
+      "history": [
+        {
+          "id": "anthropic-9-0",
+          "when": "2024-09-10",
+          "kind": "Introduced",
+          "note": "Workspace scope",
+          "effect": "info",
+          "scope": "Claude developer Console · API resources",
+          "what": "Workspaces introduced separate API key groups, roles and spend controls.",
+          "verify": "Map shared applications and development credentials to workspaces.",
+          "sources": [
+            "anthropic-claude-platform-releases"
+          ]
+        },
+        {
+          "id": "anthropic-9-1",
+          "when": "2026-07-08",
+          "kind": "Available",
+          "note": "Key expiry",
+          "effect": "info",
+          "scope": "New API keys and Admin API keys",
+          "what": "Creators gained an expiration choice, including no expiration. Existing keys were unchanged.",
+          "verify": "Inventory earlier keys with no expiry date.",
+          "sources": [
+            "anthropic-claude-platform-releases"
+          ]
+        },
+        {
+          "id": "anthropic-9-2",
+          "when": "2026-08-27",
+          "kind": "Available",
+          "note": "Identity keys",
+          "effect": "gain",
+          "scope": "Personal and service account keys",
+          "what": "Keys could be linked to a person or service account and scoped to one workspace or the organization.",
+          "verify": "Check whether each key belongs to the right identity and workspace.",
+          "sources": [
+            "anthropic-claude-platform-releases"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-9-3",
+        "kind": "Check setup",
+        "note": "Unlinked keys can persist",
+        "effect": "check",
+        "scope": "Developer Console · API access is managed separately from chat seats",
+        "what": "Personal and service account keys follow the linked identity. The default workspace inherits organization roles. Users can still create unlinked workspace keys that act independently.",
+        "change": "Earlier keys gained no automatic expiry. Replace unlinked workspace keys explicitly to bind access to a person or service.",
+        "revoke": "Removal disables the member’s personal keys. Service account and unlinked workspace keys can continue working independently.",
+        "verify": "Audit each key’s owner, reach and expiry. Check which users and services can read files in the default workspace.",
+        "api": true,
+        "sources": [
+          "anthropic-api-key-types-and-expiry",
+          "anthropic-console-workspaces",
+          "anthropic-claude-platform-releases"
+        ]
+      }
+    },
+    {
+      "name": "API data retention",
+      "subtitle": "Requests and file storage",
+      "history": [
+        {
+          "id": "anthropic-10-0",
+          "when": "2025-05-22",
+          "kind": "Introduced",
+          "note": "Reusable uploads",
+          "effect": "info",
+          "scope": "Claude API · Files stored for reuse",
+          "what": "The Files API introduced uploads reusable across requests within a workspace.",
+          "verify": "Identify which applications upload reusable files instead of sending inline request content.",
+          "sources": [
+            "anthropic-claude-platform-releases",
+            "anthropic-files-api-lifecycle"
+          ]
+        }
+      ],
+      "current": {
+        "id": "anthropic-10-1",
+        "kind": "No file expiry",
+        "note": "Set expiry at upload",
+        "effect": "risk",
+        "scope": "Direct Claude API · Standard requests versus workspace files",
+        "what": "Standard request and response content is normally deleted within 30 days, subject to policy, legal and contractual exceptions. Files API uploads are workspace-wide and stay until deleted unless expiry was set.",
+        "change": "File expiry is fixed at upload. Check older files separately and recheck zero-retention eligibility when changing models or features.",
+        "revoke": "Revoking an uploader’s key leaves stored files accessible to other keys with workspace access until deletion or expiry.",
+        "verify": "Check for files without an expiry and confirm that the selected model and endpoint qualify under the actual retention agreement.",
+        "api": true,
+        "sources": [
+          "anthropic-commercial-data-retention",
+          "anthropic-files-api-lifecycle",
+          "anthropic-zero-retention-by-feature",
+          "anthropic-covered-model-exceptions"
+        ]
+      }
+    }
+  ],
+  "context": [],
+  "further_reading": [
+    "mac-cis-benchmarks",
+    "anthropic-privacy-center",
+    {
+      "id": "anthropic-claude-platform-releases",
+      "title": "Anthropic · Developer platform release notes"
+    },
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

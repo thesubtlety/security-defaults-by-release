@@ -1,0 +1,597 @@
+{
+  "name": "OpenAI",
+  "reviewed": "2026-12-23",
+  "scope": "Compare personal ChatGPT accounts with Business (formerly Team) and Enterprise workspaces. Rules follow the active workspace. Regulated plans can differ. The developer API has separate projects, access rules and retention controls.",
+  "current_label": "Applies to",
+  "initial": "openai-0-3",
+  "periods": {
+    "2023-04-25": {
+      "release": "ChatGPT",
+      "context": "History controls"
+    },
+    "2023-05-24": {
+      "release": "ChatGPT",
+      "context": "Link sharing"
+    },
+    "2023-08-28": {
+      "release": "Enterprise",
+      "context": "Workspace launch"
+    },
+    "2024-01-10": {
+      "release": "Team",
+      "context": "Workspace launch"
+    },
+    "2024-04-23": {
+      "release": "API",
+      "context": "Projects"
+    },
+    "2024-09-05": {
+      "release": "ChatGPT",
+      "context": "Memory rollout"
+    },
+    "2025-03-11": {
+      "release": "API",
+      "context": "Responses"
+    },
+    "2025-05-21": {
+      "release": "API",
+      "context": "Remote MCP"
+    },
+    "2025-06-04": {
+      "release": "Team",
+      "context": "SSO and connectors"
+    },
+    "2025-09-25": {
+      "release": "Enterprise",
+      "context": "Project sharing"
+    },
+    "2026-06-08": {
+      "release": "Enterprise",
+      "context": "App approvals"
+    },
+    "2026-11-19": {
+      "release": "Business",
+      "context": "SSO exemptions"
+    }
+  },
+  "controls": [
+    {
+      "name": "Model training",
+      "subtitle": "Who can use prompts",
+      "history": [
+        {
+          "id": "openai-0-0",
+          "when": "2023-04-25",
+          "kind": "Opt-out",
+          "note": "History linked",
+          "effect": "info",
+          "scope": "ChatGPT · Initial history controls",
+          "what": "Turning history off excluded newly started chats from training. The original setting also hid them from chat history.",
+          "verify": "Distinguish this older setting from the separate training preference available today.",
+          "sources": [
+            "openai-history-control-launch"
+          ]
+        },
+        {
+          "id": "openai-0-1",
+          "when": "2023-08-28",
+          "kind": "Excluded",
+          "note": "Enterprise chats",
+          "effect": "gain",
+          "scope": "ChatGPT Enterprise · Launch",
+          "what": "OpenAI excluded company conversations from training under the new Enterprise plan.",
+          "verify": "Identify which workspace held the conversation.",
+          "sources": [
+            "openai-enterprise-launch"
+          ]
+        },
+        {
+          "id": "openai-0-2",
+          "when": "2024-01-10",
+          "kind": "Excluded",
+          "note": "Team chats",
+          "effect": "gain",
+          "scope": "ChatGPT Team · Later renamed Business",
+          "what": "The new Team workspace also excluded business conversations from training by default.",
+          "verify": "Check that users selected Team when entering company data.",
+          "sources": [
+            "openai-team-launch",
+            "openai-business-membership"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-0-3",
+        "kind": "Default on",
+        "note": "Personal training use",
+        "effect": "risk",
+        "scope": "ChatGPT Free, Plus and Pro · Business and Enterprise workspaces",
+        "what": "Training is enabled by default for personal Free, Plus and Pro accounts. The active workspace determines which rules apply.",
+        "change": "A personal opt-out covers new conversations. It leaves existing chat history in place.",
+        "revoke": "Even after opting out, sending feedback can make the entire associated conversation eligible for training.",
+        "verify": "Confirm the active workspace and training choice before entering sensitive data. Check what a feedback report would include.",
+        "plans": {
+          "personal": "Users can opt out while keeping their chat history.",
+          "team": "Training is off unless the organization accepts terms to opt in.",
+          "enterprise": "Training is off unless a separate organizational agreement permits it."
+        },
+        "sources": [
+          "openai-personal-data-controls",
+          "openai-model-improvement-terms"
+        ]
+      }
+    },
+    {
+      "name": "Chat retention",
+      "subtitle": "Removal and restoration",
+      "history": [
+        {
+          "id": "openai-1-0",
+          "when": "2023-04-25",
+          "kind": "Retention",
+          "note": "30 days retained",
+          "effect": "legacy",
+          "scope": "ChatGPT · Original history-off mode",
+          "what": "OpenAI retained new chats for 30 days for abuse monitoring even with history disabled.",
+          "verify": "Distinguish sidebar visibility from deletion.",
+          "sources": [
+            "openai-history-control-launch"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-1-1",
+        "kind": "Retained",
+        "note": "Leaving keeps data",
+        "effect": "check",
+        "scope": "Ordinary and archived chats · Workspace removal differs from deleting a conversation",
+        "what": "Chats persist until deleted or an applicable retention policy removes them. Deletion normally schedules erasure within 30 days, subject to legal, security and de-identification exceptions.",
+        "change": "Archiving preserves the chat. Reinstating a member restores access to content still retained.",
+        "revoke": "Removal immediately ends workspace access. A workspace owner inherits projects and GPTs, without receiving the former member’s private chats.",
+        "verify": "Check a former member’s retained chats and project ownership before restoring access.",
+        "plans": {
+          "personal": "Ordinary and archived chats stay until deleted.",
+          "team": "Removed members’ chats, files and canvas documents remain indefinitely.",
+          "enterprise": "The configured retention period applies after removal, including removal through SCIM."
+        },
+        "sources": [
+          "openai-chat-deletion-and-archival",
+          "openai-member-removal"
+        ]
+      }
+    },
+    {
+      "name": "Memory and history",
+      "subtitle": "Context across chats",
+      "history": [
+        {
+          "id": "openai-11-0",
+          "when": "2024-09-05",
+          "kind": "Expanded",
+          "note": "More plans",
+          "effect": "info",
+          "scope": "ChatGPT Free, Plus, Team and Enterprise",
+          "what": "OpenAI confirmed memory availability across Free, Plus, Team and Enterprise following the initial February test.",
+          "verify": "Check both workspace availability and the user’s own choice.",
+          "sources": [
+            "openai-memory-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-11-1",
+        "kind": "By workspace",
+        "note": "Can reuse earlier chats",
+        "effect": "check",
+        "scope": "ChatGPT · Memory, stored chats and workspace migration",
+        "what": "When enabled, memory can bring prior information into a new conversation. Its availability depends on the account, workspace policy and user settings.",
+        "change": "Turning memory off leaves past chats in place. If re-enabled, ChatGPT can remember information from them again.",
+        "revoke": "Deactivating a Business workspace restricts access to memories. Reactivating it can restore them.",
+        "verify": "Check the active workspace, saved memories and source conversations. Review both personal and work copies after a migration.",
+        "plans": {
+          "personal": "Check saved memories separately from chat history and training preferences.",
+          "team": "Copying eligible memories to Business leaves the originals in the personal workspace.",
+          "enterprise": "Improved memory starts off in Regulated Workspaces. Check role access elsewhere."
+        },
+        "sources": [
+          "openai-memory-and-prior-chats",
+          "openai-memory-in-business"
+        ]
+      }
+    },
+    {
+      "name": "Workspace SSO",
+      "subtitle": "Domains and exceptions",
+      "history": [
+        {
+          "id": "openai-2-0",
+          "when": "2023-08-28",
+          "kind": "Available",
+          "note": "Domain and SSO",
+          "effect": "info",
+          "scope": "Enterprise workspace administrators",
+          "what": "Enterprise introduced domain verification and single sign-on. Administrators could connect the company identity provider.",
+          "verify": "Confirm which domains were verified.",
+          "sources": [
+            "openai-enterprise-launch"
+          ]
+        },
+        {
+          "id": "openai-2-1",
+          "when": "2025-06-04",
+          "kind": "Available",
+          "note": "SAML for Team",
+          "effect": "info",
+          "scope": "ChatGPT Team · Now Business",
+          "what": "Workspace administrators gained the option to enable SAML sign-in.",
+          "verify": "Check whether the workspace actually requires SSO.",
+          "sources": [
+            "openai-business-release-notes"
+          ]
+        },
+        {
+          "id": "openai-2-2",
+          "when": "2026-11-19",
+          "kind": "Exceptions",
+          "note": "External members",
+          "effect": "check",
+          "scope": "Business · External members in workspaces requiring SSO",
+          "what": "Owners gained controls over individual external sign-in exceptions. Some existing members received an exemption to preserve access.",
+          "verify": "Review older external members individually.",
+          "sources": [
+            "openai-business-release-notes",
+            "openai-business-sso-exemptions"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-2-3",
+        "kind": "Conditional",
+        "note": "SSO scope varies",
+        "effect": "check",
+        "scope": "ChatGPT workspaces · Linked API organizations can have distinct sign-in policies",
+        "what": "Setting up single sign-on (SSO) does not itself require everyone to use it. Optional sign-in routes can fall outside the identity provider’s rules.",
+        "change": "Some existing Business external members received exemptions at rollout. New external members have none by default.",
+        "revoke": "Remove workspace and API memberships separately and review exempt accounts when disabling access at the identity provider.",
+        "verify": "Test an ordinary member, an external member and administrator recovery before enforcing SSO.",
+        "plans": {
+          "personal": "Check whether employer domain controls affect a personal work-email account.",
+          "team": "Owners can exempt external members from required SSO for that workspace.",
+          "enterprise": "Review ChatGPT and API policies separately even with a shared identity provider."
+        },
+        "sources": [
+          "openai-product-sign-in-policies",
+          "openai-business-sso-exemptions"
+        ]
+      }
+    },
+    {
+      "name": "Workspace invites",
+      "subtitle": "Who can add members",
+      "history": [],
+      "current": {
+        "id": "openai-3-0",
+        "kind": "Members invite",
+        "note": "Business spare seats",
+        "effect": "risk",
+        "scope": "ChatGPT Business · Eligible invitations with available seats",
+        "what": "Business members can invite people into available seats of the default type. Administrators cannot restrict this while those seats are available.",
+        "change": "Enabling external-domain invitations affects new invitations only. It cannot coexist with required Business SSO.",
+        "revoke": "Cancel outstanding invitations and remove anyone who already joined. Retained content can return on rejoining.",
+        "verify": "Compare pending invitations and spare seats with the approved roster and external-domain policy.",
+        "plans": {
+          "personal": "A personal account has no organization roster to administer.",
+          "team": "Only admins and owners can invite external domains after the owner enables that option.",
+          "enterprise": "Admins and owners invite members. Only owners invite admins or owners."
+        },
+        "sources": [
+          "openai-business-membership",
+          "openai-enterprise-roles",
+          {
+            "id": "openai-business-sso-exemptions",
+            "title": "OpenAI · Business invitation limits and SSO"
+          },
+          "openai-member-removal"
+        ]
+      }
+    },
+    {
+      "name": "Shared links",
+      "subtitle": "Audience and saved copies",
+      "history": [
+        {
+          "id": "openai-4-0",
+          "when": "2023-05-24",
+          "kind": "Alpha",
+          "note": "Chat links",
+          "effect": "info",
+          "scope": "ChatGPT · Limited rollout",
+          "what": "Initial testers could share conversations by link. Recipients could copy a conversation to continue it in their own account.",
+          "verify": "Check what was already shared before revoking a link.",
+          "sources": [
+            "openai-chatgpt-release-notes"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-4-1",
+        "kind": "Link access",
+        "note": "Personal URL holders",
+        "effect": "check",
+        "scope": "ChatGPT · Conversation links created by users",
+        "what": "A personal link exposes a snapshot to anyone who gets the URL. Managed workspace links stay internal but can include later messages.",
+        "change": "Locking an existing chat preserves its shared link. Messages added while locked stay out of the share.",
+        "revoke": "Deleting the link blocks future access through it. Copies saved by recipients remain.",
+        "verify": "Review the audience and preview the shared content before continuing a linked chat.",
+        "plans": {
+          "personal": "Anyone with the link can view the snapshot.",
+          "team": "Internal links only. Business has no workspace-wide switch to turn sharing off.",
+          "enterprise": "Internal links only. Administrators can disable sharing across the workspace."
+        },
+        "sources": [
+          "openai-shared-links",
+          "openai-workspace-wide-sharing-controls"
+        ]
+      }
+    },
+    {
+      "name": "Project sharing",
+      "subtitle": "Files and inherited roles",
+      "history": [
+        {
+          "id": "openai-5-0",
+          "when": "2025-09-25",
+          "kind": "Introduced",
+          "note": "Shared projects",
+          "effect": "info",
+          "scope": "Enterprise · Workspace collaboration",
+          "what": "Project sharing let teams collaborate with common files, instructions and conversation context.",
+          "verify": "Identify which projects contain sensitive prior conversations.",
+          "sources": [
+            "openai-enterprise-release-notes"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-5-1",
+        "kind": "Conditional",
+        "note": "Full project context",
+        "effect": "check",
+        "scope": "ChatGPT projects · Distinct from API projects and single-chat links",
+        "what": "Joining a shared project exposes earlier chats and files. Where allowed, “Anyone with a link” lets any signed-in ChatGPT user with the link join.",
+        "change": "Sharing switches memory to project-only. Removing all collaborators does not switch it back.",
+        "revoke": "Previously copied material can survive project deletion. Removing the project owner from the workspace transfers ownership.",
+        "verify": "Review the audience, editors and group permissions. A broader group role can override a lower individual grant.",
+        "plans": {
+          "personal": "Individual invitations are available, including on Go.",
+          "team": "Workspace invitations can include groups with edit rights.",
+          "enterprise": "Check group visibility and effective access for SCIM-managed groups."
+        },
+        "sources": [
+          "openai-project-sharing",
+          "openai-member-removal"
+        ]
+      }
+    },
+    {
+      "name": "Connected apps",
+      "subtitle": "Sync and live data access",
+      "history": [
+        {
+          "id": "openai-6-0",
+          "when": "2025-06-04",
+          "kind": "Introduced",
+          "note": "Drive sync",
+          "effect": "info",
+          "scope": "Team and Enterprise · Selected connectors",
+          "what": "The Google Drive connector could index content in advance. Admins could scope access by user.",
+          "verify": "Check which users and repositories were included in the original deployment.",
+          "sources": [
+            "openai-business-release-notes"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-6-1",
+        "kind": "Plan defaults",
+        "note": "App access varies",
+        "effect": "check",
+        "scope": "ChatGPT apps and plugins · Standard plans outside Healthcare",
+        "what": "Enabling an app makes it available. What users can read or change depends on the connected account, its provider permissions and the app’s policy.",
+        "change": "Existing Enterprise settings carried over. New domain restrictions can leave earlier connections intact. Administrator-managed sync has ended.",
+        "revoke": "Disconnecting one account leaves other connections active. Previously retrieved content can remain in saved chats.",
+        "verify": "Test access to one allowed and one restricted item with the intended provider account.",
+        "plans": {
+          "personal": "Review the provider account and requested permissions before connecting.",
+          "team": "Apps generally start enabled. Administrators can restrict workspace availability.",
+          "enterprise": "New workspaces start with selected apps on. Later additions generally start off."
+        },
+        "sources": [
+          "openai-workspace-app-defaults",
+          "openai-connected-apps",
+          "openai-connected-accounts",
+          "openai-chat-deletion-and-archival"
+        ]
+      }
+    },
+    {
+      "name": "Action approvals",
+      "subtitle": "Reads and external writes",
+      "history": [
+        {
+          "id": "openai-7-0",
+          "when": "2026-06-08",
+          "kind": "Default",
+          "note": "Important actions",
+          "effect": "check",
+          "scope": "Enterprise · Where app permission controls were available",
+          "what": "The original Important actions setting allowed automatic reads and asked before consequential actions. Admins could set workspace and app-specific rules.",
+          "verify": "Review earlier exceptions alongside the current permission labels.",
+          "sources": [
+            "openai-enterprise-release-notes"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-7-1",
+        "kind": "Automatic",
+        "note": "Low-risk actions",
+        "effect": "check",
+        "scope": "ChatGPT · Authorized apps, subject to workspace and connection overrides",
+        "what": "Without an override, ChatGPT automatically approves actions classified as low risk. Higher-risk actions can require confirmation or be denied.",
+        "change": "Check app and connection overrides after changing the workspace default. Provider consent is separate.",
+        "revoke": "Revoke unused provider grants and inspect changes already made in the connected service.",
+        "verify": "Check whether a connected app can make changes without a prompt and which account it uses.",
+        "plans": {
+          "personal": "Low-risk actions can proceed automatically unless you change permissions.",
+          "team": "Unified Google Drive actions start enabled, subject to provider authorization.",
+          "enterprise": "Unified Google Drive actions start disabled until an administrator enables them."
+        },
+        "sources": [
+          "openai-app-permissions",
+          "openai-connected-apps",
+          "openai-workspace-app-defaults"
+        ]
+      }
+    },
+    {
+      "name": "Local agent access",
+      "subtitle": "Codex and ChatGPT",
+      "history": [],
+      "current": {
+        "id": "openai-12-0",
+        "kind": "Sandboxed",
+        "note": "In-scope edits allowed",
+        "effect": "check",
+        "scope": "Local commands in ChatGPT desktop, Codex CLI and IDE · Client and operating system requirements apply",
+        "what": "Default permissions confine commands to a sandbox. Inside it, the agent can edit files and run commands without a prompt for every step.",
+        "change": "A change to who reviews approval requests can leave the accessible files and network destinations unchanged.",
+        "revoke": "Closing a session leaves prior edits on disk. Review repository changes and any credentials granted to connected tools.",
+        "verify": "Inspect the effective file and network boundaries in the actual client. Check who reviews actions outside those boundaries.",
+        "plans": {
+          "personal": "Check the chosen folder and permissions in the active client.",
+          "team": "Local execution can still send messages and task context to the cloud.",
+          "enterprise": "Check role grants for local computer access from Work Cloud separately."
+        },
+        "sources": [
+          "openai-sandbox-and-action-approval",
+          "openai-local-access-and-workspace-roles",
+          "openai-chatgpt-tools-and-codex"
+        ]
+      }
+    },
+    {
+      "name": "API service keys",
+      "subtitle": "Project access and scope",
+      "history": [
+        {
+          "id": "openai-8-0",
+          "when": "2024-04-23",
+          "kind": "Introduced",
+          "note": "Project keys",
+          "effect": "info",
+          "scope": "OpenAI API · Project owners",
+          "what": "Projects added scoped API keys and service accounts independent of individual users.",
+          "verify": "Identify where a workload relies on a user credential.",
+          "sources": [
+            "openai-api-projects-launch"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-8-1",
+        "kind": "Read and write",
+        "note": "All project resources",
+        "effect": "risk",
+        "scope": "OpenAI API · Newly created service account keys",
+        "what": "A service account belongs to a project. Its new key can read and write all API resources in that project by default.",
+        "change": "Permissions can be narrowed after creation. Review older keys separately when moving workloads into new projects.",
+        "revoke": "Service accounts are independent of staff accounts. Revoke unused keys separately when a maintainer leaves.",
+        "verify": "Compare each service key’s effective permissions with its workload and responsible owner.",
+        "api": true,
+        "sources": [
+          "openai-api-project-roles-and-keys",
+          "openai-api-projects-launch"
+        ]
+      }
+    },
+    {
+      "name": "API retention",
+      "subtitle": "Abuse logs and app state",
+      "history": [
+        {
+          "id": "openai-9-0",
+          "when": "2025-03-11",
+          "kind": "Introduced",
+          "note": "Responses API",
+          "effect": "info",
+          "scope": "OpenAI API · Application developers",
+          "what": "The Responses API introduced a new way to build tool-using applications. Endpoint choice matters for stored application state.",
+          "verify": "Identify clients that moved from Chat Completions to Responses.",
+          "sources": [
+            "openai-responses-api-launch",
+            "openai-api-data-controls"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-9-1",
+        "kind": "Retained",
+        "note": "Two retention periods",
+        "effect": "check",
+        "scope": "OpenAI API · Standard retention, separate from ChatGPT plans",
+        "what": "Training starts off. Standard abuse logs can include content for up to 30 days, subject to exceptions. The Responses API stores response data for at least 30 days by default.",
+        "change": "Disabling response storage leaves standard abuse monitoring in place. Check existing stored objects separately.",
+        "revoke": "When retiring API credentials, separately inventory and delete retained files, conversations and other application objects.",
+        "verify": "Check endpoint-specific storage and approved retention controls for the actual organization and project.",
+        "api": true,
+        "sources": [
+          "openai-api-data-controls",
+          "openai-model-improvement-terms"
+        ]
+      }
+    },
+    {
+      "name": "API tool approvals",
+      "subtitle": "Remote MCP data transfer",
+      "history": [
+        {
+          "id": "openai-10-0",
+          "when": "2025-05-21",
+          "kind": "Introduced",
+          "note": "Remote MCP",
+          "effect": "info",
+          "scope": "OpenAI API · Responses clients",
+          "what": "The Responses API gained support for remote Model Context Protocol servers, bringing third-party services into the data path.",
+          "verify": "List the remote providers used by each application.",
+          "sources": [
+            "openai-mcp-support"
+          ]
+        }
+      ],
+      "current": {
+        "id": "openai-10-1",
+        "kind": "Approval",
+        "note": "Ask before sharing",
+        "effect": "gain",
+        "scope": "OpenAI API · Responses connectors and remote MCP servers",
+        "what": "The API requests approval before sending data to a connector or remote MCP server by default. Developers can waive approval for tools.",
+        "change": "Review older client configurations for explicit approval exemptions when changing the permitted tools.",
+        "revoke": "Revoke downstream access separately. Data already sent follows the external service’s retention rules.",
+        "verify": "Inspect an actual request and verify what the user sees before data leaves the application.",
+        "api": true,
+        "sources": [
+          "openai-remote-mcp-approvals",
+          "openai-api-data-controls"
+        ]
+      }
+    }
+  ],
+  "context": [],
+  "further_reading": [
+    "mac-cis-benchmarks",
+    "openai-enterprise-privacy",
+    "openai-api-data-controls",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

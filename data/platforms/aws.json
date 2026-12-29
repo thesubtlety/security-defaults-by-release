@@ -1,0 +1,798 @@
+{
+  "name": "AWS",
+  "reviewed": "2026-12-23",
+  "scope": "Check how each organization and account was created. An invited account can keep its previous access paths. Regional EC2 settings, account controls and the creation date of an S3 bucket or object can all lead to different results.",
+  "current_label": "Default set by",
+  "initial": "aws-6-1",
+  "periods": {
+    "2010-03": {
+      "release": "Amazon S3",
+      "context": "Object recovery"
+    },
+    "2012-06-11": {
+      "release": "EC2",
+      "context": "IAM roles"
+    },
+    "2016-11": {
+      "release": "CloudTrail",
+      "context": "Data events"
+    },
+    "2017-02-27": {
+      "release": "Organizations",
+      "context": "Service controls"
+    },
+    "2017-07-24": {
+      "release": "Organizations",
+      "context": "Member access"
+    },
+    "2017-08": {
+      "release": "CloudTrail",
+      "context": "Event history"
+    },
+    "2017-12": {
+      "release": "CloudTrail",
+      "context": "Retention"
+    },
+    "2018-06-14": {
+      "release": "CloudTrail",
+      "context": "Event coverage"
+    },
+    "2018-10-30": {
+      "release": "AWS SSO",
+      "context": "Account sessions"
+    },
+    "2018-11": {
+      "release": "Amazon S3",
+      "context": "Public access"
+    },
+    "2019-11-19": {
+      "release": "EC2",
+      "context": "Metadata service"
+    },
+    "2019-12": {
+      "release": "IAM",
+      "context": "External access"
+    },
+    "2021-11": {
+      "release": "Amazon S3",
+      "context": "Ownership"
+    },
+    "2023-01": {
+      "release": "Amazon S3",
+      "context": "Encryption"
+    },
+    "2023-04": {
+      "release": "Amazon S3",
+      "context": "New buckets"
+    },
+    "2023-09-12": {
+      "release": "EC2",
+      "context": "Image sharing"
+    },
+    "2023-10-20": {
+      "release": "EC2",
+      "context": "Sharing default"
+    },
+    "2024-03-25": {
+      "release": "EC2",
+      "context": "Launch defaults"
+    },
+    "2024-05": {
+      "release": "IAM",
+      "context": "Root access"
+    },
+    "2024-08": {
+      "release": "AWS Backup",
+      "context": "Vault isolation"
+    },
+    "2025-06-17": {
+      "release": "IAM",
+      "context": "Root access"
+    },
+    "2026-02-24": {
+      "release": "EC2",
+      "context": "Launch checks"
+    },
+    "2026-07-10": {
+      "release": "Organizations",
+      "context": "Console cutoff"
+    }
+  },
+  "controls": [
+    {
+      "name": "Workload identity",
+      "subtitle": "IAM roles and access keys",
+      "history": [
+        {
+          "id": "aws-6-0",
+          "when": "2012-06-11",
+          "kind": "Introduced",
+          "note": "Role credentials",
+          "effect": "info",
+          "what": "AWS introduced IAM roles for EC2. Applications on an instance could get temporary credentials without carrying a stored access key.",
+          "verify": "Check whether workloads use roles with only the permissions they need.",
+          "sources": [
+            "aws-ec2-role-launch",
+            "aws-iam-guidance"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-6-1",
+        "kind": "No expiry",
+        "note": "IAM user keys",
+        "effect": "risk",
+        "scope": "credential type · IAM user key or temporary role session",
+        "what": "IAM user access keys have no built-in expiry. Moving a workload to temporary role credentials leaves old keys untouched.",
+        "change": "Creating a replacement key leaves the original active until someone deactivates or deletes it.",
+        "revoke": "Disable the retired key and review role sessions previously issued to the workload.",
+        "verify": "Identify keys still used by applications and build systems, then verify ownership, scope and whether temporary access can replace them.",
+        "sources": [
+          "aws-access-keys",
+          "aws-iam-guidance",
+          "aws-key-rotation",
+          "aws-active-role-sessions"
+        ]
+      }
+    },
+    {
+      "name": "EC2 metadata",
+      "subtitle": "Instance role credentials",
+      "history": [
+        {
+          "id": "aws-12-0",
+          "when": "2019-11-19",
+          "kind": "Introduced",
+          "note": "IMDSv2",
+          "effect": "info",
+          "scope": "Amazon EC2 · Instances using the metadata service",
+          "what": "AWS added session-based access to instance metadata with IMDSv2. Supporting version 2 still allowed older clients to use version 1 unless the instance required tokens.",
+          "verify": "Check which instances allow the older metadata protocol and which workloads rely on it.",
+          "sources": [
+            "aws-imdsv2-introduction",
+            "aws-instance-metadata-precedence"
+          ]
+        },
+        {
+          "id": "aws-12-1",
+          "when": "2024-03-25",
+          "kind": "Available",
+          "note": "Region default",
+          "effect": "info",
+          "scope": "Account defaults by Region · New instance launches",
+          "what": "AWS added a regional account default for IMDSv2. Explicit launch settings could override it, and running instances retained their own configuration.",
+          "verify": "Check launch templates and existing instances in every Region used by the account.",
+          "sources": [
+            {
+              "id": "aws-ec2-release-history",
+              "title": "Amazon EC2 · release history"
+            },
+            "aws-instance-metadata-precedence",
+            "aws-regional-defaults-and-enforcement"
+          ]
+        },
+        {
+          "id": "aws-12-2",
+          "when": "2026-02-24",
+          "kind": "Available",
+          "note": "Enforcement",
+          "effect": "info",
+          "scope": "Account-level enforcement by Region · New instance launches",
+          "what": "AWS added an option to reject new launches that allow IMDSv1. Enabling enforcement leaves older instances that already allow version 1 unchanged.",
+          "verify": "Check whether each Region enforces the requirement or merely supplies a default.",
+          "sources": [
+            {
+              "id": "aws-ec2-release-history",
+              "title": "Amazon EC2 · release history"
+            },
+            "aws-regional-defaults-and-enforcement"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-12-3",
+        "kind": "Check setup",
+        "note": "Launch settings and Region",
+        "effect": "check",
+        "scope": "launch settings, regional account policy and the EC2 image",
+        "what": "EC2 supplies temporary role credentials through instance metadata. Launch options, regional defaults and the machine image determine whether IMDSv2 is required.",
+        "change": "Regional enforcement can reject a new launch while an older running instance still accepts IMDSv1.",
+        "revoke": "After removing an instance role, check the remaining lifetime of credentials the workload already received.",
+        "verify": "Check the actual token requirement on existing instances, including older images. Compare launch templates with each Region’s enforcement and review attached roles.",
+        "sources": [
+          "aws-instance-metadata-precedence",
+          "aws-regional-defaults-and-enforcement",
+          "aws-role-credentials-on-ec2",
+          "aws-active-role-sessions"
+        ]
+      }
+    },
+    {
+      "name": "Cross-account roles",
+      "subtitle": "Organization and partner roles",
+      "history": [
+        {
+          "id": "aws-9-2",
+          "when": "2017-07-24",
+          "kind": "Documented",
+          "note": "Admin role",
+          "effect": "check",
+          "scope": "Accounts created through AWS Organizations",
+          "what": "AWS documented an administrative role that lets authorized principals in the management account access new member accounts. Its default name is OrganizationAccountAccessRole.",
+          "verify": "Compare created and invited accounts. A custom role name can conceal an equivalent trust relationship.",
+          "sources": [
+            "aws-creating-accounts-with-an-admin-role",
+            "aws-created-invited-and-project-accounts"
+          ]
+        },
+        {
+          "id": "aws-9-0",
+          "when": "2019-12",
+          "kind": "Available",
+          "note": "Access Analyzer",
+          "effect": "info",
+          "what": "AWS introduced IAM Access Analyzer to flag policies that let other accounts or the public access supported resources, including IAM roles.",
+          "verify": "Check which accounts, regions and resources the external access review covers.",
+          "sources": [
+            "aws-access-analyzer-launch",
+            "aws-reviewing-external-access"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-9-1",
+        "kind": "By origin",
+        "note": "Created vs. invited",
+        "effect": "check",
+        "scope": "how the account joined the organization and whom its roles trust",
+        "what": "New members created through AWS Organizations get an admin role that trusts the management account. Invited members and AWS Settings project accounts do not receive it automatically.",
+        "change": "Leaving the organization keeps the role in place. A former management account or vendor may still have access.",
+        "revoke": "Remove obsolete trust to stop new sessions. Revoke existing role sessions separately if access must end immediately.",
+        "verify": "Review OrganizationAccountAccessRole, custom admin roles and partner roles. Check who can assume each one and whether vendor trust is limited to your customer account.",
+        "sources": [
+          "aws-third-party-access",
+          "aws-reviewing-external-access",
+          "aws-active-role-sessions",
+          "aws-created-invited-and-project-accounts",
+          "aws-roles-retained-after-leaving-an-organization"
+        ]
+      }
+    },
+    {
+      "name": "Service controls",
+      "subtitle": "Organization policies",
+      "history": [
+        {
+          "id": "aws-11-0",
+          "when": "2017-02-27",
+          "kind": "Available",
+          "note": "Permission limits",
+          "effect": "info",
+          "scope": "AWS Organizations · all features enabled",
+          "what": "AWS Organizations became generally available with service control policies (SCPs). These policies cap permissions in member accounts without granting access.",
+          "verify": "Check whether the organization enables all features and which SCPs apply to member accounts.",
+          "sources": [
+            "aws-organizations-launch",
+            "aws-organizations-scp-coverage"
+          ]
+        },
+        {
+          "id": "aws-11-2",
+          "when": "2026-07-10",
+          "kind": "New default",
+          "note": "Exit restricted",
+          "effect": "gain",
+          "scope": "Cutoff · Organizations created through the console after July 10, 2026",
+          "what": "AWS began attaching a policy at the organization root that prevents member accounts from leaving the organization or closing themselves.",
+          "verify": "Check the organization’s creation method and attached policies. Creating a new member in an older organization does not add this policy.",
+          "sources": [
+            "aws-default-controls-for-console-created-organizations"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-11-1",
+        "kind": "By origin",
+        "note": "Creation date and method",
+        "effect": "check",
+        "scope": "when and how the organization was created, plus inherited policies",
+        "what": "FullAWSAccess imposes no limits. Organizations created in the console after July 10, 2026 also get a service control policy (SCP) blocking members from leaving or closing their accounts.",
+        "change": "Older organizations and those created by API, CLI, SDK or CloudFormation need a separate policy. Moving a member changes its inherited restrictions.",
+        "revoke": "Lifting a restriction can restore access through existing IAM grants. Management account identities and service-linked roles are exempt from SCPs.",
+        "verify": "Check the policies attached to the root and the member’s full parent chain. Include delegated administrators in the review.",
+        "sources": [
+          {
+            "id": "aws-organizations-scp-coverage",
+            "title": "AWS · SCP effects"
+          },
+          "aws-default-controls-for-console-created-organizations"
+        ]
+      }
+    },
+    {
+      "name": "Sign-in MFA",
+      "subtitle": "Root and workforce access",
+      "history": [
+        {
+          "id": "aws-7-0",
+          "when": "2024-05",
+          "kind": "Rollout",
+          "note": "Management acct.",
+          "effect": "gain",
+          "what": "AWS began requiring MFA for root users of AWS Organizations management accounts in May 2024. Standalone accounts followed in June.",
+          "verify": "Distinguish the account type and root sign-in from routine administrative access.",
+          "sources": [
+            "aws-mfa-timeline"
+          ]
+        },
+        {
+          "id": "aws-7-1",
+          "when": "2025-06-17",
+          "kind": "Expanded",
+          "note": "All account types",
+          "effect": "gain",
+          "what": "AWS extended the root MFA requirement to member accounts. Organizations can also centrally remove member-account root credentials.",
+          "verify": "Check how each account handles root sign-in and recovery, including centrally managed accounts.",
+          "sources": [
+            "aws-mfa-timeline",
+            "aws-root-access"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-7-2",
+        "kind": "Check setup",
+        "note": "Root vs. other sign-ins",
+        "effect": "check",
+        "scope": "identity type and whether the account was created in or invited to AWS Organizations",
+        "what": "When root sign-in is available, its MFA requirement covers only the root user. IAM users have separate settings, and federated sign-ins rely on the identity provider.",
+        "change": "New member accounts created through AWS Organizations start without root credentials. Invited or older accounts can retain theirs.",
+        "revoke": "After a privileged departure, review who controls root recovery and which delegated administrators can perform privileged tasks.",
+        "verify": "Check which member accounts retain root credentials and who can recover access. Verify MFA for ordinary and privileged identities, including local IAM users.",
+        "sources": [
+          "aws-mfa-scope",
+          "aws-iam-guidance",
+          "aws-root-access-to-member-accounts",
+          "aws-centralized-root-access"
+        ]
+      }
+    },
+    {
+      "name": "Identity Center",
+      "subtitle": "Workforce role sessions",
+      "history": [
+        {
+          "id": "aws-13-0",
+          "when": "2018-10-30",
+          "kind": "Available",
+          "note": "Role duration",
+          "effect": "info",
+          "scope": "AWS Single Sign-On · Now IAM Identity Center",
+          "what": "AWS documented configurable session duration for access to AWS accounts through permission sets.",
+          "verify": "Compare the account role duration with the length of the user’s sign-in to the access portal.",
+          "sources": [
+            "aws-iam-identity-center-history",
+            "aws-permission-set-session-length"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-13-1",
+        "kind": "One hour",
+        "note": "Existing sessions persist",
+        "effect": "check",
+        "scope": "the permission set used to start the AWS account session",
+        "what": "New IAM Identity Center permission sets default to one-hour role sessions. Administrators can extend them to 12 hours.",
+        "change": "Each role session keeps the lifetime it received at sign-in. A shorter duration applies to future sessions.",
+        "revoke": "Removing assignments and ending portal access can leave existing console and CLI role sessions usable until they expire.",
+        "verify": "Check direct and group assignments and the longest session duration. For urgent offboarding, verify that active role sessions are denied access too.",
+        "sources": [
+          "aws-permission-set-session-length",
+          "aws-portal-and-account-sessions",
+          "aws-revoking-workforce-access"
+        ]
+      }
+    },
+    {
+      "name": "Backup isolation",
+      "subtitle": "Independent restoration",
+      "history": [
+        {
+          "id": "aws-10-0",
+          "when": "2024-08",
+          "kind": "Available",
+          "note": "Isolated vaults",
+          "effect": "info",
+          "what": "AWS Backup made logically air-gapped vaults generally available. This vault type includes compliance-mode retention protection and supports restores from a separate account.",
+          "verify": "Identify which critical backups reach an isolated vault and how long each copy survives.",
+          "sources": [
+            "aws-backup-launch",
+            "aws-vault-isolation-and-recovery"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-10-1",
+        "kind": "Check setup",
+        "note": "Separate restore access",
+        "effect": "check",
+        "scope": "the backup plan, destination vault and cross-account restore permissions",
+        "what": "A logically air-gapped vault protects recovery points sent to it. Restoring from another account requires separate authorization and can also require access to a customer-managed encryption key.",
+        "change": "When vaults or keys change, identify the encryption key protecting each older recovery point.",
+        "revoke": "Before retiring a key or role, confirm a separate recovery identity can restore the oldest required copy.",
+        "verify": "Test a recovery without the production administrator account. Confirm access to the backup and any required keys.",
+        "sources": [
+          "aws-vault-isolation-and-recovery",
+          "aws-backup-copy-encryption"
+        ]
+      }
+    },
+    {
+      "name": "AMI sharing",
+      "subtitle": "EC2 machine images",
+      "history": [
+        {
+          "id": "aws-14-0",
+          "when": "2023-09-12",
+          "kind": "Available",
+          "note": "Public block",
+          "effect": "info",
+          "scope": "EC2 · Regional account setting",
+          "what": "EC2 added a block on new attempts to make an Amazon Machine Image (AMI) public. An image already shared publicly remained available.",
+          "verify": "Check public images separately in each Region.",
+          "sources": [
+            "aws-ec2-release-history",
+            "aws-ami-public-sharing-and-account-history"
+          ]
+        },
+        {
+          "id": "aws-14-1",
+          "when": "2023-10-20",
+          "kind": "Default on",
+          "note": "Eligible accounts",
+          "effect": "gain",
+          "scope": "New accounts and eligible existing accounts",
+          "what": "AWS enabled the block by default for new accounts and existing accounts without a public AMI on or after July 15, 2023.",
+          "verify": "Review accounts with past public images, including images later made private. The history cutoff preceded the feature launch.",
+          "sources": [
+            "aws-ec2-release-history",
+            "aws-ami-public-sharing-and-account-history"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-14-2",
+        "kind": "By history",
+        "note": "Public AMIs can remain",
+        "effect": "check",
+        "scope": "account sharing history and the effective policy in each Region",
+        "what": "New accounts block public AMI sharing. Existing accounts with a public AMI on or after July 15, 2023 defaulted to allowing it, even if the image later became private.",
+        "change": "The block stops new public shares. Images already public stay public until their permissions change.",
+        "revoke": "Removing a publisher’s access leaves existing image permissions intact. Withdraw public and account-specific sharing separately.",
+        "verify": "Compare the regional block with the list of public AMIs and named accounts allowed to use each image.",
+        "sources": [
+          "aws-ami-public-sharing-and-account-history",
+          "aws-ec2-release-history",
+          "aws-sharing-with-specific-accounts"
+        ]
+      }
+    },
+    {
+      "name": "S3 versioning",
+      "subtitle": "Object recovery",
+      "history": [
+        {
+          "id": "aws-8-0",
+          "when": "2010-03",
+          "kind": "Available",
+          "note": "Versioning",
+          "effect": "info",
+          "what": "S3 Versioning became generally available. A bucket with versioning enabled can keep previous copies when a user overwrites or deletes an object.",
+          "verify": "Identify the buckets where losing an earlier version would interrupt operations.",
+          "sources": [
+            "aws-s3-versioning-launch",
+            "aws-s3-versioning-defaults"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-8-1",
+        "kind": "Default off",
+        "note": "New buckets",
+        "effect": "risk",
+        "scope": "the versioning state of each general purpose bucket",
+        "what": "S3 Versioning starts off for general purpose buckets. Without version history or a separate backup, overwriting an object can destroy the only copy.",
+        "change": "Enabling versioning preserves existing objects unchanged. It cannot recover content overwritten before activation.",
+        "revoke": "After removing a storage administrator, check who can still change lifecycle rules or permanently delete versions.",
+        "verify": "Test an object restore and check how long lifecycle rules retain old versions. Review who can permanently delete them.",
+        "sources": [
+          "aws-s3-versioning-defaults",
+          "aws-ransomware-guidance",
+          "aws-existing-versions"
+        ]
+      }
+    },
+    {
+      "name": "S3 public access",
+      "subtitle": "Block Public Access",
+      "history": [
+        {
+          "id": "aws-0-0",
+          "when": "2018-11",
+          "kind": "Introduced",
+          "note": "Account or bucket",
+          "effect": "info",
+          "what": "AWS introduced a safeguard that helps prevent public access to buckets and objects. S3 buckets were already private at creation.",
+          "verify": "Review effective public access settings separately from a bucket’s initial permissions.",
+          "sources": [
+            {
+              "id": "aws-amazon-s3-defaults",
+              "title": "AWS"
+            },
+            "aws-launch"
+          ]
+        },
+        {
+          "id": "aws-0-1",
+          "when": "2023-04",
+          "kind": "Blocked",
+          "note": "New buckets",
+          "effect": "gain",
+          "scope": "New buckets · existing bucket settings retained",
+          "what": "By April 27, 2023, S3 enabled Block Public Access for new buckets created by any method in every region. It was already the console default.",
+          "verify": "Review pre-existing buckets and creation templates. The rollout applied to newly created buckets.",
+          "sources": [
+            {
+              "id": "aws-amazon-s3-defaults",
+              "title": "AWS"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-0-2",
+        "kind": "Default on",
+        "note": "New buckets since Apr 2023",
+        "effect": "gain",
+        "scope": "bucket creation date and stricter account or organization controls",
+        "what": "By April 27, 2023, Block Public Access was on for new buckets across all creation methods. Older buckets kept their settings, subject to stricter account or organization controls.",
+        "change": "Stricter public access settings can block older grants without rewriting the underlying bucket policy or ACLs.",
+        "revoke": "Before relaxing an account-wide block, remove public grants that could expose the bucket again.",
+        "verify": "Check effective public access across the bucket, access points and parent account.",
+        "sources": [
+          "aws-public-access-policy-effects",
+          {
+            "id": "aws-amazon-s3-defaults",
+            "title": "AWS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S3 ACLs",
+      "subtitle": "Access control lists",
+      "history": [
+        {
+          "id": "aws-1-0",
+          "when": "2021-11",
+          "kind": "Available",
+          "note": "Disable ACLs",
+          "effect": "info",
+          "what": "S3 added the option to disable access control lists using Bucket owner enforced object ownership.",
+          "verify": "Check Object Ownership and any legacy access grants when reviewing older buckets.",
+          "sources": [
+            "aws-launch-2"
+          ]
+        },
+        {
+          "id": "aws-1-1",
+          "when": "2023-04",
+          "kind": "Default off",
+          "note": "New buckets",
+          "effect": "gain",
+          "scope": "New buckets · existing ACL settings retained",
+          "what": "AWS made disabled ACLs the default for new buckets across all creation methods. The option first appeared in 2021.",
+          "verify": "Check Object Ownership and any legacy access grants when reviewing older buckets.",
+          "sources": [
+            {
+              "id": "aws-amazon-s3-defaults",
+              "title": "AWS"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-1-2",
+        "kind": "Default off",
+        "note": "New buckets since Apr 2023",
+        "effect": "gain",
+        "scope": "the bucket’s creation date and Object Ownership setting",
+        "what": "Since the April 2023 rollout, new general purpose buckets use Bucket owner enforced by default. Object ACLs are disabled. Older buckets can still honor them.",
+        "change": "Disabling ACLs stops S3 from evaluating them. Re-enabling ACLs restores earlier bucket and object grants.",
+        "revoke": "When a partner leaves, check old object grants as well as current bucket policies.",
+        "verify": "Check Object Ownership on older buckets and review grants where ACLs still apply.",
+        "sources": [
+          "aws-restoring-old-acls",
+          {
+            "id": "aws-amazon-s3-defaults",
+            "title": "AWS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S3 encryption",
+      "subtitle": "Server-side protection",
+      "history": [
+        {
+          "id": "aws-2-0",
+          "when": "2023-01",
+          "kind": "Default on",
+          "note": "New uploads",
+          "effect": "gain",
+          "scope": "New writes to new and existing buckets",
+          "what": "All new uploads receive server-side encryption. S3-managed keys provide the baseline when no other encryption is configured.",
+          "verify": "Check objects written before this change separately. AWS did not retroactively encrypt them.",
+          "sources": [
+            "aws-default-encryption-faq"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-2-1",
+        "kind": "Default on",
+        "note": "New uploads, all buckets",
+        "effect": "gain",
+        "scope": "when each object version was written, regardless of bucket age",
+        "what": "S3 automatically encrypts new uploads to all buckets. Objects written before January 5, 2023 can still be unencrypted.",
+        "change": "Changing the bucket default covers new writes. Check older object versions individually when migrating encryption keys.",
+        "revoke": "Before retiring a customer-managed key, identify retained versions and recovery copies that still depend on it.",
+        "verify": "Use S3 Inventory to check the encryption status of objects written before January 5, 2023.",
+        "sources": [
+          "aws-default-encryption-faq"
+        ]
+      }
+    },
+    {
+      "name": "VPC security group",
+      "subtitle": "Within the default group",
+      "history": [],
+      "current": {
+        "id": "aws-5-0",
+        "kind": "Allowed",
+        "note": "Same-group peers",
+        "effect": "risk",
+        "scope": "the rules on the VPC’s default security group and which resources use it",
+        "what": "The default security group permits inbound traffic on all ports from other members of the same group. It also permits all outbound IPv4 traffic and, where configured, IPv6. Network routing and other controls still apply.",
+        "change": "Editing the default group changes the rules for attached workloads. Test new connections separately from established ones.",
+        "revoke": "Removing an allow rule can leave tracked connections open until they time out.",
+        "verify": "Check membership and egress against workload needs. The inbound rule alone does not allow arbitrary internet sources.",
+        "sources": [
+          "aws-default-security-group",
+          "aws-connection-tracking"
+        ]
+      }
+    },
+    {
+      "name": "CloudTrail history",
+      "subtitle": "Management events",
+      "history": [
+        {
+          "id": "aws-3-0",
+          "when": "2017-08",
+          "kind": "Default on",
+          "note": "7 days",
+          "effect": "gain",
+          "scope": "All accounts · seven days of recorded activity",
+          "what": "On August 14, 2017, AWS enabled CloudTrail by default for all accounts, with seven days of event history.",
+          "verify": "Confirm regional coverage and separate retention for longer investigations.",
+          "sources": [
+            "aws-cloudtrail-history"
+          ]
+        },
+        {
+          "id": "aws-3-1",
+          "when": "2017-12",
+          "kind": "Expanded",
+          "note": "90 days",
+          "effect": "gain",
+          "scope": "Recorded events · retention change only",
+          "what": "AWS increased the Event history window from seven to 90 days on December 12, 2017. Coverage expanded separately in 2018.",
+          "verify": "Check which event types CloudTrail recorded during the period under review.",
+          "sources": [
+            {
+              "id": "aws-cloudtrail-history-limits",
+              "title": "AWS"
+            },
+            "aws-cloudtrail-history"
+          ]
+        },
+        {
+          "id": "aws-3-2",
+          "when": "2018-06-14",
+          "kind": "Expanded",
+          "note": "All management",
+          "effect": "gain",
+          "scope": "All accounts · management events only",
+          "what": "Event history began recording all CloudTrail management events. Object reads and other data events still required separate logging.",
+          "verify": "Check whether the action you need is classified as a management or data event.",
+          "sources": [
+            {
+              "id": "aws-cloudtrail-history",
+              "title": "CloudTrail · release history"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-3-3",
+        "kind": "Default on",
+        "note": "90 days per Region",
+        "effect": "gain",
+        "scope": "event type, AWS account and Region",
+        "what": "Each account gets 90 days of management events per Region. Event history has no organization-wide view and excludes data events.",
+        "change": "Creating a trail starts delivery going forward. Preserve earlier regional history before the rolling window closes.",
+        "revoke": "Deleting the trail leaves delivered files in S3. Review access to the destination bucket separately.",
+        "verify": "Confirm an organization trail covers the intended accounts and Regions and delivers to storage with adequate retention.",
+        "sources": [
+          "aws-cloudtrail-history-limits",
+          "aws-trail-deletion"
+        ]
+      }
+    },
+    {
+      "name": "CloudTrail data",
+      "subtitle": "Resource activity",
+      "history": [
+        {
+          "id": "aws-4-0",
+          "when": "2016-11",
+          "kind": "Available",
+          "note": "Opt-in for S3",
+          "effect": "info",
+          "what": "AWS added optional logging for S3 object-level operations in CloudTrail trails.",
+          "verify": "Review event selectors for the resources that need an audit trail. Additional charges can apply.",
+          "sources": [
+            "aws-cloudtrail-history"
+          ]
+        }
+      ],
+      "current": {
+        "id": "aws-4-1",
+        "kind": "Default off",
+        "note": "Opt-in per data source",
+        "effect": "risk",
+        "scope": "the data events selected for each CloudTrail trail",
+        "what": "The default configuration omits resource-level data events such as S3 object operations.",
+        "change": "Adding a resource to an event selector cannot reconstruct previously unrecorded object operations.",
+        "revoke": "After narrowing collection, inspect retention and reader access for data events already delivered to storage.",
+        "verify": "Review event selectors for the resources that need an audit trail. Additional charges can apply.",
+        "sources": [
+          "aws-logging-data-events-with-cloudtrail",
+          "aws-trail-deletion"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "AWS reported in 2025 that exposed long-term credentials were the leading entry point in incidents its response team handled.",
+      "sources": [
+        "aws-incident-response-findings"
+      ]
+    },
+    {
+      "text": "AWS guidance on ransomware in S3 distinguishes recovering earlier object versions from restoring a separate backup under different access credentials.",
+      "sources": [
+        "aws-ransomware-guidance"
+      ]
+    }
+  ],
+  "further_reading": [
+    "aws-amazon-s3-defaults",
+    "aws-azure-and-google-cloud",
+    "aws-history-of-cloud-defaults",
+    "mac-cis-benchmarks",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

@@ -1,0 +1,24 @@
+<section class="panel" id="p-{{key}}" aria-label="{{name}} timeline" data-initial="{{initial}}">
+ <div class="guidebar"><div class="legend">{{legend}}</div>
+ <div class="toolbar">
+  <div class="arrows" hidden id="arrows-{{key}}">
+   <button type="button" id="prev-{{key}}" aria-label="Earlier releases" aria-controls="full-{{key}}">← Earlier</button>
+   <button type="button" id="next-{{key}}" aria-label="Later releases" aria-controls="full-{{key}}">Later →</button>
+  </div>
+  <button id="gap-{{key}}" class="nextgap" type="button" hidden>Current checks ({{gaps}}) →</button>
+ </div>
+ </div>
+ <div class="timeline">
+  <div class="plot">{{grid}}</div>
+  <div class="caption">
+   <span class="row-range" id="range-{{key}}" hidden></span>
+   <span class="related"><span class="keyline"></span>Related milestones</span>
+   <button type="button" class="more" id="more-{{key}}" aria-controls="full-{{key}}" hidden>More controls ↓</button>
+  </div>
+ </div>
+ <div class="cards" aria-live="polite">{{cards}}</div>
+ <details class="reading"><summary>Sources and context</summary>
+ <div class="readinggrid"><div><div class="eyebrow">Selected milestone</div>
+ {{readings}}{{context}}
+ </div><div><div class="eyebrow">How to read this timeline</div><h3>Scope</h3><p>{{scope}}</p><p>Columns represent selected dates and releases at equal intervals. Blank cells have no recorded change. Shaded bands trace earlier defaults or feature availability. A current-only entry means the source establishes today’s behavior without a reliable launch date. Rollout dates can precede adoption in your environment.</p><p>A risky default leaves a common exposure in the stated starting configuration. Depends on setup covers policy choices, exceptions, plan limits and inherited access. Green marks a protective change within its stated scope. {{review_note}} The change and access questions also cover earlier copies, device transfers and recovery when those matter more than accounts. Verify the effective state of your own environment.</p>
+ <h3>Further reading</h3>{{general}}</div></div></details></section>

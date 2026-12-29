@@ -1,0 +1,616 @@
+{
+  "name": "Google Workspace",
+  "reviewed": "2026-12-23",
+  "scope": "Managed Google Workspace accounts. The sign-in profile, licensed edition and reseller relationship can change effective access. Google Cloud covers cloud IAM roles and console access.",
+  "current_label": "Applies to",
+  "initial": "workspace-0-1",
+  "periods": {
+    "2012-04-18": {
+      "release": "Google Apps",
+      "context": "Mail forwarding"
+    },
+    "2015-09-15": {
+      "release": "Google Apps",
+      "context": "Legacy clients"
+    },
+    "2018-03-27": {
+      "release": "G Suite",
+      "context": "Session length"
+    },
+    "2018-04-02": {
+      "release": "Drive",
+      "context": "Access Checker"
+    },
+    "2018-06-21": {
+      "release": "Vault",
+      "context": "Drive retention"
+    },
+    "2019-09-26": {
+      "release": "G Suite",
+      "context": "SAML sign-in"
+    },
+    "2019-11-21": {
+      "release": "G Suite",
+      "context": "App access"
+    },
+    "2020-01-13": {
+      "release": "G Suite",
+      "context": "Super admins"
+    },
+    "2020-10-13": {
+      "release": "Drive",
+      "context": "Trash retention"
+    },
+    "2022-05-12": {
+      "release": "Workspace",
+      "context": "SSO profiles"
+    },
+    "2023-02-13": {
+      "release": "Drive",
+      "context": "Content managers"
+    },
+    "2023-09-28": {
+      "release": "Gmail",
+      "context": "Identity checks"
+    },
+    "2023-12-15": {
+      "release": "Workspace",
+      "context": "Admin accounts"
+    },
+    "2024-08-19": {
+      "release": "Workspace",
+      "context": "Delegation"
+    },
+    "2025-05-01": {
+      "release": "Workspace",
+      "context": "Legacy clients"
+    },
+    "2026-04-09": {
+      "release": "Drive",
+      "context": "Folder access"
+    },
+    "2026-06-24": {
+      "release": "Groups",
+      "context": "External members"
+    }
+  },
+  "controls": [
+    {
+      "name": "Administrator 2SV",
+      "subtitle": "Two-step verification",
+      "history": [
+        {
+          "id": "workspace-0-0",
+          "when": "2023-12-15",
+          "kind": "Rollout",
+          "note": "Admin 2SV",
+          "effect": "gain",
+          "scope": "Admin accounts · phased by organization",
+          "what": "Google announced that it had begun requiring two-step verification (2SV) for administrators. Organizations received separate enforcement schedules.",
+          "verify": "Check the enforcement notice for each organization and compare it with administrator enrollment.",
+          "sources": [
+            "workspace-google-admin-2sv-announcement",
+            "workspace-google-admin-enforcement"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-0-1",
+        "kind": "Rollout",
+        "note": "Phased for existing admins",
+        "effect": "check",
+        "scope": "Admin accounts · New admins face immediate enforcement once the organization is covered",
+        "what": "Google phases in two-step verification for existing administrators. Enterprise admins who usually use single sign-on still need Google verification for direct sign-in.",
+        "change": "Once an organization is covered, promotion triggers immediate enforcement even while previously assigned administrators follow a rollout schedule.",
+        "revoke": "Removing an admin role leaves the underlying account to review for active sessions, recovery methods and delegated access.",
+        "verify": "Check both enrollment and enforcement for super admins and delegated admins, including any who normally use single sign-on.",
+        "sources": [
+          "workspace-google-admin-enforcement",
+          "workspace-google-sign-in-cookie-reset"
+        ]
+      }
+    },
+    {
+      "name": "Workforce SSO",
+      "subtitle": "SAML and verification",
+      "history": [
+        {
+          "id": "workspace-10-0",
+          "when": "2019-09-26",
+          "kind": "Default off",
+          "note": "Post-SSO checks",
+          "effect": "risk",
+          "scope": "G Suite · SAML sign-in through a third-party identity provider",
+          "what": "Google introduced optional risk-based challenges and two-step verification (2SV) after SAML sign-in. The additional Google checks were off by default.",
+          "verify": "Identify which accounts relied entirely on the identity provider for multifactor authentication.",
+          "sources": [
+            "workspace-google-saml-verification-launch",
+            "workspace-google-post-sso-verification"
+          ]
+        },
+        {
+          "id": "workspace-10-1",
+          "when": "2022-05-12",
+          "kind": "Preview",
+          "note": "Multiple profiles",
+          "effect": "info",
+          "scope": "Workspace · Multi-provider SSO beta",
+          "what": "Google added a beta for assigning different single sign-on profiles to different groups or organizational units. Users in the same tenant could sign in through different providers.",
+          "verify": "Check profile assignments for staff, contractors and acquired teams.",
+          "sources": [
+            "workspace-google-multiple-sso-profiles"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-10-2",
+        "kind": "By profile",
+        "note": "Legacy skips Google 2SV",
+        "effect": "check",
+        "scope": "SAML users · Legacy organization profile and other SSO profiles have different defaults",
+        "what": "The legacy profile skips Google’s additional challenges and 2SV by default. Other SAML profiles apply risk-based challenges and configured Google 2SV by default.",
+        "change": "Moving a user from the legacy profile can introduce Google challenges even if the identity provider is unchanged.",
+        "revoke": "End upstream sessions and reset Google sign-in cookies. Check direct Google sign-in separately for accounts with that option.",
+        "verify": "Compare the profile assigned to each user group with the identity provider’s MFA requirements and Google’s post-login checks.",
+        "sources": [
+          "workspace-google-post-sso-verification",
+          {
+            "id": "workspace-google-admin-enforcement",
+            "title": "Google · administrator sign-in"
+          },
+          "workspace-google-sign-in-cookie-reset"
+        ]
+      }
+    },
+    {
+      "name": "Web sessions",
+      "subtitle": "Sign-out and revocation",
+      "history": [
+        {
+          "id": "workspace-11-0",
+          "when": "2018-03-27",
+          "kind": "Available",
+          "note": "Duration policy",
+          "effect": "info",
+          "scope": "G Suite Business, Enterprise and Education · Web sessions",
+          "what": "Google gave administrators control over the two-week web session duration. Native mobile apps followed separate sign-in rules.",
+          "verify": "Check whether privileged and shared-device users received a shorter session policy.",
+          "sources": [
+            "workspace-google-web-session-controls",
+            "workspace-google-session-limits-and-exceptions"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-11-1",
+        "kind": "14-day default",
+        "note": "Admin console · one hour",
+        "effect": "check",
+        "scope": "Google web services · Native mobile and OAuth app sessions follow separate rules",
+        "what": "Web sessions normally last 14 days. The Google Admin console uses a fixed one-hour session, while native mobile apps follow different rules.",
+        "change": "Existing sessions keep their old duration until the user signs out and back in.",
+        "revoke": "A live identity-provider session can recreate Google access after a cookie reset. Native mobile sessions have separate reauthentication rules.",
+        "verify": "Compare Google and identity-provider session durations, then test browser, mobile and OAuth access after sign-out.",
+        "sources": [
+          "workspace-google-session-limits-and-exceptions",
+          "workspace-google-sign-in-cookie-reset"
+        ]
+      }
+    },
+    {
+      "name": "Admin recovery",
+      "subtitle": "Super admin access",
+      "history": [
+        {
+          "id": "workspace-1-0",
+          "when": "2020-01-13",
+          "kind": "Rollout",
+          "note": "Mixed defaults",
+          "effect": "info",
+          "scope": "At launch · existing organizations varied by size",
+          "what": "Super admin password self-recovery launched off for new customers and most existing customers. It stayed on for existing organizations with fewer than three super admins or fewer than 500 users.",
+          "verify": "Use the current policy to confirm whether the original recovery option is still available.",
+          "sources": [
+            "workspace-google-recovery-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-1-1",
+        "kind": "Check setup",
+        "note": "Defaults vary by edition",
+        "effect": "check",
+        "scope": "Super admins · In mixed-edition tenants, the administrators’ editions determine the default",
+        "what": "Super admin self-recovery defaults to off for Business Plus and to on for Business Standard. If self-recovery is off, a locked-out admin needs another super admin or Google Support.",
+        "change": "Without an explicit setting, super admins’ editions determine the default. Recheck after changing their licenses.",
+        "revoke": "Before an administrator leaves, transfer recovery contacts and confirm another super admin can restore access.",
+        "verify": "Compare effective recovery settings for two administrators on different editions. Check who can access each recovery address.",
+        "sources": [
+          "workspace-google-super-admin-recovery"
+        ]
+      }
+    },
+    {
+      "name": "Reseller access",
+      "subtitle": "Delegated administration",
+      "history": [],
+      "current": {
+        "id": "workspace-12-0",
+        "kind": "Default on",
+        "note": "Reseller-managed tenants",
+        "effect": "risk",
+        "scope": "Customers added by resellers · Existing customers can revoke access",
+        "what": "A subscription reseller normally receives access to supported Admin console services when it adds a customer. A customer can withdraw that access.",
+        "change": "Adding a second subscription reseller can extend console access to both providers. Review the complete list after a transfer.",
+        "revoke": "Disabling access affects all subscription resellers and can take 24 hours. Check separate support-only grants.",
+        "verify": "Match every subscription reseller and support partner to a current contract and an accountable owner.",
+        "sources": [
+          "workspace-google-new-customer-defaults",
+          "workspace-google-reseller-access-and-revocation"
+        ]
+      }
+    },
+    {
+      "name": "OAuth app access",
+      "subtitle": "Third-party consent",
+      "history": [
+        {
+          "id": "workspace-2-0",
+          "when": "2019-11-21",
+          "kind": "Available",
+          "note": "OAuth controls",
+          "effect": "info",
+          "scope": "All G Suite editions · admin control introduced",
+          "what": "Google began rolling out App access control across G Suite editions. Administrators could inspect OAuth apps and control access to organizational data.",
+          "verify": "Identify apps that have already accessed user data and review the permissions they requested.",
+          "sources": [
+            "workspace-google-app-access-controls"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-2-1",
+        "kind": "Allowed",
+        "note": "Unconfigured apps",
+        "effect": "risk",
+        "scope": "Unconfigured apps · Education can restrict by age",
+        "what": "By default, users can sign in to unconfigured third-party apps and grant them access to unrestricted data. Service restrictions and app-specific permissions narrow that access.",
+        "change": "Restricting a service revokes affected untrusted apps’ existing tokens. Trusted and specifically permitted access need separate review.",
+        "revoke": "Revocation can take 48 hours to appear in the app list. Check data already copied to the provider.",
+        "verify": "Review requested scopes and approved exceptions, then confirm that a restricted service rejects the previously authorized app.",
+        "sources": [
+          "workspace-google-app-access-and-revocation"
+        ]
+      }
+    },
+    {
+      "name": "Domain delegation",
+      "subtitle": "Service and OAuth clients",
+      "history": [
+        {
+          "id": "workspace-3-0",
+          "when": "2024-08-19",
+          "kind": "Available",
+          "note": "Second approval",
+          "effect": "info",
+          "scope": "Eligible organizations · at least two super admins",
+          "what": "Google added optional approval by a second administrator for domain-wide delegation changes. At launch, multi-party approval was off by default.",
+          "verify": "Check whether the edition supports approval and whether delegation changes require it.",
+          "sources": [
+            "workspace-google-delegation-approvals",
+            "workspace-google-multi-party-approval"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-3-1",
+        "kind": "Check setup",
+        "note": "Service and OAuth clients",
+        "effect": "check",
+        "scope": "Domain-wide delegation · Explicit grants to service accounts or OAuth clients",
+        "what": "A service account can act for users across the domain within its granted scopes. Administrators can also authorize an OAuth client so users skip individual consent for the approved scopes.",
+        "change": "Scope edits can take up to 24 hours. Review the original client’s permissions during a vendor migration.",
+        "revoke": "Deleting the client authorization immediately stops dependent apps. Check other authorized client IDs belonging to the same vendor.",
+        "verify": "Check both types of client ID, the scopes each holds and who controls the client. Remove grants for retired integrations and former vendors.",
+        "sources": [
+          "workspace-google-domain-wide-delegation",
+          "workspace-google-delegation-safeguards",
+          "azure-api-token-controls-vendor-comparison"
+        ]
+      }
+    },
+    {
+      "name": "Google Groups",
+      "subtitle": "External membership",
+      "history": [
+        {
+          "id": "workspace-13-0",
+          "when": "2026-06-24",
+          "kind": "Migration",
+          "note": "Members retained",
+          "effect": "info",
+          "scope": "Existing groups · Direct and nested external membership",
+          "what": "Google began reclassifying internal groups that contained outside members as external. The migration preserved those memberships and the access they carried.",
+          "verify": "Check reclassified groups for external users, including people who joined through nested groups.",
+          "sources": [
+            "workspace-google-groups-rollout-and-api-changes",
+            "workspace-google-existing-group-membership"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-13-1",
+        "kind": "Check setup",
+        "note": "API and directory sync",
+        "effect": "check",
+        "scope": "Internal groups · Admin API changes and directory sync can change membership rules",
+        "what": "Internal groups exclude external users. Adding an outsider through a supported admin API or a directory sync can automatically change the group to allow external members.",
+        "change": "The classification rollout preserved existing outsiders by reclassifying affected groups as external, including some previously marked internal.",
+        "revoke": "Removing a direct member can leave another membership path through a nested group or a synchronized directory.",
+        "verify": "Review effective members after synchronization, including nested groups. Check which Drive files and cloud resources those groups can access.",
+        "sources": [
+          "workspace-google-groups-rollout-and-api-changes",
+          "workspace-google-existing-group-membership"
+        ]
+      }
+    },
+    {
+      "name": "Gmail legacy access",
+      "subtitle": "Password-only clients",
+      "history": [
+        {
+          "id": "workspace-4-0",
+          "when": "2015-09-15",
+          "until": "2025-05-01",
+          "kind": "Allowed",
+          "note": "Existing clients",
+          "effect": "legacy",
+          "scope": "Existing customers · previously configured clients",
+          "what": "Google gave administrators the option to block apps that used the account password. Existing customers initially allowed previously configured clients to continue using it.",
+          "verify": "Identify older mail clients and devices that originally relied on account passwords.",
+          "sources": [
+            "workspace-google-legacy-app-controls"
+          ]
+        },
+        {
+          "id": "workspace-4-1",
+          "when": "2025-05-01",
+          "kind": "Removed",
+          "note": "Account password",
+          "effect": "gain",
+          "scope": "Workspace accounts · new and existing clients",
+          "what": "Google ended support for third-party apps and devices that authenticated with the user’s Google Account password alone. May 1 superseded the earlier rollout dates.",
+          "verify": "Check whether legacy mail clients moved to OAuth or still use a separate app password.",
+          "sources": [
+            "workspace-google-password-only-access",
+            "workspace-google-revised-cutoff"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-4-2",
+        "kind": "Removed",
+        "note": "Account passwords",
+        "effect": "gain",
+        "scope": "Workspace Gmail · app passwords are separate",
+        "what": "Third-party mail clients can no longer use the regular account password. OAuth is the standard path, and eligible devices such as scanners can still use a separate app password.",
+        "change": "Previously configured clients also lost ordinary password access. Changing the Google Account password revokes existing app passwords.",
+        "revoke": "When disposing of a device, revoke its app password and check for a separate OAuth authorization.",
+        "verify": "Inventory app passwords issued for mail devices and confirm that each still has an owner and a purpose.",
+        "sources": [
+          "workspace-google-password-only-access",
+          "workspace-google-revoking-app-passwords"
+        ]
+      }
+    },
+    {
+      "name": "Gmail forwarding",
+      "subtitle": "Mail leaving the domain",
+      "history": [
+        {
+          "id": "workspace-5-0",
+          "when": "2012-04-18",
+          "kind": "Available",
+          "note": "Admin control",
+          "effect": "info",
+          "scope": "Gmail · user-configured forwarding",
+          "what": "Google added an administrator option to prevent users from setting up automatic mail forwarding. Users could configure forwarding by default.",
+          "verify": "Check the effective forwarding policy for the users who handle sensitive mail.",
+          "sources": [
+            "workspace-google-forwarding-controls"
+          ]
+        },
+        {
+          "id": "workspace-5-2",
+          "when": "2023-09-28",
+          "kind": "Rollout",
+          "note": "Extra sign-in",
+          "effect": "gain",
+          "scope": "Gmail · Attempts to add a forwarding address from a session Google considers risky",
+          "what": "Google resumed its rollout of identity checks for sensitive actions, including adding a forwarding address. The checks do not disable forwarding.",
+          "verify": "Review who can configure forwarding and which destinations are already active.",
+          "sources": [
+            "workspace-google-gmail-identity-checks"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-5-1",
+        "kind": "Allowed",
+        "note": "User forwarding enabled",
+        "effect": "risk",
+        "scope": "User-controlled forwarding · admin routing is separate",
+        "what": "Gmail allows users to set up automatic forwarding by default, including to personal addresses. The user must configure a destination before any mail is forwarded.",
+        "change": "After restricting user forwarding, inspect existing filters and separately configured administrator routing for the same destination.",
+        "revoke": "Ending forwarding cannot recall mail already delivered to a personal account. Review when the rule was active.",
+        "verify": "Review active forwarding destinations and forwarding filters, including external addresses for privileged mailboxes.",
+        "sources": [
+          "workspace-google-automatic-forwarding",
+          "workspace-google-administrator-routing",
+          "workspace-google-gmail-identity-checks"
+        ]
+      }
+    },
+    {
+      "name": "Drive sharing",
+      "subtitle": "Links and external access",
+      "history": [
+        {
+          "id": "workspace-6-0",
+          "when": "2018-04-02",
+          "kind": "Default on",
+          "note": "Recipients only",
+          "effect": "gain",
+          "scope": "Sharing suggestions · existing policies retained",
+          "what": "Google updated Access Checker to suggest sharing a file only with recipients who needed access. Existing organization settings continued to govern wider sharing.",
+          "verify": "Check which sharing choices users see when they send a Drive link to a new recipient.",
+          "sources": [
+            "workspace-google-access-checker"
+          ]
+        },
+        {
+          "id": "workspace-6-2",
+          "when": "2026-04-09",
+          "kind": "Migration",
+          "note": "Limited access",
+          "effect": "info",
+          "scope": "Existing restricted items · Rapid Release began April 9 and Scheduled Release began April 16",
+          "what": "Google began migrating older sharing exceptions inside shared folders to the limited access model. The migration kept existing access intact.",
+          "verify": "Compare inherited folder access with the people who can actually open limited-access items.",
+          "sources": [
+            "workspace-google-drive-migration"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-6-1",
+        "kind": "Restricted",
+        "note": "General link access only",
+        "effect": "check",
+        "scope": "New My Drive items · Individual grants and folder access apply separately",
+        "what": "General link access defaults to Restricted. A new file in a shared folder can still inherit access, and users can grant access to outsiders where policy permits.",
+        "change": "Turning external sharing off also cuts off external users’ access to items already shared with them.",
+        "revoke": "Removing an individual grant may leave access through a parent folder or group. Downloaded copies remain outside Drive.",
+        "verify": "Compare the current external sharing policy with actual access on new and older files. Include parent folders, groups, links and limited-access exceptions.",
+        "sources": [
+          "workspace-google-general-access-defaults",
+          "workspace-google-external-sharing",
+          "workspace-google-drive-migration",
+          "workspace-google-folder-inheritance"
+        ]
+      }
+    },
+    {
+      "name": "Shared drives",
+      "subtitle": "Members and file guests",
+      "history": [
+        {
+          "id": "workspace-7-0",
+          "when": "2023-02-13",
+          "kind": "Default on",
+          "note": "Folder sharing",
+          "effect": "risk",
+          "scope": "New shared drives · older settings retained",
+          "what": "Content managers gained permission to share folders by default on new shared drives. Existing drives kept their previous behavior unless updated.",
+          "verify": "Compare who can share folders on drives created before and after the rollout.",
+          "sources": [
+            "workspace-google-folder-sharing-rollout"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-7-1",
+        "kind": "Check setup",
+        "note": "Older drives unchanged",
+        "effect": "check",
+        "scope": "Existing drives · controls vary by edition",
+        "what": "A shared drive has its own sharing settings within organization limits. Depending on the effective policy, members can share individual items with nonmembers.",
+        "change": "A changed default affects newly created shared drives. Existing drives can keep earlier sharing rules.",
+        "revoke": "After removing a drive member, check separate group memberships and direct access to individual files or folders.",
+        "verify": "Compare a newly created drive with an older one and test whether an outside account can open a directly shared file.",
+        "sources": [
+          "workspace-google-shared-drive-controls"
+        ]
+      }
+    },
+    {
+      "name": "Drive recovery",
+      "subtitle": "Trash and admin restores",
+      "history": [
+        {
+          "id": "workspace-8-0",
+          "when": "2020-10-13",
+          "kind": "Changed",
+          "note": "30 days",
+          "effect": "info",
+          "scope": "Drive trash · existing and newly trashed items",
+          "what": "Drive began automatically deleting items from trash after 30 days. Items already in trash received a 30-day window from the rollout date.",
+          "verify": "Check whether recovery procedures account for automatic deletion as well as users emptying trash early.",
+          "sources": [
+            "workspace-google-trash-retention"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-8-1",
+        "kind": "Retention",
+        "note": "File vs. account deletion",
+        "effect": "info",
+        "scope": "My Drive · File recovery and account deletion have separate deadlines",
+        "what": "Files normally stay in trash for up to 30 days. After removal from trash, administrators have up to 25 days to recover eligible files.",
+        "change": "An administrator’s restore returns eligible files across the selected dates. Users must reshare restored files.",
+        "revoke": "If the whole account is deleted, admins have up to 20 days to restore that user and recover their Drive files.",
+        "verify": "Confirm whether the file or the entire account was removed, then test which other files return with the selected period.",
+        "sources": [
+          "workspace-google-restoring-drive-files"
+        ]
+      }
+    },
+    {
+      "name": "Vault retention",
+      "subtitle": "Preservation and recovery",
+      "history": [
+        {
+          "id": "workspace-9-0",
+          "when": "2018-06-21",
+          "kind": "Available",
+          "note": "Trash rules",
+          "effect": "info",
+          "scope": "Vault customers · Drive files in trash",
+          "what": "Google Vault added custom retention rules for Drive files moved to trash. Organizations could set preservation periods for this content separately.",
+          "verify": "Identify the retention rules and holds that cover deleted Drive content.",
+          "sources": [
+            "workspace-google-vault-retention-rules"
+          ]
+        }
+      ],
+      "current": {
+        "id": "workspace-9-1",
+        "kind": "Rules needed",
+        "note": "License alone adds none",
+        "effect": "risk",
+        "scope": "Additional Vault retention · Licensed users need an applicable rule or hold",
+        "what": "A Vault license alone adds no extra retention. Vault can export preserved Drive items but cannot restore them directly to Drive.",
+        "change": "Shortening a rule can purge existing data immediately. Releasing a hold immediately subjects the data to applicable retention rules.",
+        "revoke": "Deleting an account can remove even held data. Verify preservation and licensing before offboarding a custodian.",
+        "verify": "Confirm rule and hold coverage by service and test how to retrieve a departing user’s data with an Archived User license.",
+        "sources": [
+          "workspace-google-restoring-drive-files",
+          "workspace-google-preserving-departing-users-data",
+          "workspace-google-setting-up-vault",
+          "workspace-google-retention-rules-and-holds"
+        ]
+      }
+    }
+  ],
+  "context": [],
+  "further_reading": [
+    "mac-cis-benchmarks",
+    {
+      "id": "workspace-google-post-sso-verification",
+      "title": "Google Workspace security guidance"
+    },
+    "azure-api-token-controls-vendor-comparison",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

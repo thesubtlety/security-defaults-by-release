@@ -1,0 +1,719 @@
+{
+  "name": "Google Cloud",
+  "reviewed": "2026-12-23",
+  "scope": "Organization creation dates determine many inherited policies. Project, bucket and VM settings can differ within the same organization. Cloud Build also uses the date of a project’s first build.",
+  "current_label": "Default set by",
+  "initial": "gcp-0-2",
+  "periods": {
+    "2018-01-24": {
+      "release": "Compute Engine",
+      "context": "OS Login"
+    },
+    "2018-03": {
+      "release": "Audit logs",
+      "context": "Documented state"
+    },
+    "2019-02": {
+      "release": "VPC",
+      "context": "Policy added"
+    },
+    "2019-11-18": {
+      "release": "Storage",
+      "context": "Uniform access"
+    },
+    "2021-04": {
+      "release": "IAM",
+      "context": "Federation"
+    },
+    "2021-12-15": {
+      "release": "Storage",
+      "context": "Public access"
+    },
+    "2022-09-28": {
+      "release": "Storage",
+      "context": "Cloud console"
+    },
+    "2023-07-27": {
+      "release": "IAM",
+      "context": "Key expiry"
+    },
+    "2024-02": {
+      "release": "Baseline",
+      "context": "Phased rollout",
+      "label": "Feb–Apr 2024"
+    },
+    "2024-03": {
+      "release": "Storage",
+      "context": "Data recovery"
+    },
+    "2024-05": {
+      "release": "Cloud Build",
+      "context": "Build identity",
+      "label": "May–Jun 2024"
+    },
+    "2024-05-03": {
+      "release": "Baseline",
+      "context": "All new orgs"
+    },
+    "2024-06-16": {
+      "release": "IAM",
+      "context": "Key exposure"
+    },
+    "2025-04-28": {
+      "release": "Google Cloud",
+      "context": "Reseller domains"
+    },
+    "2025-05-12": {
+      "release": "Google Cloud",
+      "context": "Personal accounts"
+    },
+    "2026-08-03": {
+      "release": "Cloud Identity",
+      "context": "New non-SSO orgs"
+    },
+    "2026-10": {
+      "release": "Cloud Identity",
+      "context": "Non-SSO users"
+    }
+  },
+  "controls": [
+    {
+      "name": "Account key limits",
+      "subtitle": "Service accounts",
+      "history": [
+        {
+          "id": "gcp-0-0",
+          "when": "2024-02",
+          "kind": "Rollout",
+          "note": "Some new orgs",
+          "effect": "info",
+          "scope": "Some organizations created February–April 2024",
+          "what": "Some new organizations received baseline constraints on creating or uploading service account keys during the phased rollout.",
+          "verify": "Check effective organization policies. Some organizations created between February and April 2024 also received the baseline.",
+          "sources": [
+            {
+              "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+              "title": "Google"
+            }
+          ]
+        },
+        {
+          "id": "gcp-0-1",
+          "when": "2024-05-03",
+          "kind": "Default on",
+          "note": "New organizations",
+          "effect": "gain",
+          "scope": "Organizations created from May 3, 2024",
+          "what": "The organization baseline blocks creation of persistent service account keys and upload of external public keys.",
+          "verify": "Check effective organization policies. Some organizations created between February and April 2024 also received the baseline.",
+          "sources": [
+            {
+              "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+              "title": "Google"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-0-2",
+        "kind": "Default on",
+        "note": "New orgs from May 3, 2024",
+        "effect": "gain",
+        "scope": "organization creation date and the policy inherited by the project",
+        "what": "Organizations created from May 3, 2024 block service account key creation and upload by default. Older organizations and exempt projects can differ.",
+        "change": "Applying a creation block to an older organization leaves previously issued keys usable until expiry or revocation.",
+        "revoke": "When a deployment owner leaves, disable obsolete service keys and investigate any credentials they already issued.",
+        "verify": "Compare effective project policy with the inventory of active user-managed keys.",
+        "sources": [
+          {
+            "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+            "title": "Google Cloud · security baseline"
+          },
+          "gcp-iam-key-creation-and-exemptions",
+          "gcp-google-cloud-disabling-keys"
+        ]
+      }
+    },
+    {
+      "name": "Key lifetime",
+      "subtitle": "Service account keys",
+      "history": [
+        {
+          "id": "gcp-5-0",
+          "when": "2023-07-27",
+          "kind": "Available",
+          "note": "Time limits",
+          "effect": "info",
+          "what": "Google introduced an organization policy to limit the lifetime of newly created service account keys. It does not assign expiry dates to older keys.",
+          "verify": "Check which projects and folders inherit key expiry rules and whether older keys remain active.",
+          "sources": [
+            "gcp-google-key-expiry-launch"
+          ]
+        },
+        {
+          "id": "gcp-5-1",
+          "when": "2024-06-16",
+          "kind": "Auto-disable",
+          "note": "Detected leaks",
+          "effect": "gain",
+          "what": "Google made automatic disabling the default for service account keys it detects as exposed, including keys found in supported public repositories.",
+          "verify": "Check the effective response policy and remember that a private leak may go undetected.",
+          "sources": [
+            "gcp-google-key-exposure-policy"
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-5-2",
+        "kind": "No expiry",
+        "note": "Where allowed",
+        "effect": "risk",
+        "scope": "the expiry policy when a user-managed key is created",
+        "what": "User-managed service account keys have no default expiry where creation is allowed.",
+        "change": "A new key lifetime policy limits newly created keys. Existing keys keep their original expiration terms.",
+        "revoke": "Disabling a key stops future use of that key. Previously issued short-lived credentials can remain valid until expiry.",
+        "verify": "Check key age, owner and recent use, then assess whether federation can replace long-lived credentials.",
+        "sources": [
+          "gcp-google-cloud-key-lifetime",
+          "gcp-key-rotation",
+          "gcp-google-cloud-disabling-keys"
+        ]
+      }
+    },
+    {
+      "name": "Workload trust",
+      "subtitle": "Federation and build identity",
+      "history": [
+        {
+          "id": "gcp-7-0",
+          "when": "2021-04",
+          "kind": "Available",
+          "note": "Keyless access",
+          "effect": "info",
+          "what": "Google documented Workload Identity Federation for external workloads. A trusted external identity could obtain temporary access without storing a Google service account key.",
+          "verify": "Identify which cloud providers and outside deployment systems can request access.",
+          "sources": [
+            "gcp-google-federation-announcement"
+          ]
+        },
+        {
+          "id": "gcp-7-2",
+          "when": "2024-05",
+          "kind": "New default",
+          "note": "First build",
+          "effect": "check",
+          "scope": "API and CLI builds · Rollout over May and June 2024",
+          "what": "Cloud Build changed its default identity for projects running their first build after the rollout. The same project creation date can lead to different build identities.",
+          "verify": "Compare first build dates and the effective service account. Review trigger identities separately.",
+          "sources": [
+            "gcp-google-cloud-cloud-build-rollout-by-first-build"
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-7-1",
+        "kind": "By workload",
+        "note": "First build or override",
+        "effect": "check",
+        "scope": "the project’s first build date, identity overrides and impersonation grants",
+        "what": "For Cloud Build API and CLI jobs, a first build before the May–June 2024 rollout keeps the legacy Cloud Build account. A later first build uses the Compute Engine default service account.",
+        "change": "Even an older project can use the newer default. Check overrides and earlier Editor grants.",
+        "revoke": "Disabling a federation provider stops new exchanges. Check active tokens and separate service account impersonation grants.",
+        "verify": "Review build and trigger identities. A shared provider can serve unrelated customers. Limit trust to the intended organization and workloads.",
+        "sources": [
+          "gcp-service-account-impersonation",
+          "gcp-third-party-deployment-services",
+          "gcp-google-cloud-token-revocation",
+          "gcp-google-cloud-cloud-build-rollout-by-first-build",
+          "gcp-google-cloud-organization-creation-date-and-baseline-poli"
+        ]
+      }
+    },
+    {
+      "name": "Console sign-in",
+      "subtitle": "MFA rollout by cohort",
+      "history": [
+        {
+          "id": "gcp-9-2",
+          "when": "2025-04-28",
+          "kind": "Rollout",
+          "note": "Resellers",
+          "effect": "info",
+          "scope": "Reseller domain accounts · customer users separate",
+          "what": "Google listed April 28 as the earliest two-step verification requirement for accounts in reseller domains accessing Google Cloud and Firebase consoles. Customers of a reseller have their own schedules.",
+          "verify": "Check whether the account belongs to the reseller domain or a customer organization.",
+          "sources": [
+            "gcp-google-cloud-2sv-schedule"
+          ]
+        },
+        {
+          "id": "gcp-9-3",
+          "when": "2025-05-12",
+          "kind": "Rollout",
+          "note": "Personal users",
+          "effect": "info",
+          "scope": "Personal accounts · console access",
+          "what": "May 12 was the earliest enforcement date for personal Google Accounts using the Google Cloud or Firebase console. This includes personal Gmail accounts with cloud access.",
+          "verify": "Identify personal accounts that still have IAM roles in the organization.",
+          "sources": [
+            "gcp-google-cloud-2sv-schedule"
+          ]
+        },
+        {
+          "id": "gcp-9-4",
+          "when": "2026-08-03",
+          "kind": "Rollout",
+          "note": "After 30 days",
+          "effect": "info",
+          "scope": "New non-SSO organizations · Google Cloud and Firebase",
+          "what": "For non-SSO Cloud Identity organizations created from August 3, Google schedules console two-step verification 30 days after organization creation. This schedule applies to all users accessing the consoles.",
+          "verify": "Match the organization creation date to the console enforcement notice.",
+          "sources": [
+            "gcp-google-cloud-2sv-schedule"
+          ]
+        },
+        {
+          "id": "gcp-9-0",
+          "when": "2026-10",
+          "kind": "Rollout",
+          "note": "Older orgs",
+          "effect": "info",
+          "scope": "Non-SSO Cloud Identity · organizations created before August 3, 2026",
+          "what": "October 20, 2026 was the earliest two-step verification deadline for users in older non-SSO Cloud Identity organizations. These organizations could request one 90-day extension.",
+          "verify": "Check the organization’s effective deadline, extension and enforcement status.",
+          "sources": [
+            {
+              "id": "gcp-google-cloud-2sv-schedule",
+              "title": "Google Cloud 2SV rollout"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-9-1",
+        "kind": "Check setup",
+        "note": "SSO and rollout cohort",
+        "effect": "check",
+        "scope": "account type, SSO and the organization’s creation date",
+        "what": "For non-SSO Cloud Identity organizations created from August 3, 2026, console two-step verification starts after 30 days. Older organizations had an earliest deadline of October 20, 2026. Federated accounts have no listed deadline.",
+        "change": "Non-SSO organizations can opt out. Existing two-step enrollment stays active. The console mandate excludes automated workloads and has no separate gcloud CLI deadline.",
+        "revoke": "Suspending a user alone can leave command-line tokens usable after reactivation. Revoke outstanding credentials separately.",
+        "verify": "Check console enforcement and any opt-out for each organization, then verify MFA at the external identity provider for federated users.",
+        "sources": [
+          {
+            "id": "gcp-google-cloud-2sv-schedule",
+            "title": "Google Cloud 2SV rollout"
+          },
+          "gcp-google-cloud-token-revocation"
+        ]
+      }
+    },
+    {
+      "name": "Project creation",
+      "subtitle": "Domain grants and ownership",
+      "history": [],
+      "current": {
+        "id": "gcp-11-0",
+        "kind": "Domain-wide",
+        "note": "Creator becomes Owner",
+        "effect": "risk",
+        "scope": "organization IAM grants at setup and the identity that creates each project",
+        "what": "At organization creation, all domain users get Project Creator and Billing Account Creator by default. Each project creator becomes Owner of the project they create.",
+        "change": "Restricting who can create projects leaves earlier Owner grants in each project’s own IAM policy.",
+        "revoke": "Removing a creator from an organization-level group can leave direct project ownership intact. Review and transfer access before departure.",
+        "verify": "Check domain-wide creation roles and direct Owners in existing projects. Review access to existing billing accounts separately.",
+        "sources": [
+          "gcp-google-cloud-initial-organization-grants",
+          "gcp-google-cloud-owner-granted-to-each-project-creator",
+          "gcp-google-cloud-project-creator-permissions"
+        ]
+      }
+    },
+    {
+      "name": "Editor grant limits",
+      "subtitle": "Default service accounts",
+      "history": [
+        {
+          "id": "gcp-1-0",
+          "when": "2024-02",
+          "kind": "Rollout",
+          "note": "Some new orgs",
+          "effect": "info",
+          "scope": "Some organizations created February–April 2024",
+          "what": "During the phased rollout, some new organizations received the baseline restriction on automatic Editor grants.",
+          "verify": "Inspect existing IAM bindings separately. Confirm that inherited policies still restrict automatic role grants.",
+          "sources": [
+            {
+              "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+              "title": "Google"
+            }
+          ]
+        },
+        {
+          "id": "gcp-1-1",
+          "when": "2024-05-03",
+          "kind": "Default on",
+          "note": "New organizations",
+          "effect": "gain",
+          "scope": "Organizations created from May 3, 2024",
+          "what": "A baseline constraint prevents automatic grants of the broad Editor role to default service accounts.",
+          "verify": "Inspect existing IAM bindings separately. Confirm that inherited policies still restrict automatic role grants.",
+          "sources": [
+            {
+              "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+              "title": "Google"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-1-2",
+        "kind": "Default on",
+        "note": "New orgs from May 3, 2024",
+        "effect": "gain",
+        "scope": "organization age and the policy in force when the service account was created",
+        "what": "Organizations created from May 3, 2024 start with automatic Editor grants blocked for default service accounts.",
+        "change": "The automatic grant restriction leaves existing Editor assignments and separately authorized manual grants in place.",
+        "revoke": "After removing Editor, check inherited and narrower grants before concluding the service account lost access.",
+        "verify": "Check existing project-level Editor bindings for default service accounts, including projects in older organizations.",
+        "sources": [
+          {
+            "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+            "title": "Google Cloud · security baseline"
+          },
+          "gcp-iam-service-account-types",
+          "gcp-google-cloud-inherited-roles"
+        ]
+      }
+    },
+    {
+      "name": "Domain restrictions",
+      "subtitle": "External IAM sharing",
+      "history": [
+        {
+          "id": "gcp-10-0",
+          "when": "2024-05-03",
+          "kind": "Default on",
+          "note": "Own domain",
+          "effect": "gain",
+          "scope": "Organizations created from May 3, 2024",
+          "what": "Google began enforcing domain-restricted sharing by default for all newly created organizations. The initial policy limits new IAM grants to the organization’s own domain.",
+          "verify": "Check the effective domain restriction on projects with external collaborators.",
+          "sources": [
+            "gcp-google-cloud-domain-restrictions",
+            {
+              "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+              "title": "Google Cloud · security baseline"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-10-1",
+        "kind": "Check setup",
+        "note": "Prior grants can remain",
+        "effect": "check",
+        "scope": "organization creation date and the sharing policy when IAM grants change",
+        "what": "Organizations created from May 3, 2024 restrict new IAM grants by domain by default. Google checks a group’s domain without checking every member’s domain.",
+        "change": "Applying domain restrictions leaves pre-existing external grants intact. Review groups created before the policy changed.",
+        "revoke": "Removing a group member can take hours to propagate, especially through nested groups. Verify effective access afterward.",
+        "verify": "Review external IAM grants and external members of groups with access, especially in older organizations.",
+        "sources": [
+          "gcp-google-cloud-domain-restrictions",
+          "gcp-google-cloud-iam-propagation",
+          "gcp-google-cloud-organization-creation-date-and-baseline-poli"
+        ]
+      }
+    },
+    {
+      "name": "Storage recovery",
+      "subtitle": "Cloud Storage soft delete",
+      "history": [
+        {
+          "id": "gcp-8-0",
+          "when": "2024-03",
+          "kind": "Default on",
+          "note": "Seven days",
+          "effect": "gain",
+          "what": "Cloud Storage rolled out soft delete with a seven-day recovery window for new and existing buckets. This lets owners recover recently deleted or overwritten data.",
+          "verify": "Compare the recovery window with the time needed to detect loss and complete a restore.",
+          "sources": [
+            "gcp-cloud-storage-launch",
+            {
+              "id": "gcp-google-cloud-soft-delete-changes",
+              "title": "Storage recovery windows"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-8-1",
+        "kind": "Check setup",
+        "note": "7 days unless changed",
+        "effect": "check",
+        "scope": "the bucket’s soft-delete duration when data is deleted",
+        "what": "Supported new Cloud Storage buckets default to seven days of soft-delete protection. The effective duration can be changed or protection disabled.",
+        "change": "Soft-delete changes apply to later deletions. Previously deleted objects retain the deadline set when they were deleted.",
+        "revoke": "If the project is removed, recovery depends on the shorter of the project recovery window and bucket retention.",
+        "verify": "Test restoration of critical objects and verify independent recovery arrangements if the project becomes unavailable.",
+        "sources": [
+          "gcp-google-cloud-soft-delete-changes",
+          "gcp-cloud-storage-launch"
+        ]
+      }
+    },
+    {
+      "name": "Bucket access",
+      "subtitle": "Public access block and ACLs",
+      "history": [
+        {
+          "id": "gcp-6-3",
+          "when": "2019-11-18",
+          "kind": "Available",
+          "note": "IAM only",
+          "effect": "info",
+          "scope": "Cloud Storage · Uniform bucket-level access",
+          "what": "Uniform bucket-level access became generally available. It lets a bucket use IAM alone instead of granting access through either IAM or individual object ACLs.",
+          "verify": "Identify objects shared only through ACLs before enabling uniform access. Those grants stop working when the change takes effect.",
+          "sources": [
+            "gcp-google-cloud-cloud-storage-release-notes",
+            "gcp-google-cloud-uniform-access-and-object-acls"
+          ]
+        },
+        {
+          "id": "gcp-6-0",
+          "when": "2021-12-15",
+          "kind": "Available",
+          "note": "Prevention policy",
+          "effect": "info",
+          "what": "Cloud Storage made public access prevention generally available. It can block public grants at the bucket level or through a policy inherited from a parent.",
+          "verify": "Check both the bucket and the project, folder and organization policies.",
+          "sources": [
+            {
+              "id": "gcp-google-cloud-cloud-storage-release-notes",
+              "title": "Cloud Storage releases"
+            },
+            {
+              "id": "gcp-google-cloud-public-grants-and-caches",
+              "title": "Public access prevention"
+            }
+          ]
+        },
+        {
+          "id": "gcp-6-1",
+          "when": "2022-09-28",
+          "kind": "Default on",
+          "note": "Console buckets",
+          "effect": "gain",
+          "what": "Google enabled public access prevention by default for new buckets created in the Cloud console. The creator can change that choice.",
+          "verify": "Check older buckets and buckets created by automation separately.",
+          "sources": [
+            {
+              "id": "gcp-google-cloud-cloud-storage-release-notes",
+              "title": "Cloud Storage releases"
+            }
+          ]
+        },
+        {
+          "id": "gcp-6-4",
+          "when": "2024-05-03",
+          "kind": "Required",
+          "note": "Uniform access",
+          "effect": "gain",
+          "scope": "New organizations · Cloud Storage buckets created under the baseline",
+          "what": "Google’s organization baseline began requiring uniform bucket-level access for new buckets in all newly created organizations. Some earlier organizations received it during the phased rollout.",
+          "verify": "Check the effective policy and older buckets individually. Existing buckets with fine-grained access can retain object ACLs.",
+          "sources": [
+            "gcp-google-cloud-organization-baseline-release-notes",
+            "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+            "gcp-google-cloud-policies-for-new-and-existing-buckets"
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-6-2",
+        "kind": "By setup",
+        "note": "Older ACLs can persist",
+        "effect": "check",
+        "scope": "how the bucket was created, its access mode and inherited policy",
+        "what": "The console defaults public access prevention on. The JSON API defaults to inherited policy. Organizations created from May 3, 2024 also require uniform bucket-level access by default.",
+        "change": "Public access prevention covers existing buckets too. Requiring uniform access leaves older fine-grained buckets using IAM and object access control lists (ACLs) in parallel.",
+        "revoke": "An object ACL can still grant access after IAM removal. Lifting public access prevention can reactivate old public grants.",
+        "verify": "Check public access prevention and uniform access separately. Review older object grants and signed URLs, which public access prevention does not block.",
+        "sources": [
+          "gcp-google-cloud-public-grants-and-caches",
+          "gcp-google-cloud-cloud-storage-release-notes",
+          "gcp-google-cloud-json-api-bucket-defaults",
+          "gcp-google-cloud-policies-for-new-and-existing-buckets",
+          "gcp-google-cloud-uniform-access-and-object-acls",
+          "gcp-google-cloud-organization-creation-date-and-baseline-poli"
+        ]
+      }
+    },
+    {
+      "name": "Default VPC",
+      "subtitle": "Network creation",
+      "history": [
+        {
+          "id": "gcp-2-0",
+          "when": "2019-02",
+          "kind": "Available",
+          "note": "Skip creation",
+          "effect": "info",
+          "what": "Google added an organization policy that can suppress default VPC creation when a project is created.",
+          "verify": "Review the organization’s policy for automatic network creation and check existing projects for broad inbound access.",
+          "sources": [
+            "gcp-google-release-notes"
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-2-1",
+        "kind": "Default on",
+        "note": "Broad remote access rules",
+        "effect": "risk",
+        "scope": "the organization policy in force when the project was created",
+        "what": "Unless organization policy prevents it, a new project gets a default VPC. Its firewall rules allow SSH and Remote Desktop from any IPv4 source.",
+        "change": "Suppressing automatic network creation affects future projects. Older projects require a separate review of networks and firewall rules.",
+        "revoke": "Removing an administrator leaves network rules to review. Retire obsolete source ranges and check which workloads remain reachable.",
+        "verify": "Identify workloads with a reachable network path. Check public addresses, effective firewall rules and which users can authenticate.",
+        "sources": [
+          "gcp-preventative-controls",
+          "gcp-google-cloud-default-networks",
+          "gcp-google-cloud-network-creation",
+          "gcp-google-cloud-default-firewall-rules",
+          "gcp-google-cloud-new-project-networks"
+        ]
+      }
+    },
+    {
+      "name": "VM sign-in",
+      "subtitle": "Linux SSH and OS Login",
+      "history": [
+        {
+          "id": "gcp-12-0",
+          "when": "2018-01-24",
+          "kind": "Available",
+          "note": "OS Login",
+          "effect": "info",
+          "scope": "Compute Engine · Supported Linux images",
+          "what": "OS Login became generally available. It ties SSH access to a Google identity and IAM permissions instead of keys stored in project or VM metadata.",
+          "verify": "Check which projects and individual VMs use OS Login. Availability alone did not migrate existing keys.",
+          "sources": [
+            "gcp-google-cloud-os-login-release-history",
+            "gcp-google-cloud-metadata-keys-and-suspended-users"
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-12-1",
+        "kind": "OS Login off",
+        "note": "Keys can outlast users",
+        "effect": "risk",
+        "scope": "the effective OS Login policy and project or VM settings on Linux",
+        "what": "On supported Linux VMs, OS Login starts off. Compute Engine accepts SSH keys from VM metadata and, by default, project-wide keys.",
+        "change": "Enabling OS Login on a supported VM stops it accepting metadata keys for new connections. Check for VM settings that override the project.",
+        "revoke": "Suspending or deleting a user leaves their unexpired metadata keys usable. With OS Login, suspension blocks new sign-ins through that identity.",
+        "verify": "Compare the effective sign-in method on older and new VMs. Review both project-wide and instance keys for former users.",
+        "sources": [
+          "gcp-google-cloud-metadata-keys-and-suspended-users",
+          "gcp-google-cloud-project-and-instance-ssh-keys",
+          "gcp-google-cloud-enabling-os-login"
+        ]
+      }
+    },
+    {
+      "name": "Admin Activity",
+      "subtitle": "Cloud Audit Logs",
+      "history": [
+        {
+          "id": "gcp-3-0",
+          "when": "2018-03",
+          "kind": "Default on",
+          "note": "Documented",
+          "effect": "gain",
+          "what": "Google documented automatic collection of Admin Activity logs in March 2018. This is an observation date.",
+          "verify": "Distinguish administrative changes from operations that read or write user data.",
+          "sources": [
+            "gcp-google-cloud-blog"
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-3-1",
+        "kind": "Enforced",
+        "note": "Always written",
+        "effect": "gain",
+        "scope": "the audit log category · Admin Activity is mandatory for all projects",
+        "what": "Google Cloud always records administrative changes. Customers cannot disable this audit log category.",
+        "change": "Additional routing leaves the original Admin Activity entries in the source project’s required log bucket for 400 days.",
+        "revoke": "When removing a log reader, check their permissions on both the original bucket and routed copies.",
+        "verify": "Distinguish administrative changes from operations that read or write user data.",
+        "sources": [
+          {
+            "id": "gcp-google-cloud-public-access-and-audit-log-coverage",
+            "title": "Google Cloud · Required logging"
+          },
+          "gcp-google-cloud-log-retention"
+        ]
+      }
+    },
+    {
+      "name": "Data Access",
+      "subtitle": "Cloud Audit Logs",
+      "history": [
+        {
+          "id": "gcp-4-0",
+          "when": "2018-03",
+          "kind": "Default off",
+          "note": "Most services",
+          "effect": "risk",
+          "what": "In March 2018 Google described Data Access logging as opt-in for most services. This date marks documentation of the setting.",
+          "verify": "Review the effective service-level logging configuration, expected volume and cost.",
+          "sources": [
+            "gcp-google-cloud-blog"
+          ]
+        }
+      ],
+      "current": {
+        "id": "gcp-4-1",
+        "kind": "Default off",
+        "note": "Except BigQuery",
+        "effect": "risk",
+        "scope": "the service, inherited audit settings and exemptions",
+        "what": "Most services require explicit enablement of Data Access logs. BigQuery is the documented exception.",
+        "change": "Broader audit settings and exemptions carry into child projects. A project cannot undo an inherited exemption.",
+        "revoke": "When a service account is retired, remove obsolete logging exemptions and verify collection for its replacement.",
+        "verify": "Check coverage, cost and exemptions. Publicly accessible resources can leave anonymous reads unlogged even when Data Access logging is enabled.",
+        "sources": [
+          "gcp-google-cloud-public-access-and-audit-log-coverage",
+          "gcp-google-cloud-audit-configuration"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "In Google Cloud’s first-half 2025 sample, weak or absent credentials and configuration errors were the two leading routes to initial access.",
+      "sources": [
+        "gcp-google-cloud-threat-horizons"
+      ]
+    },
+    {
+      "text": "Google warns that several hosted deployment services share one identity issuer across customers. Restrict that trust relationship to the intended outside workloads.",
+      "sources": [
+        "gcp-third-party-deployment-services"
+      ]
+    }
+  ],
+  "further_reading": [
+    {
+      "id": "gcp-google-cloud-organization-creation-date-and-baseline-poli",
+      "title": "Google Cloud baseline constraints"
+    },
+    "aws-azure-and-google-cloud",
+    "aws-history-of-cloud-defaults",
+    "mac-cis-benchmarks",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

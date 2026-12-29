@@ -1,0 +1,72 @@
+{
+  "mac": {
+    "query": "Apple macOS protection defaults, enrollment, privacy and system updates",
+    "vendor": ["support.apple.com", "developer.apple.com", "www.apple.com"],
+    "watch": ["https://eclecticlight.co/", "https://eclecticlight.co/system-updates/"]
+  },
+  "win": {
+    "query": "Windows client and Server security defaults by edition and upgrade",
+    "vendor": ["learn.microsoft.com", "support.microsoft.com", "blogs.windows.com", "www.microsoft.com"],
+    "watch": ["https://www.thurrott.com/category/microsoft"]
+  },
+  "linux": {
+    "query": "Ubuntu Linux LTS server and desktop installation defaults",
+    "vendor": ["ubuntu.com", "documentation.ubuntu.com", "canonical.com", "docs.docker.com"]
+  },
+  "chrome": {
+    "query": "Google Chrome browser enterprise and unmanaged security changes",
+    "vendor": ["support.google.com", "chromeenterprise.google", "developer.chrome.com", "chromereleases.googleblog.com", "security.googleblog.com", "blog.chromium.org"]
+  },
+  "ad": {
+    "query": "Microsoft Active Directory domain services on-premises hardening and enforcement",
+    "vendor": ["learn.microsoft.com", "support.microsoft.com", "www.microsoft.com"]
+  },
+  "aws": {
+    "query": "AWS new accounts, IAM and resource creation defaults",
+    "vendor": ["aws.amazon.com", "docs.aws.amazon.com"]
+  },
+  "azure": {
+    "query": "Microsoft Entra ID and Azure tenant and subscription security defaults",
+    "vendor": ["learn.microsoft.com", "azure.microsoft.com", "www.microsoft.com"]
+  },
+  "gcp": {
+    "query": "Google Cloud organization policies, projects and workload identity defaults",
+    "vendor": ["cloud.google.com", "docs.cloud.google.com"]
+  },
+  "office": {
+    "query": "Microsoft 365 Exchange Online, SharePoint and Teams security rollouts",
+    "vendor": ["learn.microsoft.com", "support.microsoft.com", "www.microsoft.com", "techcommunity.microsoft.com"]
+  },
+  "workspace": {
+    "query": "Google Workspace administration, Gmail and Drive security changes",
+    "vendor": ["support.google.com", "workspaceupdates.googleblog.com", "knowledge.workspace.google.com"]
+  },
+  "github": {
+    "query": "GitHub.com security changes to repos, organizations, identities and Actions",
+    "vendor": ["docs.github.com", "github.blog"]
+  },
+  "okta": {
+    "query": "Okta workforce tenant authentication and administration security changes",
+    "vendor": ["help.okta.com", "sec.okta.com", "developer.okta.com", "www.okta.com"]
+  },
+  "jira": {
+    "query": "Atlassian Jira Cloud organization and site permissions",
+    "vendor": ["support.atlassian.com", "developer.atlassian.com", "confluence.atlassian.com", "www.atlassian.com"]
+  },
+  "jamf": {
+    "query": "Jamf Pro management privileges and enrollment defaults",
+    "vendor": ["learn.jamf.com", "developer.jamf.com", "support.jamf.com", "www.jamf.com"]
+  },
+  "intune": {
+    "query": "Microsoft Intune enrollment, device management and policy enforcement",
+    "vendor": ["learn.microsoft.com", "www.microsoft.com"]
+  },
+  "openai": {
+    "query": "OpenAI ChatGPT account and workspace controls, API access and data handling",
+    "vendor": ["help.openai.com", "openai.com", "developers.openai.com"]
+  },
+  "anthropic": {
+    "query": "Anthropic Claude plans, Claude Code permissions and API data handling",
+    "vendor": ["support.claude.com", "privacy.claude.com", "platform.claude.com", "www.anthropic.com", "claude.com", "code.claude.com"]
+  }
+}

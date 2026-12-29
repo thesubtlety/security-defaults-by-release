@@ -1,0 +1,639 @@
+{
+  "name": "Ubuntu",
+  "reviewed": "2026-12-23",
+  "scope": "Ubuntu Desktop, Ubuntu Server and prebuilt cloud images can start with different access and recovery settings. Docker and LXD entries apply to hosts running those services. The early update markers distinguish general guidance from explicit Desktop and Server coverage.",
+  "current_label": "Applies to",
+  "initial": "linux-5-1",
+  "periods": {
+    "2006-06": {
+      "release": "6.06 LTS",
+      "context": "Dapper Drake"
+    },
+    "2007-10": {
+      "release": "7.10",
+      "context": "Server"
+    },
+    "2008-04": {
+      "release": "8.04 LTS",
+      "context": "Hardy Heron"
+    },
+    "2012-04": {
+      "release": "12.04 LTS",
+      "context": "Precise Pangolin"
+    },
+    "2012-10": {
+      "release": "12.10",
+      "context": "Quantal Quetzal"
+    },
+    "2016-04": {
+      "release": "16.04 LTS",
+      "context": "Xenial Xerus"
+    },
+    "2018-04": {
+      "release": "18.04 LTS",
+      "context": "Bionic Beaver"
+    },
+    "2019-03": {
+      "release": "19.04 dev",
+      "context": "Server installer"
+    },
+    "2023-01": {
+      "release": "Ubuntu Pro",
+      "context": "General release"
+    },
+    "2023-10": {
+      "release": "23.10",
+      "context": "Mantic Minotaur"
+    },
+    "2024-04": {
+      "release": "24.04 LTS",
+      "context": "Noble Numbat"
+    },
+    "2025-10": {
+      "release": "25.10",
+      "context": "Questing Quokka"
+    },
+    "2026-04": {
+      "release": "26.04 LTS",
+      "context": "Resolute Raccoon"
+    }
+  },
+  "controls": [
+    {
+      "name": "SSH access",
+      "subtitle": "Installer and cloud images",
+      "history": [
+        {
+          "id": "linux-5-0",
+          "when": "2019-03",
+          "kind": "Password off",
+          "note": "If keys imported",
+          "effect": "gain",
+          "what": "The Ubuntu Server installer update for the 19.04 development cycle disabled password sign-in by default when users imported SSH keys.",
+          "verify": "Identify the installation method before relying on an installer default for a running server.",
+          "sources": [
+            "linux-ubuntu-installer-announcement",
+            "linux-ubuntu-server-guide-p-17"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-5-1",
+        "kind": "Check setup",
+        "note": "Installer vs. cloud keys",
+        "effect": "check",
+        "scope": "Server autoinstall · cloud images and existing SSH policy differ",
+        "what": "Ubuntu Server autoinstall leaves OpenSSH server installation optional. If selected, password sign-in defaults to allowed when no authorized keys are supplied and disabled when keys are supplied.",
+        "change": "Cloud-init can import keys from deployment metadata. Changing a template leaves previously installed keys in place.",
+        "revoke": "Locking a password can leave SSH keys usable. Deleting an EC2 key pair leaves public keys already installed on instances.",
+        "verify": "Compare deployed keys with approved users. Check who controls metadata, remove retired keys from each host and end old sessions.",
+        "sources": [
+          "linux-canonical-autoinstall",
+          "linux-canonical-locking-accounts-and-ssh-access",
+          "linux-cloud-init-key-handling",
+          "linux-ubuntu-image-provisioning",
+          "linux-aws-deleting-ec2-key-pairs"
+        ]
+      }
+    },
+    {
+      "name": "Offline sign-in",
+      "subtitle": "AD and cached passwords",
+      "history": [],
+      "current": {
+        "id": "linux-12-0",
+        "kind": "If cached",
+        "note": "No offline expiry by default",
+        "effect": "check",
+        "scope": "Ubuntu systems joined to Active Directory with SSSD · Password sign-in",
+        "what": "SSSD leaves password caching off by default. Ubuntu’s documented Active Directory enrollment with realmd turns it on. Offline password sign-in then has no default time limit.",
+        "change": "Compare existing domain joins with newly enrolled machines. Check the offline sign-in limit measured from the last successful online login.",
+        "revoke": "A previously signed-in user may still enter an offline machine after their directory account is disabled.",
+        "verify": "Test a previously enrolled account with the directory unavailable. Check local access again after reconnection and account disablement.",
+        "sources": [
+          "linux-ubuntu-active-directory-enrollment-with-realmd",
+          "linux-ubuntu-sssd-credential-caching-and-offline-expiry"
+        ]
+      }
+    },
+    {
+      "name": "Admin privileges",
+      "subtitle": "Local and cloud accounts",
+      "history": [
+        {
+          "id": "linux-10-0",
+          "when": "2012-04",
+          "kind": "Changed",
+          "note": "sudo group",
+          "effect": "info",
+          "scope": "12.04 · new accounts and compatibility grants",
+          "what": "Ubuntu switched the default administrative group from admin to sudo. The older admin group retained access for compatibility.",
+          "verify": "Check both groups on systems that carry forward older policies.",
+          "sources": [
+            "linux-ubuntu-common-infrastructure"
+          ]
+        },
+        {
+          "id": "linux-10-1",
+          "when": "2025-10",
+          "kind": "Changed",
+          "note": "sudo-rs",
+          "effect": "info",
+          "scope": "Ubuntu 25.10+ · implementation change",
+          "what": "Ubuntu changed the default sudo implementation to sudo-rs. Existing privilege policies still determine who can administer the system.",
+          "verify": "Check existing policy and administrative automation for compatibility.",
+          "sources": [
+            "linux-ubuntu-system-utilities",
+            "linux-ubuntu-user-management"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-10-2",
+        "kind": "Admin rights",
+        "note": "Cloud sudo without prompt",
+        "effect": "risk",
+        "scope": "Standard installations and cloud images · Providers can override cloud-init defaults",
+        "what": "The installer locks the root password and gives the first user full sudo rights. The standard Ubuntu cloud-init template grants its default user passwordless sudo.",
+        "change": "Rebuilding a template leaves local grants on running instances intact. Older hosts can still grant sudo through the admin group.",
+        "revoke": "End existing privileged shells when withdrawing sudo access and review jobs the user installed as root.",
+        "verify": "Identify who can sign in to the default cloud account and which users or automation can run privileged commands without a password.",
+        "sources": [
+          "linux-ubuntu-user-management",
+          "linux-canonical-cloud-init-default-account"
+        ]
+      }
+    },
+    {
+      "name": "Container admins",
+      "subtitle": "Docker and LXD privileges",
+      "history": [
+        {
+          "id": "linux-8-0",
+          "when": "2016-04",
+          "kind": "Bundled",
+          "note": "LXD on Server",
+          "effect": "info",
+          "what": "Ubuntu Server 16.04 preinstalled LXD. Local management access depended on membership in a privileged group.",
+          "verify": "Identify which hosts actually use LXD and who has permission to administer it.",
+          "sources": [
+            "linux-ubuntu-server-16-04",
+            "linux-ubuntu-16-04-release",
+            "linux-lxd-installation-history"
+          ]
+        },
+        {
+          "id": "linux-8-2",
+          "when": "2024-04",
+          "kind": "Changed",
+          "note": "On first use",
+          "effect": "info",
+          "scope": "Ubuntu Server · Fresh installations",
+          "what": "Ubuntu Server stopped preinstalling the LXD snap by default. A small installer now fetches LXD on first use.",
+          "verify": "Check whether LXD is installed and running on existing systems before assuming no one has access.",
+          "sources": [
+            "linux-ubuntu-24-04-lts-release-notes"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-8-1",
+        "kind": "Check setup",
+        "note": "Docker and LXD groups",
+        "effect": "check",
+        "scope": "Hosts running LXD or a rootful Docker Engine · Rootless Docker has a different privilege model",
+        "what": "Membership in the docker group grants root-level access to a standard rootful Docker host. Control of the local LXD socket likewise confers host-level privileges.",
+        "change": "Ubuntu Server 24.04 installs LXD on first use on fresh systems. Check upgrades for existing daemons and inherited group access.",
+        "revoke": "Close old sessions and check for jobs, mounts or containers created while the operator had host access.",
+        "verify": "Review local group members and automation with access to either management socket as host administrators.",
+        "sources": [
+          "linux-lxd-local-access",
+          "linux-docker-local-group-privileges",
+          "linux-ubuntu-24-04-lts-release-notes"
+        ]
+      }
+    },
+    {
+      "name": "Host firewall",
+      "subtitle": "UFW and published ports",
+      "history": [
+        {
+          "id": "linux-1-0",
+          "when": "2008-04",
+          "until": "current",
+          "kind": "Introduced",
+          "note": "UFW utility",
+          "effect": "info",
+          "what": "Ubuntu 8.04 LTS introduced UFW, installed by default but inactive until enabled. The standard installation separately limits listening services.",
+          "verify": "Review the effective firewall rules and decide which services should be reachable.",
+          "sources": [
+            "linux-ubuntu-wiki",
+            "linux-ubuntu-security-faq"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-1-1",
+        "kind": "Default off",
+        "note": "Docker can bypass UFW",
+        "effect": "risk",
+        "scope": "Ubuntu host firewall · Docker publishing applies only where Docker Engine is installed",
+        "what": "Ubuntu’s host firewall (UFW) starts inactive. Docker publishes ports on all host addresses by default when no address is specified. Published traffic can bypass UFW even when it is on.",
+        "change": "When enabling UFW on an existing host, review ports already published by running containers and any separate cloud firewall.",
+        "revoke": "Removing an operator’s login leaves their published services and firewall rules in place.",
+        "verify": "Compare published host addresses with intended access. Test reachability from outside the host, including over IPv6 where available.",
+        "sources": [
+          "linux-ubuntu-26-04-overview",
+          {
+            "id": "linux-ubuntu-security-faq",
+            "title": "Ubuntu FAQ"
+          },
+          "linux-docker-interaction-with-ufw",
+          "linux-docker-default-port-publishing"
+        ]
+      }
+    },
+    {
+      "name": "No open ports",
+      "subtitle": "Fresh installations",
+      "history": [
+        {
+          "id": "linux-4-1",
+          "when": "2006-06",
+          "kind": "Default on",
+          "note": "No open ports",
+          "effect": "gain",
+          "scope": "Fresh Ubuntu installations · Documented exceptions apply",
+          "what": "Ubuntu adopted a policy of shipping with no listening network services by default, with limited exceptions. Additional packages could start services.",
+          "verify": "Compare a fresh installation with systems that have already run provisioning scripts.",
+          "sources": [
+            "linux-ubuntu-no-open-ports-policy"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-4-0",
+        "kind": "Default on",
+        "note": "Fresh installs · exceptions",
+        "effect": "gain",
+        "scope": "Fresh installations · added services and custom images can differ",
+        "what": "Fresh Ubuntu installations normally have no network services listening for outside connections, with documented exceptions. Installing additional software can open ports.",
+        "change": "A rebuilt host may restore network services from an older image or provisioning script after initial installation.",
+        "revoke": "After an owner leaves, identify services that still start automatically and close any unneeded listeners.",
+        "verify": "Review added packages and services. Each can change which ports accept connections.",
+        "sources": [
+          "linux-ubuntu-26-04-overview",
+          "linux-ubuntu-no-open-ports-policy"
+        ]
+      }
+    },
+    {
+      "name": "Security updates",
+      "subtitle": "Services and reboots",
+      "history": [
+        {
+          "id": "linux-6-0",
+          "when": "2016-04",
+          "kind": "Documented",
+          "note": "Scope varies",
+          "effect": "info",
+          "scope": "Ubuntu 16.04 · documentation differs by image",
+          "what": "Canonical’s security overview dates daily automatic updates to 16.04 LTS. Its installation guidance specifies 18.04 LTS for both Desktop and Server.",
+          "verify": "For older systems, check the installed image and actual update history before assuming coverage.",
+          "sources": [
+            "linux-ubuntu-automatic-updates",
+            "linux-ubuntu-security-updates"
+          ]
+        },
+        {
+          "id": "linux-6-2",
+          "when": "2018-04",
+          "kind": "Default on",
+          "note": "Desktop + Server",
+          "effect": "gain",
+          "scope": "Standard Desktop and Server installations",
+          "what": "Canonical explicitly documents daily unattended security updates in default Desktop and Server installations from this release.",
+          "verify": "Confirm the update service is enabled on custom images and upgraded hosts.",
+          "sources": [
+            "linux-ubuntu-security-updates",
+            "linux-ubuntu-automatic-updates"
+          ]
+        },
+        {
+          "id": "linux-6-3",
+          "when": "2024-04",
+          "kind": "Changed",
+          "note": "Service restarts",
+          "effect": "info",
+          "scope": "Ubuntu Server · APT updates with needrestart",
+          "what": "The default changed from reporting affected services during unattended updates to restarting eligible services automatically. Full system reboots follow a separate setting.",
+          "verify": "Check which services restarted after the last update and which still need attention.",
+          "sources": [
+            "linux-ubuntu-service-restarts-in-24-04",
+            "linux-ubuntu-unattended-updates-and-reboots"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-6-1",
+        "kind": "Default on",
+        "note": "Services may restart",
+        "effect": "gain",
+        "scope": "Standard installations · custom images and upgrades may differ",
+        "what": "Standard installs apply eligible security updates daily. On Ubuntu Server 24.04, eligible services restart automatically during package updates. Full system reboots remain off by default.",
+        "change": "Check existing service restart exclusions after upgrading. Third-party repositories still need separate update rules.",
+        "revoke": "When retiring an external patch service, confirm the host can still fetch updates without its credentials.",
+        "verify": "Check recent updates and service restarts. Compare the running kernel with the installed one on hosts awaiting a reboot.",
+        "sources": [
+          "linux-ubuntu-automatic-updates-2",
+          "linux-ubuntu-security-defaults-by-release",
+          "linux-ubuntu-service-restarts-in-24-04",
+          "linux-ubuntu-unattended-updates-and-reboots"
+        ]
+      }
+    },
+    {
+      "name": "Package coverage",
+      "subtitle": "Main and Universe",
+      "history": [
+        {
+          "id": "linux-11-0",
+          "when": "2023-01",
+          "kind": "Available",
+          "note": "Wider coverage",
+          "effect": "info",
+          "scope": "Eligible LTS releases · Pro subscription",
+          "what": "Ubuntu Pro became generally available, extending Canonical security maintenance to thousands of packages in Universe.",
+          "verify": "Check which hosts actually have the relevant maintenance services enabled.",
+          "sources": [
+            "linux-ubuntu-pro-launch",
+            "linux-ubuntu-release-cycle"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-11-1",
+        "kind": "Conditional",
+        "note": "Repository and support",
+        "effect": "check",
+        "scope": "Ubuntu LTS · package origin and subscription matter",
+        "what": "Standard LTS maintenance covers Main for five years and offers best-effort fixes for Universe. Ubuntu Pro’s Expanded Security Maintenance covers Main and Universe for ten years in total.",
+        "change": "A release upgrade changes the maintenance window. Reassess packages carried over from the previous release.",
+        "revoke": "When a Pro entitlement ends, identify installed packages that relied on it for ongoing security fixes.",
+        "verify": "Compare installed packages with the release support window and active maintenance services.",
+        "sources": [
+          "linux-ubuntu-release-cycle",
+          "linux-ubuntu-expanded-security-maintenance"
+        ]
+      }
+    },
+    {
+      "name": "Package sources",
+      "subtitle": "Third-party APT archives",
+      "history": [
+        {
+          "id": "linux-9-0",
+          "when": "2023-10",
+          "kind": "Scoped keys",
+          "note": "New PPAs",
+          "effect": "gain",
+          "what": "Ubuntu 23.10 changed how its tools add personal package archives (PPAs). New entries identify a signing key for the individual archive instead of placing it in a shared trust store.",
+          "verify": "Check whether earlier or manually added sources still rely on broader trust.",
+          "sources": [
+            "linux-ubuntu-23-10-change"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-9-1",
+        "kind": "Check setup",
+        "note": "Publisher trust",
+        "effect": "check",
+        "scope": "Third-party APT archives · inspect inherited trust",
+        "what": "A valid signature identifies an APT publisher. It gives no isolation between that publisher’s packages and the rest of the system. Third-party software can affect other applications and the host.",
+        "change": "A release upgrade can disable third-party archives while leaving their installed packages without that update source.",
+        "revoke": "Removing a repository and its signing key leaves the vendor’s installed software on the machine.",
+        "verify": "Review which vendors supply packages, who approves new sources and whether each source still has an active maintainer.",
+        "sources": [
+          "linux-ubuntu-repository-trust",
+          "linux-canonical-third-party-archives-during-upgrades"
+        ]
+      }
+    },
+    {
+      "name": "Disk encryption",
+      "subtitle": "Setup and recovery keys",
+      "history": [
+        {
+          "id": "linux-2-0",
+          "when": "2012-10",
+          "kind": "Available",
+          "note": "Encrypted LVM",
+          "effect": "info",
+          "what": "The Ubuntu installer supports encrypted logical volumes from 12.10. Earlier installation media offered other encryption options.",
+          "verify": "Verify the underlying volume configuration on each system, particularly on portable devices.",
+          "sources": [
+            "linux-ubuntu-installer"
+          ]
+        },
+        {
+          "id": "linux-2-2",
+          "when": "2023-10",
+          "kind": "Experimental",
+          "note": "TPM encryption",
+          "effect": "info",
+          "scope": "Ubuntu Desktop · Compatible devices",
+          "what": "The Desktop installer added experimental full-disk encryption using a Trusted Platform Module (TPM). Passphrase-based encryption remained available.",
+          "verify": "Identify which unlock method the installer actually configured.",
+          "sources": [
+            "linux-ubuntu-experimental-disk-encryption-in-23-10"
+          ]
+        },
+        {
+          "id": "linux-2-3",
+          "when": "2026-04",
+          "kind": "Available",
+          "note": "TPM encryption",
+          "effect": "info",
+          "scope": "Ubuntu Desktop · Compatible devices at installation",
+          "what": "TPM-backed full-disk encryption reached general availability. It remained an installation choice. Upgrading did not automatically encrypt older installations.",
+          "verify": "Confirm the disk is protected and a recovery key is available before reassigning the device.",
+          "sources": [
+            "linux-canonical-ubuntu-26-04-lts-security-changes",
+            "linux-ubuntu-hardware-backed-encryption-at-installation",
+            "linux-ubuntu-recovery-key-replacement"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-2-1",
+        "kind": "Default off",
+        "note": "Opt in during setup",
+        "effect": "risk",
+        "scope": "Standard Ubuntu installer · TPM-backed option on compatible Ubuntu Desktop systems",
+        "what": "Disk encryption is optional. Ubuntu Desktop offers hardware-backed full-disk encryption on supported systems. The installer shows the recovery key after setup.",
+        "change": "Upgrading to 26.04 LTS leaves older disks as they were. TPM-backed encryption requires selection during installation.",
+        "revoke": "Deleting a user account leaves copies of the recovery key in circulation. Replace a key known to a former custodian.",
+        "verify": "Check encrypted volumes and recovery key custody. A signed-in user can replace a lost key for hardware-backed encryption but cannot redisplay the original.",
+        "sources": [
+          "linux-ubuntu-26-04-overview",
+          "linux-ubuntu-hardware-backed-encryption-at-installation",
+          "linux-ubuntu-recovery-key-replacement",
+          "linux-canonical-ubuntu-26-04-lts-security-changes"
+        ]
+      }
+    },
+    {
+      "name": "Backup recovery",
+      "subtitle": "Hosts, apps and volumes",
+      "history": [
+        {
+          "id": "linux-7-0",
+          "when": "2016-04",
+          "kind": "Available",
+          "note": "LXD snapshots",
+          "effect": "info",
+          "what": "Ubuntu Server 16.04 included LXD 2.0 with support for restoring container snapshots. This milestone covers hosts using LXD.",
+          "verify": "Identify which application data lives outside the container and needs a separate backup.",
+          "sources": [
+            "linux-ubuntu-16-04-release",
+            "linux-ubuntu-server-16-04",
+            "linux-lxd-2-0-snapshots",
+            "linux-16-04-release-notes",
+            "linux-lxd-backup-limits"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-7-1",
+        "kind": "Check setup",
+        "note": "Restore without the host",
+        "effect": "check",
+        "scope": "Ubuntu Server · Host files, applications and attached volumes",
+        "what": "An independent backup requires setup. Local copies and LXD snapshots in the same storage pool can disappear with the original data.",
+        "change": "After a move, check that earlier backups still open and that new backup jobs include the destination storage.",
+        "revoke": "A former operator may still have backup credentials or decryption keys. Verify another custodian can restore the data.",
+        "verify": "Restore a sample application on a clean host using an independent backup. Include the database, configuration and attached volumes.",
+        "sources": [
+          "linux-ubuntu-server-independent-backup-and-recovery",
+          "linux-ubuntu-restore-testing",
+          "linux-lxd-backup-limits"
+        ]
+      }
+    },
+    {
+      "name": "AppArmor",
+      "subtitle": "Application confinement",
+      "history": [
+        {
+          "id": "linux-0-0",
+          "when": "2007-10",
+          "kind": "Default on",
+          "note": "Server profiles",
+          "effect": "gain",
+          "what": "Ubuntu Server 7.10 included AppArmor with default profiles for common server applications such as Apache and Postfix.",
+          "verify": "Check that the application has a loaded profile in enforcement mode. System-wide availability alone cannot establish coverage.",
+          "sources": [
+            "linux-ubuntu-server-release"
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-0-1",
+        "kind": "Default on",
+        "note": "Per profile",
+        "effect": "gain",
+        "scope": "Standard installations · protection varies by profile",
+        "what": "AppArmor limits what a program can access according to its profile.",
+        "change": "When an update moves an executable, confirm the process still runs under the intended profile.",
+        "revoke": "After restricting file access, locate earlier exports and check who can still read those copies.",
+        "verify": "Check that the application has a loaded profile in enforcement mode. System-wide availability alone cannot establish coverage.",
+        "sources": [
+          "linux-ubuntu-26-04-overview"
+        ]
+      }
+    },
+    {
+      "name": "User namespaces",
+      "subtitle": "AppArmor restrictions",
+      "history": [
+        {
+          "id": "linux-3-0",
+          "when": "2023-10",
+          "until": "2024-04",
+          "kind": "Default off",
+          "note": "First release",
+          "effect": "risk",
+          "what": "Ubuntu introduced restrictions on unprivileged user namespaces in 23.10 and left enforcement off by default.",
+          "verify": "Check the application’s AppArmor profile. Some applications need explicit permissions for sandboxing.",
+          "sources": [
+            {
+              "id": "linux-ubuntu-24-04-lts-release-notes",
+              "title": "Ubuntu"
+            }
+          ]
+        },
+        {
+          "id": "linux-3-1",
+          "when": "2024-04",
+          "kind": "Default on",
+          "note": "Restricted",
+          "effect": "gain",
+          "what": "Ubuntu 23.10 introduced the feature with enforcement off. In 24.04 the default profile restricts capabilities in new namespaces for unconfined, unprivileged programs.",
+          "verify": "Check the application’s AppArmor profile. Some applications need explicit permissions for sandboxing.",
+          "sources": [
+            {
+              "id": "linux-ubuntu-24-04-lts-release-notes",
+              "title": "Ubuntu"
+            }
+          ]
+        }
+      ],
+      "current": {
+        "id": "linux-3-2",
+        "kind": "Default on",
+        "note": "Restricted since 24.04",
+        "effect": "gain",
+        "scope": "Ubuntu 24.04 LTS and later · check custom kernels",
+        "what": "AppArmor restricts capabilities in new user namespaces for unprivileged, unconfined programs. Application profiles can permit broader use.",
+        "change": "After a kernel or profile upgrade, test a new process under each previously granted namespace exception.",
+        "revoke": "When withdrawing an exception, restart affected workloads and confirm newly launched processes receive the intended restrictions.",
+        "verify": "Verify the running kernel, loaded profiles and exceptions for applications that use namespaces.",
+        "sources": [
+          {
+            "id": "linux-ubuntu-24-04-lts-release-notes",
+            "title": "Ubuntu · 24.04 release notes"
+          },
+          "linux-ubuntu-security-defaults-by-release",
+          "linux-ubuntu-apparmor-restrictions"
+        ]
+      }
+    }
+  ],
+  "context": [
+    {
+      "text": "Canonical warns that locking a password can leave SSH keys usable. Offboarding also needs to cover keys and active sessions.",
+      "sources": [
+        {
+          "id": "linux-canonical-locking-accounts-and-ssh-access",
+          "title": "Ubuntu account management"
+        }
+      ]
+    },
+    {
+      "text": "Canonical advises reserving local LXD administration for people trusted with root access. It also warns that APT provides no isolation between software publishers.",
+      "sources": [
+        "linux-lxd-local-access",
+        "linux-ubuntu-repository-trust"
+      ]
+    }
+  ],
+  "further_reading": [
+    {
+      "id": "linux-ubuntu-security-defaults-by-release",
+      "title": "Ubuntu security features"
+    },
+    "mac-cis-benchmarks",
+    "mac-nsa-and-cisa-misconfiguration-guidance"
+  ]
+}

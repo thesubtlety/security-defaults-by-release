@@ -75,6 +75,8 @@ python3 build.py --verify
 
 The first command validates and renders in memory. The tests check links and sample changes. The build writes the HTML and Markdown files. The last command compares the saved output with a fresh build.
 
+Open `dist/security-defaults.html` in a browser to use the timeline offline.
+
 Check the changes to the platform, the sources and the generated references. Commit the updated `reference/` files with the JSON.
 
 ## Where edits go

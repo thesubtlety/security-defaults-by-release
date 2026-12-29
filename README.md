@@ -2,16 +2,9 @@
 
 Check which security controls are on by default. Compare releases to see when a setting changed and which systems keep the old setting.
 
-![Google Cloud timeline showing service account key limits, sign-in requirements and current defaults](docs/timeline.png)
+[Open the timeline](https://www.thesubtlety.com/security-defaults-by-release/)
 
-## Use the timeline
-
-Use Python 3.10 or later. The timeline works offline.
-
-1. Run `python3 build.py` in the project directory. On Windows, use `py -3 build.py`.
-2. Open `dist/security-defaults.html` in a browser.
-3. Select a platform.
-4. Select a milestone to see what changed. Select **Current** to check the default.
+[![Google Cloud timeline showing service account key limits, sign-in requirements and current defaults](docs/timeline.png)](https://www.thesubtlety.com/security-defaults-by-release/)
 
 ## Platforms
 

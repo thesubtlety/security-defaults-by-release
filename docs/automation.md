@@ -16,9 +16,15 @@ The [review workflow](../.github/workflows/review.yml) runs at 06:23 UTC on the 
 2. Inspect the run summary for leads, conflicts, failed reads, selected model, tokens and reported costs. If changes qualify, download the verified HTML from **Artifacts**. With no accepted changes, the verification job is skipped.
 3. To publish, start a new run with the checkbox selected. Leave the platform blank for all platforms. Scheduled runs already publish qualifying changes automatically.
 
-The workflow validates the proposed JSON and runs the tests. It rebuilds the HTML and Markdown references and checks both against the sources. It verifies the base branch before pushing and again before requesting a squash merge of the reviewed commit. Publishing here means merging a data PR. It does not deploy a web server.
+The workflow validates the proposed JSON and runs the tests. It rebuilds the HTML and Markdown references and checks both against the sources. It verifies the base branch before pushing and again before requesting a squash merge of the reviewed commit.
 
 For a local research-only run with the two keys in the environment, use `python3 -m research.review --platform mac --mode monthly`.
+
+## GitHub Pages
+
+The [Pages workflow](../.github/workflows/pages.yml) builds the [live timeline](https://www.thesubtlety.com/security-defaults-by-release/) from `main` after a push. It also checks for changes to `main` when an automated review succeeds. This covers merges made with `GITHUB_TOKEN`, which do not start a push workflow.
+
+The workflow runs the tests and verifies the generated files. It publishes only the self-contained HTML. To redeploy, select **Actions → Publish timeline → Run workflow** on `main`.
 
 ## Research scope and cost
 
